@@ -82,6 +82,7 @@
 - 三秒学会一个动作，配一个给它理由的场景；
 - 固定步长循环，60 Hz 和 120 Hz 的手机玩起来一样，输入缓冲到下一步，拇指、鼠标、键盘都顺手；
 - 反馈和事情大小相称，判定比画面宽容，前一分钟慢慢加难，一秒内重开，最高分存着；
+- 在 dodojo 口令房间里变成同场比赛：倒数三秒后大家拿同一个种子，分数实时排名，分出胜负；
 - 存之前让机器人在 Node 里跑几百个种子，降速测过帧时间。
 
 示例：[路灯蜘蛛 Lamplight Spider](examples/dodojo-arcade-game/lamplight-spider/)，钠灯下的蜘蛛吊着丝下去捉飞蛾、爬上来躲蝙蝠：按住下降，松手上爬。English / 中文 / 日本語。
@@ -90,6 +91,14 @@
   <img src="examples/dodojo-arcade-game/lamplight-spider/preview/cover.jpg" height="240" alt="Lamplight Spider, ready to play">
   <img src="examples/dodojo-arcade-game/lamplight-spider/preview/2.jpg" height="240" alt="Lamplight Spider in play">
   <img src="examples/dodojo-arcade-game/lamplight-spider/preview/3.jpg" height="240" alt="Lamplight Spider: the end of a run">
+</p>
+
+示例：[潮池升月 Tidepool Moon](examples/dodojo-arcade-game/tidepool-moon/)，黄昏潮池里的掉落合成，从一粒沙一路合到月亮。一个人玩时存着潮池和最高分；在口令房间里，朋友们拿同一串海洋生物同场比 2、3 或 5 分钟，分数实时排名。English / 中文 / 日本語。
+
+<p>
+  <img src="examples/dodojo-arcade-game/tidepool-moon/preview/1.jpg" height="240" alt="Tidepool Moon: three friends seated for a race">
+  <img src="examples/dodojo-arcade-game/tidepool-moon/preview/2.jpg" height="240" alt="Tidepool Moon: a race with live standings">
+  <img src="examples/dodojo-arcade-game/tidepool-moon/preview/3.jpg" height="240" alt="Tidepool Moon: the result of a race">
 </p>
 
 ### dodojo-story-game

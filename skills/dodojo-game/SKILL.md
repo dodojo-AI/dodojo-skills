@@ -158,6 +158,11 @@ Follow [references/build.md](references/build.md) for the details. In short:
 - A goal people can see and progress toward it: the score, the match (first
   to three wins), a best score or best time kept in the page's state. Say so
   when a best falls.
+- Friends to beat: a game scored by points or time can also be raced, played
+  at once by friends in a dodojo game room (they join by its code) or a team
+  space, each on their own phone, with live standings and a winner ("A race
+  ranked live" in [references/frame.md](references/frame.md)). Build it in
+  whenever the game has a score; the owner's own Note keeps the game as it is.
 - Fair play: who starts alternates between games; between two people undo is
   limited (once each per game is usual), against the computer it is free but
   counted; there is a rule for a draw; chance is visible (the dice, the next

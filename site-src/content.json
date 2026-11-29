@@ -188,7 +188,7 @@
     "dodojo-arcade-game": {
       "zh": {
         "title": "街机反应",
-        "tagline": "一根手指就能玩的跳跃、飞行、躲避、接东西、打砖块、节奏和跑酷：三秒学会一个动作，固定步长的循环 60 帧不卡，死得服气，重开不到一秒，最高分跟着你走。",
+        "tagline": "一根手指就能玩的跳跃、飞行、躲避、接东西、打砖块、节奏和跑酷：三秒学会一个动作，固定步长的循环 60 帧不卡，死得服气，重开不到一秒，最高分跟着你走。在 dodojo 的口令房间里，朋友们还能同场比分、实时排名。",
         "input": "想要什么样的动作和场景、一局多长；连上 dodojo 时，还有你生活里的城市、宠物",
         "output": "一页随时来一局的小游戏：场景在最上面，分数在角落，一排按钮，玩法和纪录放在下面",
         "steps": [
@@ -213,8 +213,8 @@
             "反馈和事情大小相称，判定比画面宽容，前一分钟慢慢加难，死因看得见，一秒内重开"
           ],
           [
-            "把最高分存住",
-            "最高分、玩了几局和设置都存在页面里；页面切走就暂停"
+            "把最高分存住，和朋友比",
+            "最高分、玩了几局和设置都存在页面里；页面切走就暂停；在口令房间或群组里，同一个种子同场比赛，分数实时排名"
           ],
           [
             "跑完再存",
@@ -224,7 +224,7 @@
       },
       "en": {
         "title": "Arcade",
-        "tagline": "One-thumb jumpers, flyers, dodgers, catchers, brick breakers, rhythm games and runners: one verb learned in three seconds, a fixed-step loop at 60 fps, deaths that feel fair, restart in under a second, and a best score that follows you.",
+        "tagline": "One-thumb jumpers, flyers, dodgers, catchers, brick breakers, rhythm games and runners: one verb learned in three seconds, a fixed-step loop at 60 fps, deaths that feel fair, restart in under a second, and a best score that follows you. In a dodojo game room, friends race the same run, ranked live.",
         "input": "The action and the setting, how long a run lasts; plus a city or a pet from your own life in dodojo when connected",
         "output": "A game for one more run: the scene on top with the score in a corner and a row of controls, with how to play and records below"
       }

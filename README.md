@@ -128,6 +128,8 @@ quick action game for one thumb:
   the next step, controls for a thumb, a mouse and a keyboard;
 - juice in proportion, hitboxes kinder than sprites, a ramp over the first
   minute, a restart in under a second, the best score kept;
+- in a dodojo game room friends join by its code, a race: the same seed for
+  everyone after a three-second count, live standings, a winner;
 - a bot that plays hundreds of seeded runs in Node and frame times measured
   on a throttled CPU before saving.
 
@@ -140,6 +142,17 @@ climbs away from bats: hold to drop, let go to climb. In English, 中文 and
   <img src="examples/dodojo-arcade-game/lamplight-spider/preview/cover.jpg" height="240" alt="Lamplight Spider, ready to play">
   <img src="examples/dodojo-arcade-game/lamplight-spider/preview/2.jpg" height="240" alt="Lamplight Spider in play">
   <img src="examples/dodojo-arcade-game/lamplight-spider/preview/3.jpg" height="240" alt="Lamplight Spider: the end of a run">
+</p>
+
+Example: [Tidepool Moon](examples/dodojo-arcade-game/tidepool-moon/), a
+drop-and-merge game in a rock pool at dusk, from a grain of sand to the moon.
+On its own it keeps your pool and best score; in a game room, friends race
+the same sea things for two, three or five minutes, ranked live.
+
+<p>
+  <img src="examples/dodojo-arcade-game/tidepool-moon/preview/1.jpg" height="240" alt="Tidepool Moon: three friends seated for a race">
+  <img src="examples/dodojo-arcade-game/tidepool-moon/preview/2.jpg" height="240" alt="Tidepool Moon: a race with live standings">
+  <img src="examples/dodojo-arcade-game/tidepool-moon/preview/3.jpg" height="240" alt="Tidepool Moon: the result of a race">
 </p>
 
 ### dodojo-story-game

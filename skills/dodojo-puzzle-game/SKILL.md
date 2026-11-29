@@ -178,6 +178,12 @@ played: about 700px tall on a phone. From the top:
   still there in the archive. Mind the budget (about 32 KB and 200 keys in
   all): keep grids for the last few weeks of days, results for older days
   packed into one key per month, and drop the rest.
+- Race friends: in a dodojo game room or a team space everyone shares the
+  page's state, so there a puzzle against the clock becomes a race: the same
+  puzzle (or the same seeded set) for everyone after a three-second count,
+  scored by time or by how many are solved, with live standings and a winner
+  ("A race ranked live" in [references/frame.md](references/frame.md)). The
+  owner's own Note keeps the levels and records as they are.
 - Outside dodojo keep everything in memory and carry on.
 
 The page's frame (one file, no network requests, what is blocked, the state

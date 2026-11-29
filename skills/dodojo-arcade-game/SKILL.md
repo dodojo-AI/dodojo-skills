@@ -1,6 +1,6 @@
 ---
 name: dodojo-arcade-game
-description: Make an arcade, action or reflex game for one person as one webpage - a one-button jumper or flyer, a dodger, a catcher, a breakout or brick game, a rhythm or timing game, an aim-and-release game, an endless runner or a short score attack - with one verb learned in seconds, controls that feel right on a phone and a keyboard, a fixed-step loop that runs smoothly at 60 fps, deaths that feel fair, juice in proportion, a run of a minute or two and a best score kept - saved into dodojo as a webpage Note, or as a standalone .html file. Use for 街机, 小游戏, 休闲游戏, 反应游戏, 跑酷, 打砖块, 接东西, 节奏游戏 and any quick action game.
+description: Make an arcade, action or reflex game for one person as one webpage - a one-button jumper or flyer, a dodger, a catcher, a breakout or brick game, a rhythm or timing game, an aim-and-release game, an endless runner or a short score attack - with one verb learned in seconds, controls that feel right on a phone and a keyboard, a fixed-step loop that runs smoothly at 60 fps, deaths that feel fair, juice in proportion, a run of a minute or two, a best score kept and friends racing the same run on their own phones in a dodojo game room - saved into dodojo as a webpage Note, or as a standalone .html file. Use for 街机, 小游戏, 休闲游戏, 反应游戏, 跑酷, 打砖块, 接东西, 节奏游戏 and any quick action game.
 license: MIT
 ---
 
@@ -25,7 +25,7 @@ devices. Outside dodojo the same file opens in any browser.
 3. **Design from the game's world** - one graphic idea, a small palette that reads at speed, shapes a glance can tell apart, written as a plan before any code.
 4. **Build the loop and the controls** - a fixed-step simulation on requestAnimationFrame, input buffered to the next step, controls made for a thumb, a mouse and a keyboard.
 5. **Make it feel good and fair** - juice in proportion, hitboxes kinder than sprites, a ramp over the first minute, deaths that show their cause, restart in under a second.
-6. **Keep the best** - the best score, the runs played and the settings kept with the page; a run paused when the page is hidden.
+6. **Keep the best, and race friends** - the best score, the runs played and the settings kept with the page; a run paused when the page is hidden; in a game room or team space, a race on the same seed with live standings.
 7. **Play it, then save** - a bot and a person playing many runs, frame times measured, every control tried, screenshots at phone width, then a dodojo Note.
 
 ## 1. Find the verb
@@ -166,9 +166,17 @@ Follow [references/build.md](references/build.md) for the code. In short:
   page is scrolled away, not hidden) and on the pause control; a paused run shows the scene frozen with "Tap to carry on". A run
   in progress does not need to survive a reload; the records do.
 - Outside dodojo keep everything in memory and carry on.
+- Race friends: in a dodojo game room (friends join by its code) or a team
+  space, everyone shares the page's state, so there the run becomes a race:
+  Join and Start, the same seed for everyone after a three-second count, a
+  length of two, three or five minutes, live standings above the playfield,
+  a winner and wins across the evening ("A race ranked live" in
+  [references/frame.md](references/frame.md)). A race never pauses; its run
+  is kept with the player's own score so it survives the app reopening. The
+  owner's own Note keeps the one-person game as it is.
 
 The page's frame (one file, no network requests, what is blocked, the state
-API) is in [references/frame.md](references/frame.md); theme, phone layout,
+API, `dodojo.game` and the race) is in [references/frame.md](references/frame.md); theme, phone layout,
 type and copy are in [references/fundamentals.md](references/fundamentals.md).
 
 ## 7. Play it, then save

@@ -214,6 +214,12 @@ played: about 700px tall on a phone. From the top:
   `dodojo.game` for seats, turns and rounds. The page's state is readable by
   everyone playing, so a secret kept there is hidden from the screen, not from someone
   determined: honest enough for a party, not for stakes, and the rules say so.
+- When everyone plays or answers at once (a quiz round, a speed round, a
+  race), each player writes only their own key, conditional on the round,
+  and one device ends the round with `update` once everyone is done or the
+  clock has run out ("A race ranked live" in
+  [references/frame.md](references/frame.md)), so answers sent at the same
+  moment never refuse each other.
 - Outside dodojo keep everything in memory and carry on.
 
 The page's frame (one file, no network requests, what is blocked, the state

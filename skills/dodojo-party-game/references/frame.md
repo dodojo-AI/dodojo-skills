@@ -147,7 +147,8 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   `myTurn`; `winner` (a seat or `"draw"`); `restartBy`; `spectator`; and
   `alone` (true when one device plays every seat). The calls are `sit(seat)`,
   `leave(seat)` (between rounds only), `move(patch, { next, winner })`,
-  `update(patch, { turn })` (an undo the rules allow), `resign(patch)`,
+  `update(patch, { turn })` (a change outside a turn: an undo the rules allow,
+  or the end of a race), `resign(patch)`,
   `restart()` (at once when the round is over or nobody else plays; mid-round
   it asks the others) and `answerRestart(yes)`. Each resolves true, or false
   when someone acted first (the page then already holds the current state: say
@@ -165,8 +166,10 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   sat, `canStart` says this person may start, and `start()` begins the round
   for those seated; turns go round the seats taken, and someone who arrives
   mid-round sits for the next round. An app whose `game.state.min` is
-  undefined predates this: play on one device there. Keep a per-device
-  choice (language, sound) out of shared state.
+  undefined predates this: play on one device there. Keep each person's own
+  choices (language, sound) out of keys everyone reads: page storage
+  (`localStorage`) is blocked, so keep them in memory or under a key named
+  with their viewer id (`"pref:" + dodojo.viewer.id`).
   In detail, as the runtime does it:
   ```js
   game.state === {
@@ -203,6 +206,67 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
     than undo.
   - `onChange` listeners run after each of the page's own calls (and again
     if one is refused) and on every change from another device.
+- **A race ranked live.** Any game scored by points or time (an arcade run,
+  a puzzle against the clock, a quiz) can be raced by friends in a game room
+  or a team space, each on their own phone, with live standings. It uses
+  `dodojo.game` for seats and rounds only, never turns, and runs only where
+  `game.state.shared` is true and `game.state.min` is a number; elsewhere,
+  the owner's own Note included, the one-person game stays as it is. A
+  one-person game opened in a team space or a room is shared by everyone
+  there, so there it is a race, never one save everyone overwrites. Keys
+  under `g:` belong to `dodojo.game`; `game.state.round` is a number.
+  ```js
+  const SEATS = ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"];
+  const game = dodojo.game({ seats: SEATS, min: 1, fresh: () => {
+    const patch = { seed: (Math.random() * 2 ** 32) >>> 0 || 1, opensAt: Date.now() + 3500, length: dodojo.getState().pick || 180 };
+    for (const s of SEATS) patch["score:" + s] = null;   // nothing carries over from the last race
+    return patch;
+  } });
+  const race = game.state.shared && typeof game.state.min === "number";
+  // Each player writes only their own key, while this race is still on.
+  const seat = game.state.mine[0], round = game.state.round, { id, name } = game.state.players[seat];
+  dodojo.setState({ ["score:" + seat]: JSON.stringify({ round, id, name, score, done, run }) },
+                  { expect: { "g:round": round, "g:over": false } });
+  // When every seated player is done, or 8 s after the clock, any seated device ends it, once.
+  game.update({ "g:over": true, "g:winner": topSeat /* or "draw" */, ["wins:" + topId]: wins + 1 });
+  ```
+  - Between races (`game.state.status` is not `"playing"`): Join (`sit`
+    the first free seat; when it resolves false someone took it, so try the
+    next; during a race `sit` always resolves false, so someone arriving
+    then watches and joins the next one), the names of those seated, a
+    length that suits the game in a shared key every device shows and
+    `fresh` copies (`pick` above; two, three or five minutes for an arcade
+    run), and Start for anyone seated (`start()`; after a race `restart()`,
+    which starts the next at once because the race is over).
+  - `fresh` makes the race the same for everyone: one seed for the pieces,
+    words or puzzles in the same order, and when play opens as a time on
+    the clock (a three-second count). Phones' clocks agree to about a
+    second; a device that first sees the race more than four seconds before
+    it opens counts from its own `Date.now() + 4000`.
+  - Never write a player's score through `move` or `update`: their condition
+    on the move counter would make players writing at the same moment refuse
+    each other. `g:over` is false while a round is on, so a score that
+    arrives after the race has ended is refused instead of changing the
+    result. Write when the score changes, at most about once a second, and
+    at once when the run ends: a page takes in other devices' changes only
+    while none of its own writes is on its way, so a page that writes all
+    the time falls behind. `run` holds enough of the play (the board, the
+    pile) to carry on if the app reopens, within 4000 characters.
+  - Read every seat's key for this round (skip one whose `round` does not
+    match: it is from an earlier race) and take each player's id and name
+    from the key itself, so someone who sits out after a race stays in its
+    result. Show the standings in one row above the play area, sorted, the
+    player's own entry always in view and finished players marked. A race
+    never pauses: the clock is everyone's.
+  - `update` is conditional on the move counter, so when two devices end
+    the race at once only one ending counts. `topId` is the winner's player
+    id (it fits in a key); a draw counts no win. Every device draws the
+    result from the players' keys: places, names and scores, a tie-break the
+    page states, wins across the evening by player id (they stay with the
+    person, not the seat), Play again, the next length and Sit out
+    (`leave()`).
+  - Rankings belong to the room or the team. There is no ranking across
+    rooms or across dodojo; never promise one.
 - **Asking twice without `confirm()`.** A control that throws work away
   (restart, a new game mid-round) changes its label on the first tap ("Tap
   again to restart") and acts on a second tap within about three seconds,
@@ -252,6 +316,13 @@ await page.addInitScript(({ saved, theme }) => {
   if (theme) document.addEventListener("readystatechange", () => document.documentElement.setAttribute("data-dodojo-theme", theme), { once: true });
 }, { saved: { /* a position to start from */ }, theme: "dark" });
 ```
+
+Test a race with several pages sharing one state: a stand-in whose
+`setState` checks `expect` against the shared values, and which sends every
+change to every page as `dodojo-state-change`. Try three players joining at once, taps during the count, the
+standings following, a player who reopens the page mid-race, one who leaves
+for good, one who sits out after the race, and the same result with one win
+on every page.
 
 `scripts/shoot.mjs` installs the same stand-in: `--state '<json>'` opens the
 page on a saved position, and `--dodojo-theme` sets `data-dodojo-theme` as
