@@ -48,7 +48,9 @@
   <style>:root[data-lang="en"] [lang="zh"], :root[data-lang="en"] [lang="ja"], :root[data-lang="zh"] [lang="en"], :root[data-lang="zh"] [lang="ja"], :root[data-lang="ja"] [lang="en"], :root[data-lang="ja"] [lang="zh"] { display: none; }</style>
   ```
   Pick the default from `navigator.languages`, offer a small switch, keep the
-  choice with `setState`, and set `data-lang` and `lang` on `<html>`. Short
+  choice with `window.dodojo.device` (it is the person's, on their own
+  device, so friends playing the same page each keep theirs; in memory where
+  it is missing), and set `data-lang` and `lang` on `<html>`. Short
   labels that script rewrites (a button's state) may live in a dictionary in
   the script. Write each language for its readers rather than translating
   word for word, and fit the longest label in each.

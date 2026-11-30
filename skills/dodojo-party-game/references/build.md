@@ -139,7 +139,9 @@ function deviceLang() {
   const l = String(navigator.languages?.[0] || navigator.language || "en").toLowerCase();
   return l.startsWith("zh") ? "zh" : l.startsWith("ja") ? "ja" : "en";
 }
-let lang = state.lang || deviceLang();
+// The language is this person's, on their device: never a key everyone reads.
+let lang = window.dodojo?.device?.get("lang") || deviceLang();
+const setLang = next => { lang = next; window.dodojo?.device?.set("lang", next); applyLang(); };
 function applyLang() {
   document.documentElement.lang = { en: "en", zh: "zh-CN", ja: "ja" }[lang];
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = PACKS[lang].ui[el.dataset.t]; });

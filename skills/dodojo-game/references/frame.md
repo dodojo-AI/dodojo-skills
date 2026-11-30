@@ -159,8 +159,12 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   `mine`; `status` (`"seating"`, `"playing"` or `"over"`); `round`; `first`
   (the seat that starts this round, which moves on every round); `turn`;
   `myTurn`; `winner` (a seat or `"draw"`); `restartBy`; `spectator`; and
-  `alone` (true when one device plays every seat). The calls are `sit(seat)`,
-  `leave(seat)` (between rounds only), `move(patch, { next, winner })`,
+  `alone` (true when one device plays every seat). Besides `seats` and
+  `fresh`, `dodojo.game` takes `first: round => seat` (who starts each
+  round), `min`, `patience` and `waiting` (below). The calls are `sit(seat)`,
+  `leave(seat)` (between rounds only), `move(patch, { next, winner })`
+  (`next` is a seat; without it the turn goes to the next seat taken, in
+  seat order),
   `update(patch, { turn })` (a change outside a turn: an undo the rules allow,
   or the end of a race), `resign(patch)`,
   `restart()` (at once when the round is over or nobody else plays; mid-round
@@ -171,17 +175,23 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   page whose turn it is, who is waiting for a seat and who asked to restart.
   In a team space, or a game room friends join in the dodojo app by its
   code, its link or its QR code, each player plays from their own device,
-  the last seat taken starts the first round, and closing the app does not
+  taking the last seat starts the first round, and closing the app does not
   leave the game (a player whose turn it is and who is away hears that it is
   their turn);
-  elsewhere one device plays every seat. When `dodojo.game` is missing (an
+  elsewhere one device plays every seat, nobody sits and `fresh` never runs:
+  `dodojo.game` is for play on several devices only, so a game passed
+  around one phone keeps its own players, turn and round in the page's keys
+  (the one place a page does). When `dodojo.game` is missing (an
   older app, or outside dodojo), the game is played on one device.
   A party game for however many come passes `min`:
   `dodojo.game({ seats: ["p1", …, "p8"], min: 2, … })` (at most 8 seats).
   Then `game.state.seated` lists the seats taken, `ready` says enough have
   sat, `canStart` says this person may start, and `start()` begins the round
-  for those seated; turns go round the seats taken, and someone who arrives
-  mid-round sits for the next round. An app whose `game.state.min` is
+  for those seated; turns go round the seats taken. Someone who arrives
+  mid-round cannot sit (`sit` resolves false while a round is playing):
+  remember that they asked and sit them from `onChange` once the round is
+  over. Up to eight people play on their own phones; a bigger group passes
+  phones. An app whose `game.state.min` is
   undefined predates this: play on one device there. Keep each person's own
   choices (language, sound) out of keys everyone reads: keep them with
   `dodojo.device`, and where that is missing (an older app) in memory or
@@ -230,6 +240,18 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
     than undo.
   - `onChange` listeners run after each of the page's own calls (and again
     if one is refused) and on every change from another device.
+  - A phase where everyone acts at once (answers, votes): each player
+    writes only their own key with `setState`, conditional on the round
+    being on (`{ expect: { "g:round": round, "g:over": false } }`), never
+    through `move` or `update` (their condition on the move counter would
+    make players writing at the same moment refuse each other). Any seated
+    device ends the round once all have answered or the clock ran out, with
+    `game.update({ ...result, "g:over": true, "g:winner": seat })`; an
+    answer that lands at the very moment it ends may be left out of the
+    result, so count from the state that device holds.
+  - Clocks: on several devices a clock runs from a time on the clock kept
+    in the state (or `game.state.movedAt`) and never pauses, since it is
+    everyone's; on one device passed around, it pauses with the page.
 - **Someone who walks away.** Closing the app is not leaving, so a round
   can wait forever on a player who has gone. `dodojo.game({ …, patience:
   60 })` lets the others act once the round has waited that many seconds on
@@ -237,19 +259,28 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   a second or two and now and then by more). `game.state.waiting` lists the
   seats the round waits on: the one whose turn it is, unless the page passes
   `waiting: state => seats` for a phase where everyone acts at once (those
-  who have not voted yet, by the page's own keys from `getState()`).
+  who have not voted yet, by the page's own keys from `getState()`); it
+  returns a list of seats, and anything else means the default.
   `game.state.idle` gives each seat's seconds since it last did anything or
   was last asked to, and `canTakeOver` and `canVacate` (a list of seats) say
   what this person may do now; `onChange` runs when they change, from a
   timer on this device, with nothing written.
-  - Show it in the status strip («Ana has been away 1:12», counted on a
-    local timer from `idle`) with Play for Ana: `game.takeOver(patch, {
+  - Show it on a fixed-height line under the play area, or in the status
+    strip when it fits («Ana has been away 1:12», counted on a local timer
+    from `idle`), with Play for Ana. In a turn: `game.takeOver(patch, {
     next, winner })` makes her move, which the page chooses (its computer
-    opponent's move, or a pass), and the turn moves on as with `move`.
+    opponent's move, or a pass), and the turn moves on as with `move`
+    (`canTakeOver` is true only while the round waits on the turn alone).
+    In a phase where everyone acts at once, playing for her is writing her
+    a blank answer, offered while `canVacate` lists her:
+    `setState({ ["vote:" + seat]: "skip" }, { expect: { ["vote:" + seat]:
+    null, "g:round": round, "g:over": false } })`.
   - Add Free the seat: `game.vacate(seat, patch)` between rounds frees it,
     and mid-round counts as her resigning, so with `min` the round goes on
     while enough remain (the turn passes on if it was hers; `patch` tidies
-    the page's own keys, such as her hand or her vote) and otherwise it ends.
+    the page's own keys, such as her hand or her vote, or moves the phase on
+    or calls the round off when she held its secret) and otherwise it ends
+    with no winner: say that too few are left and offer the next round.
   - Both resolve false when she acts first or someone else got there first.
     Any write a seated player makes, through the game or `setState`, counts
     as being there; nothing is written on a timer to stay seated. Where
