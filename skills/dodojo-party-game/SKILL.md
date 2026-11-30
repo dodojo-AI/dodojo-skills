@@ -238,6 +238,15 @@ and copy are in [references/fundamentals.md](references/fundamentals.md).
   several touches and a stand-in for `window.dodojo`.
 - Read each prompt list once more for duplicates, giveaways and anything
   unkind.
+- In the dodojo desktop app, `play_webpage` plays it for you as people will:
+  taps, swipes, keys and typing on a phone or a computer, `read` and `eval` to
+  see where things stand, screenshots at the moments that matter, the app
+  closed and opened again. A game people play on their own phones gets as many
+  phones as it seats (`players`, up to 8, sharing one state as a group or a
+  game room does): play everyone sitting down at once, two acting at the same
+  moment (`together`), someone losing the connection and coming back (`offline`), reopening
+  the app (`close`, `reopen`), walking away (`clock` past `patience`), and a
+  second round; every screen should then show the same game.
 - Look at the page at 360 and 390px wide and in the Note column, in both
   themes and every language: the word that matters reads at arm's length,
   labels stay on one line, nothing shifts during play, and the first screen

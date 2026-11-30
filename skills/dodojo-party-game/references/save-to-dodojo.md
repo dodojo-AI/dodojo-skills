@@ -20,7 +20,10 @@ phone and the computer, and keeps what they tick and type.
 ## Saving
 
 1. Inside the dodojo desktop app, call `preview_webpage` on the page in your
-   working folder and fix what it shows before saving.
+   working folder and fix what it shows, then play it with `play_webpage`
+   (taps, keys and, for a game people play together, several phones at once,
+   with someone offline, reopening the app or walking away) and fix what it
+   finds before saving.
 2. Upload each file: `begin_attachment_upload`, then PUT the exact bytes to
    the returned private URL with the returned headers, then pass
    `{ "upload_id": … }` in `attachments`. Small files may go inline as base64

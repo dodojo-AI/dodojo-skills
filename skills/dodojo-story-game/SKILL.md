@@ -186,6 +186,10 @@ copy in [references/fundamentals.md](references/fundamentals.md).
   start again from a chapter.
 - Read the whole story once more for consistency: names, times, the facts a
   clue relies on.
+- In the dodojo desktop app, `play_webpage` plays it for you as a person will:
+  taps, swipes, keys and typing on a phone or a computer, `read` and `eval` to
+  see where things stand, screenshots at the moments that matter, and the app
+  closed and opened again in the middle.
 - Look at the page at 360 and 390px wide and in the Note column, in both
   themes: the scene text comfortable to read, the choices right under it,
   the first screen a good cover. Use `preview_webpage` in the dodojo desktop

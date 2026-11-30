@@ -201,6 +201,10 @@ copy are in [references/fundamentals.md](references/fundamentals.md).
   a solve, a hint at the start and near the end, restart); reopen mid-level
   and after a solve; check the daily puzzle on two "days" by changing the
   date. [references/build.md](references/build.md) has a Playwright pattern.
+- In the dodojo desktop app, `play_webpage` plays it for you as a person will:
+  taps, swipes, keys and typing on a phone or a computer, `read` and `eval` to
+  see where things stand, screenshots at the moments that matter, and the app
+  closed and opened again in the middle.
 - Look at the page at 360 and 390px wide and in the Note column, in both
   themes: the grid, the strip and the tools on screen together, clues
   readable, nothing shifts, the first screen a good cover. Use
