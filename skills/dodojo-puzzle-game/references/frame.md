@@ -191,7 +191,10 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   mid-round cannot sit (`sit` resolves false while a round is playing):
   remember that they asked and sit them from `onChange` once the round is
   over. Up to eight people play on their own phones; a bigger group passes
-  phones. An app whose `game.state.min` is
+  phones. A seat shows the moment it is taken, so never let Join turn into
+  Start under the same finger: put Start elsewhere, or ignore taps on it for
+  about a second after this person's seat appears (simulated phones: a
+  double tap on Join started the game for everyone, four times in four). An app whose `game.state.min` is
   undefined predates this: play on one device there. Keep each person's own
   choices (language, sound) out of keys everyone reads: keep them with
   `dodojo.device`, and where that is missing (an older app) in memory or
@@ -281,6 +284,11 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
     the page's own keys, such as her hand or her vote, or moves the phase on
     or calls the round off when she held its secret) and otherwise it ends
     with no winner: say that too few are left and offer the next round.
+  - Between rounds `canVacate` only says that nothing has moved and the seat
+    has written nothing for `patience`: someone who only watches or guesses
+    looks the same as someone who left. Offer Free the seat between rounds
+    only for a seat the round had to play around (mark it when you skip or
+    play for them), never for everyone quiet.
   - Both resolve false when she acts first or someone else got there first.
     Any write a seated player makes, through the game or `setState`, counts
     as being there; nothing is written on a timer to stay seated. Where
