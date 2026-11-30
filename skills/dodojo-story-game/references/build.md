@@ -239,8 +239,9 @@ for (const [id, s] of scenes) if (s.words > 160) console.log("LONG", id, s.words
 
 - Save `pack()` after every choice, a solved lock and a hint; the endings
   reached survive a restart.
-- In dodojo the state is the owner's: a gift sent as a shared link starts
-  fresh for each visitor, which suits a gift.
+- In dodojo each reader keeps their own: a gift sent as a shared link starts
+  fresh for the recipient and keeps their progress once they are signed in,
+  apart from the owner's.
 
 ## Sound without files
 

@@ -45,8 +45,8 @@ on any of their devices. Outside dodojo the same file opens in any browser.
   - *Read by a host*: one person runs the game and reads aloud (a quiz night,
     the narrator of a hidden-role game).
   - *On everyone's own phone*: only when the Note is in a dodojo team space,
-    or opened as a game room that friends join by typing its code in the
-    dodojo app, where the page's state is shared live and `dodojo.game`
+    or opened as a game room that friends join in the dodojo app by its
+    code, link or QR code, where the page's state is shared live and `dodojo.game`
     keeps seats and turns, with `min` for however many come
     ([references/frame.md](references/frame.md)). Elsewhere one device plays
     every seat; say so in one line if the person asked for online play.

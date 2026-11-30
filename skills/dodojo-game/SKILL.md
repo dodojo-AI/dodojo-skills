@@ -193,8 +193,10 @@ Follow [references/build.md](references/build.md) for the details. In short:
 - A game with chance keeps its seed, so reopening continues the same deal.
 - Record a result once, at the move that ends the game, in the same `setState`
   call, so reopening a finished game never counts it twice.
-- Outside a team space only the owner's state is kept: on a shared page each
-  visitor starts a fresh game, which needs no explanation. In a team space the
+- Outside a team space each player keeps their own game: the owner theirs,
+  and anyone signed in to dodojo who opens the shared page theirs, apart
+  from the owner's (a visitor not signed in starts a fresh game each time,
+  which needs no explanation). In a team space the
   state is the team's, and each player can play from their own device: keep
   seats, turns, rounds and restarts with `window.dodojo.game`
   ([references/frame.md](references/frame.md)), let only the seated player

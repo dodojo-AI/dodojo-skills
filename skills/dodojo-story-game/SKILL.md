@@ -163,8 +163,9 @@ played: about 700px tall on a phone. From the top:
 - Keep the endings reached across play-throughs; a new play-through keeps
   them and offers to start from a chapter.
 - A gift's progress is the recipient's: in a team space it is shared with the
-  people in it; elsewhere a shared page starts fresh for each visitor, which
-  suits a gift sent as a link.
+  people in it; elsewhere someone signed in to dodojo who opens the shared
+  link keeps their own progress, apart from the owner's, and a visitor not
+  signed in starts fresh, which still suits a gift sent as a link.
 - Outside dodojo keep everything in memory and carry on.
 
 The page's frame (one file, no network requests, what is blocked, the state

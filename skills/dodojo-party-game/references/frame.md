@@ -126,8 +126,12 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   `data-dodojo-key` fields are filled once the page has loaded, just before
   `window` receives `dodojo-ready`; script that depends on them reads
   `getState()` at start and draws again on that event.
-- **Whose state.** Only the owner's values are kept: on a page shared with
-  someone else, their changes last for the visit. In a dodojo **team space**
+- **Whose state.** Each person keeps their own values: the Note's owner, and
+  anyone else signed in to dodojo who opens it (by its link, saved, or
+  shared with them), whose values are theirs alone and never the owner's;
+  someone not signed in keeps their changes for the visit. So a best score
+  or a level reached is the player's own: keep it in the page's state as for
+  the owner. In a dodojo **team space**
   the values are the team's: everyone who can edit the Note changes the same
   values and sees each change live. `window.dodojo.viewer` is `{ id, name }`
   for whoever is looking, or null (the id is the same for one person on every
@@ -135,6 +139,16 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   who may only watch. `setState(patch, { expect: { name: value } })` writes
   only while each named value is still that (null = absent) and resolves
   false otherwise, the page already holding the current values.
+- **This person's own settings.** A setting that belongs to the person on
+  this device rather than to the page (a language, sound on or off, a tip
+  they closed) goes in `window.dodojo.device`, which dodojo keeps on their
+  device for this page only, never syncs and never shows anyone else:
+  `device.get(key)` returns it at once (any JSON value, or null),
+  `device.set(key, value)` keeps it and returns a Promise that resolves true
+  once kept (false where nothing can be kept, such as a cover; the value
+  still lasts for the visit), `set(key, null)` forgets it, and
+  `device.keys()` lists the keys; at most 8 KB per page. Where
+  `window.dodojo?.device` is missing (an older app), keep it in memory.
 - **Several players on their own devices.** A game for several people uses
   `window.dodojo.game`; never keep seats, turns, rounds or restarts in the
   page's own keys.
@@ -155,9 +169,11 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   so and redraw); `onChange(listener)` follows every change. Write the game's
   own values only through these calls, draw from `game.state`, and say on the
   page whose turn it is, who is waiting for a seat and who asked to restart.
-  In a team space, or a game room friends join by typing its code in the
-  dodojo app, each player plays from their own device, the last seat taken
-  starts the first round, and closing the app does not leave the game;
+  In a team space, or a game room friends join in the dodojo app by its
+  code, its link or its QR code, each player plays from their own device,
+  the last seat taken starts the first round, and closing the app does not
+  leave the game (a player whose turn it is and who is away hears that it is
+  their turn);
   elsewhere one device plays every seat. When `dodojo.game` is missing (an
   older app, or outside dodojo), the game is played on one device.
   A party game for however many come passes `min`:
@@ -167,9 +183,9 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   for those seated; turns go round the seats taken, and someone who arrives
   mid-round sits for the next round. An app whose `game.state.min` is
   undefined predates this: play on one device there. Keep each person's own
-  choices (language, sound) out of keys everyone reads: page storage
-  (`localStorage`) is blocked, so keep them in memory or under a key named
-  with their viewer id (`"pref:" + dodojo.viewer.id`).
+  choices (language, sound) out of keys everyone reads: keep them with
+  `dodojo.device`, and where that is missing (an older app) in memory or
+  under a key named with their viewer id (`"pref:" + dodojo.viewer.id`).
   In detail, as the runtime does it:
   ```js
   game.state === {
@@ -183,6 +199,12 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
     winner: null,              // a seat, "draw" or null
     restartBy: null,           // the seat that asked for a restart
     spectator: false, alone: false,
+    patience: 60,              // seconds the round waits on someone
+    movedAt: null,             // when the game last moved on (ms), or null
+    waiting: [],               // the seats the round waits on now
+    idle: { A: 0 },            // whole seconds since each seat taken acted
+    canTakeOver: false,        // this person may play the waiting turn
+    canVacate: [],             // seats this person may free
   };
   ```
   - The game's own values (the board, the moves) are ordinary page keys:
@@ -192,8 +214,10 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
     turn, so a result or a record can go in the same `move` as the winning
     move.
   - In a team space `status` is `"seating"` until every seat is taken
-    (nobody can move); the last `sit` deals round 1 with `fresh(1)`, and the
-    first seat (`seats[0]`, or what `first(round)` returns) moves first. The
+    (nobody can move); the last `sit` deals round 1 with `fresh(1)`, which
+    runs with that seat already in `game.state` (deal from
+    `game.state.seated`; with `min`, a full table still waits for
+    `start()`), and the first seat (`seats[0]`, or what `first(round)` returns) moves first. The
     first seat moves on by one every round. Outside a team space round 1 is
     playing at once and `myTurn` is always true: the page moves for every
     seat.
@@ -206,6 +230,30 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
     than undo.
   - `onChange` listeners run after each of the page's own calls (and again
     if one is refused) and on every change from another device.
+- **Someone who walks away.** Closing the app is not leaving, so a round
+  can wait forever on a player who has gone. `dodojo.game({ …, patience:
+  60 })` lets the others act once the round has waited that many seconds on
+  someone (60 by default; keep it at 30 or more, as phones' clocks differ by
+  a second or two and now and then by more). `game.state.waiting` lists the
+  seats the round waits on: the one whose turn it is, unless the page passes
+  `waiting: state => seats` for a phase where everyone acts at once (those
+  who have not voted yet, by the page's own keys from `getState()`).
+  `game.state.idle` gives each seat's seconds since it last did anything or
+  was last asked to, and `canTakeOver` and `canVacate` (a list of seats) say
+  what this person may do now; `onChange` runs when they change, from a
+  timer on this device, with nothing written.
+  - Show it in the status strip («Ana has been away 1:12», counted on a
+    local timer from `idle`) with Play for Ana: `game.takeOver(patch, {
+    next, winner })` makes her move, which the page chooses (its computer
+    opponent's move, or a pass), and the turn moves on as with `move`.
+  - Add Free the seat: `game.vacate(seat, patch)` between rounds frees it,
+    and mid-round counts as her resigning, so with `min` the round goes on
+    while enough remain (the turn passes on if it was hers; `patch` tidies
+    the page's own keys, such as her hand or her vote) and otherwise it ends.
+  - Both resolve false when she acts first or someone else got there first.
+    Any write a seated player makes, through the game or `setState`, counts
+    as being there; nothing is written on a timer to stay seated. Where
+    `game.takeOver` is missing (an older app), offer neither.
 - **A race ranked live.** Any game scored by points or time (an arcade run,
   a puzzle against the clock, a quiz) can be raced by friends in a game room
   or a team space, each on their own phone, with live standings. It uses
@@ -217,7 +265,7 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   under `g:` belong to `dodojo.game`; `game.state.round` is a number.
   ```js
   const SEATS = ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"];
-  const game = dodojo.game({ seats: SEATS, min: 1, fresh: () => {
+  const game = dodojo.game({ seats: SEATS, min: 1, waiting: () => [], fresh: () => {
     const patch = { seed: (Math.random() * 2 ** 32) >>> 0 || 1, opensAt: Date.now() + 3500, length: dodojo.getState().pick || 180 };
     for (const s of SEATS) patch["score:" + s] = null;   // nothing carries over from the last race
     return patch;
@@ -248,9 +296,9 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
     each other. `g:over` is false while a round is on, so a score that
     arrives after the race has ended is refused instead of changing the
     result. Write when the score changes, at most about once a second, and
-    at once when the run ends: a page takes in other devices' changes only
-    while none of its own writes is on its way, so a page that writes all
-    the time falls behind. `run` holds enough of the play (the board, the
+    at once when the run ends: a page takes in other devices' changes once
+    its own writes have landed, so a page that writes all the time falls
+    behind. `run` holds enough of the play (the board, the
     pile) to carry on if the app reopens, within 4000 characters.
   - Read every seat's key for this round (skip one whose `round` does not
     match: it is from an earlier race) and take each player's id and name
