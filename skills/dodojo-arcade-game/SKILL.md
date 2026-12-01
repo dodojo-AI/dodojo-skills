@@ -166,8 +166,9 @@ Follow [references/build.md](references/build.md) for the code. In short:
   page is scrolled away, not hidden) and on the pause control; a paused run shows the scene frozen with "Tap to carry on". A run
   in progress does not need to survive a reload; the records do.
 - Outside dodojo keep everything in memory and carry on.
-- Race friends: in a dodojo game room (friends join by its code) or a team
-  space, everyone shares the page's state, so there the run becomes a race:
+- Race friends, in every arcade game from its first version: in a dodojo
+  game room (friends join by its code) or a team space, everyone shares the
+  page's state, so there the run becomes a race:
   Join and Start, the same seed for everyone after a three-second count, a
   length of two, three or five minutes, live standings above the playfield,
   a winner and wins across the evening ("A race ranked live" in

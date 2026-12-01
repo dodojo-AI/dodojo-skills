@@ -293,9 +293,11 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
     Any write a seated player makes, through the game or `setState`, counts
     as being there; nothing is written on a timer to stay seated. Where
     `game.takeOver` is missing (an older app), offer neither.
-- **A race ranked live.** Any game scored by points or time (an arcade run,
-  a puzzle against the clock, a quiz) can be raced by friends in a game room
-  or a team space, each on their own phone, with live standings. It uses
+- **A race ranked live.** Every game scored by points or time (an arcade
+  run, a puzzle against the clock, a quiz) is also raced by friends in a game
+  room or a team space, each on their own phone, with live standings and
+  names. Build it into the first version, never as an extra for later: a game
+  without one, opened in a room, puts everyone's runs into one nameless best. It uses
   `dodojo.game` for seats and rounds only, never turns, and runs only where
   `game.state.shared` is true and `game.state.min` is a number; elsewhere,
   the owner's own Note included, the one-person game stays as it is. A
