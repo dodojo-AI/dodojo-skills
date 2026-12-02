@@ -240,15 +240,22 @@ button { font-family: inherit; }
 .lbtn:focus-visible, .wbtns button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .lhint { margin: 0; font-size: 13px; line-height: 1.4; font-weight: 600; color: rgba(226, 223, 186, .82); text-wrap: balance; }
 .wline1 { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; font-size: 19px; line-height: 1.3; font-weight: 800; color: #fbf8e4; }
-.wline1 span:last-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* whose turn: the words stay whole; the line shrinks to fit (fitWait), and only a name too long even then is cut */
+.wline1 .wt { display: flex; min-width: 0; overflow: hidden; }
+.wline1 .wa { flex: none; white-space: pre; }
+.wline1 .wn { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :lang(zh) .wline1, :lang(ja) .wline1 { font-size: 18px; }
 .wline2 { margin: 0; font-size: 13px; line-height: 1.4; font-weight: 650; color: var(--stamp); }
 .wline2.you { color: #ffd84a; }
 .wline2.ask { font-size: 16px; font-weight: 750; color: #fbf8e4; text-wrap: balance; }
+.awayrow { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .wbtns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .wbtns button { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, .2); background: #fffaf0; color: var(--tape-ink);
   font: 750 14px/1 var(--font); white-space: nowrap; cursor: pointer; }
 .wbtns button.yes { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.wbtns button.arm { background: var(--danger); color: #fff; border-color: transparent; }
+/* a button whose action just changed under the finger ignores taps for a moment */
+.cool { opacity: .55; transition: opacity .2s; }
 
 .flash { position: absolute; inset: 0; border-radius: 18px; background: #fff3c9; opacity: 0; pointer-events: none; }
 .device.boom .flash { animation: flash .55s ease-out; }
@@ -306,6 +313,8 @@ h2 small { font-size: 13px; font-weight: 500; color: var(--soft); white-space: n
 .board .tag { font-size: 12px; color: var(--danger); font-weight: 700; margin-left: 4px; }
 .board .row-btn { margin-top: 10px; height: 36px; font-size: 13px; padding: 0 12px; }
 .board li.me .nm { text-decoration: underline 2px var(--accent); text-underline-offset: 3px; }
+.board li.gone .nm, .board li.gone .cnt { color: var(--soft); }
+.board li.gone .lamp { --c: var(--line); color: var(--soft); }
 .seg-ctl:has(input:disabled) { opacity: .55; }
 .seg-ctl label:has(input:disabled), .seg-ctl input:disabled, .check:has(input:disabled) { cursor: default; }
 .check:has(input:disabled) { opacity: .55; }
@@ -330,6 +339,48 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
   .device.boom .case, .device.boom .flash, .shake, .sparkw::before, .k.ok.pulse::after, .blink .big polygon.on { animation: none !important; }
   .burn, .sparkw, .board .bar span { transition: none; }
 }
+
+/* full screen: dodojo's own game screen (dodojo.screen === "full", html[data-dodojo-screen=full]).
+   The phone becomes the bomb box: the hazard stripe runs round the screen's edge and the olive case fills it, with
+   the box's insides centred and as large as the height allows. Whose turn floats at the top between dodojo's two
+   round buttons, the row floats over the bottom of the case, and the reading waits behind a ? as a sheet. */
+.full-only { display: none !important; }
+.ml > [lang] { display: none; }   /* the new buttons' names, read in the page's language only */
+:root:lang(en) .ml > [lang="en"], :root:lang(zh) .ml > [lang="zh"], :root:lang(ja) .ml > [lang="ja"] { display: inline; }
+:root[data-dodojo-screen="full"], :root[data-dodojo-screen="full"] body { height: 100%; overflow: hidden; }
+:root[data-dodojo-screen="full"] body { padding: 0; background: var(--olive-lo); }
+:root[data-dodojo-screen="full"] .wrap { display: block; max-width: none; height: 100%; }
+:root[data-dodojo-screen="full"] .game { display: block; max-width: none; margin: 0; }
+:root[data-dodojo-screen="full"] .device { position: fixed; inset: 0; border-radius: 0; padding: 7px; box-shadow: none; }
+:root[data-dodojo-screen="full"] .device:focus-visible { outline-offset: -4px; }
+:root[data-dodojo-screen="full"] .flash { border-radius: 0; }
+:root[data-dodojo-screen="full"] .case {
+  height: 100%; border-radius: 12px; padding: 60px 16px 96px;
+  grid-template-columns: minmax(0, 480px); justify-content: center; align-content: center;
+}
+:root[data-dodojo-screen="full"] .k { height: clamp(46px, calc((100vh - 500px) / 4.2), 62px); }
+:root[data-dodojo-screen="full"] .status { position: fixed; top: 0; left: max(56px, calc(50% - 240px)); right: max(56px, calc(50% - 240px)); z-index: 5; color: #fbf8e4; }
+:root[data-dodojo-screen="full"] .status small { color: var(--stamp); }
+:root[data-dodojo-screen="full"] .left.hot b { color: #ff8f72; }
+:root[data-dodojo-screen="full"] .controls { position: fixed; left: 14px; right: 14px; bottom: 28px; z-index: 5; max-width: 480px; margin: 0 auto; }
+:root[data-dodojo-screen="full"] .controls .btn:not(.primary):not(.arm), :root[data-dodojo-screen="full"] .stepper {
+  background: rgba(18, 19, 12, .5); border-color: rgba(226, 223, 186, .24); color: #fbf8e4;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+:root[data-dodojo-screen="full"] .stepper button { color: #fbf8e4; }
+:root[data-dodojo-screen="full"] .stepper output svg { color: var(--stamp); }
+:root[data-dodojo-screen="full"].shared #leaveBtn { color: var(--stamp); }
+@media (max-width: 379px) { :root[data-dodojo-screen="full"] .stepper output svg { display: none; } }
+:root[data-dodojo-screen="full"] .full-only { display: grid !important; }
+:root[data-dodojo-screen="full"] .rules-mark { font: 800 20px/1 var(--font); }
+:root[data-dodojo-screen="full"] .side { display: none; }
+:root[data-dodojo-screen="full"].rules-open .side {
+  display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  max-width: 760px; max-height: 62%; margin: 0 auto; overflow: auto; overscroll-behavior: contain;
+  padding: 18px 18px 40px; background: var(--paper); color: var(--ink); border-radius: 18px 18px 0 0; box-shadow: 0 -14px 40px rgba(0, 0, 0, .45);
+  touch-action: pan-y; user-select: text; -webkit-user-select: text;
+}
+:root[data-dodojo-screen="full"] .rules-close { position: sticky; top: 0; justify-self: end; width: 44px; margin: -4px -4px -58px 0; z-index: 1; font-size: 17px; }
 </style>
 </head>
 <body>
@@ -372,7 +423,7 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
             <button class="k bk" data-k="back" tabindex="-1" aria-label="Delete" data-i18n-aria="del">⌫</button><button class="k" data-k="0" tabindex="-1">0</button><button class="k ok" data-k="ok" id="okKey" tabindex="-1">OK</button>
           </div>
           <div class="banner" id="banner" hidden>
-            <div class="boomword" data-i18n="boom">BOOM!</div>
+            <div class="boomword" id="boomWord">BOOM!</div>
             <div class="line1" id="bLine1">P1 hit 42</div>
             <div class="line2" id="bLine2">1st boom tonight · P1 starts next</div>
             <div class="dare" id="dare"><small data-i18n="forfeit">Forfeit</small><p id="dareText"></p><button id="dareNext" type="button" data-i18n="swap">Swap</button></div>
@@ -387,6 +438,7 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
             <div class="wline1" id="waitLine1"></div>
             <p class="wline2" id="waitLine2"></p>
             <div class="wbtns" id="waitBtns"><button class="yes" id="askYes" type="button">Start over</button><button id="askNo" type="button">Keep playing</button></div>
+            <div class="awayrow" id="away" hidden><p class="wline2" id="awayText"></p><div class="wbtns"><button id="awayPlay" type="button">Skip</button><button id="awayFree" type="button">Free the seat</button></div></div>
           </div>
         </div>
       </div>
@@ -404,10 +456,18 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       <button class="btn icon" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke-width="1.6"/><g class="waves"><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></g><g class="mute"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>
       </button>
+      <button class="btn icon full-only" id="btnRules" type="button" aria-expanded="false" aria-controls="sheet">
+        <span class="rules-mark" aria-hidden="true">?</span>
+        <span class="sr ml"><span lang="en">How to play</span><span lang="zh">怎么玩</span><span lang="ja">遊び方</span></span>
+      </button>
     </div>
   </section>
 
-  <aside class="side">
+  <aside class="side" id="sheet">
+    <button class="btn icon full-only rules-close" id="btnRulesClose" type="button">
+      <span aria-hidden="true">✕</span>
+      <span class="sr ml"><span lang="en">Close</span><span lang="zh">关闭</span><span lang="ja">閉じる</span></span>
+    </button>
     <div class="langs" role="group" aria-label="Language" data-i18n-aria="langAria">
       <button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
@@ -530,8 +590,9 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       hintNeedOneRound: "The round starts as soon as one more player sits down.",
       hintStart: "Anyone seated can start. Others can still join until then.",
       hintFull: "All 8 seats are taken.",
-      watching: "You're watching", waitFor: nm => `Waiting for ${nm} to call…`, youNext: "You're next",
+      watching: "You're watching", waitFor: nm => `${nm} is calling…`, youNext: "You're next",
       queuedNote: "You'll sit in when this round ends.",
+      away: (nm, t) => `${nm} has been away ${t}`, awayPlay: nm => `Skip ${nm}`, awayFree: "Free the seat",
       msgOneThem: (nm, lo) => `One left… ${nm} has to call ${lo}`,
       msgLobby: (lo, hi) => `Once you start, the bomb hides in ${lo}–${hi}`,
       nextRound: "Next round", needTwo: "Needs 2 players", full: "Seats full", leave: "Leave seat",
@@ -545,6 +606,15 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       rangeNext: x => `Next round: 1–${x}.`,
       rulesShared0: ["Players:", "2–8, each on their own phone. Tap Join, then anyone seated taps Start. Turns go in the order people sat down; the lit lamp shows whose turn it is."],
       rulesNoteShared: "The bomb never shows on any screen, but it travels with the shared game data: fair enough for a party, not for stakes. Closing the app keeps your seat.",
+      awayPlayArm: "Tap again to skip", awayFreeArm: "Tap again to free",
+      msgSkip: (nm, lo, hi) => `${nm} was skipped · pick ${lo}–${hi}`,
+      msgFreed: (nm, lo, hi) => `${nm} left · pick ${lo}–${hi}`,
+      offLbl: "Too few players", offName: "Round off", offWord: "ROUND OFF",
+      offLine1: "Too few players left", offLine2: "Needs 2 to play · anyone can join now",
+      msgOff: b => `Round called off · the bomb was ${b}`,
+      unsent: "Not sent · check connection, tap OK", retry: "Not sent · tap OK to send it again",
+      netFail: "Not sent · check your connection",
+      notSeated: "not seated",
       dares: [
         "Say \"I'm totally fine\" in three different voices.",
         "Make an animal noise. Everyone guesses the animal.",
@@ -629,6 +699,7 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       hintFull: "8 个座位都坐满了。",
       watching: "你在旁观", waitFor: nm => `等 ${nm} 报数……`, youNext: "下一个就是你",
       queuedNote: "这局结束后，你就入座。",
+      away: (nm, t) => `${nm} 已经离开 ${t}`, awayPlay: nm => `跳过 ${nm}`, awayFree: "空出座位",
       msgOneThem: (nm, lo) => `只剩一个数了……${nm} 只能报 ${lo}`,
       msgLobby: (lo, hi) => `开局后，炸弹藏在 ${lo}–${hi} 里`,
       nextRound: "下一局", needTwo: "至少要 2 人", full: "座位满了", leave: "离开座位",
@@ -642,6 +713,15 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       rangeNext: x => `下一局用 1–${x}。`,
       rulesShared0: ["人数：", "2–8 人，每人用自己的手机。先点「加入」，入座的人谁都能点「开始」。按入座的先后轮流，座位灯亮着的就是该报数的人。"],
       rulesNoteShared: "炸弹不会出现在任何人的屏幕上，但它跟着共享的游戏数据一起存着：聚会玩玩足够公平，别拿来赌输赢。关掉 App 也不会让出座位。",
+      awayPlayArm: "再点一次跳过", awayFreeArm: "再点一次空出",
+      msgSkip: (nm, lo, hi) => `跳过了 ${nm} · 在 ${lo}–${hi} 里选`,
+      msgFreed: (nm, lo, hi) => `${nm} 离开了 · 在 ${lo}–${hi} 里选`,
+      offLbl: "人数不够", offName: "本局作废", offWord: "本局作废",
+      offLine1: "剩下的人不够了", offLine2: "至少要 2 人 · 现在谁都能加入",
+      msgOff: b => `本局作废 · 炸弹是 ${b}`,
+      unsent: "没发出去 · 检查网络后再按确定", retry: "没发出去 · 再按一次确定",
+      netFail: "没发出去 · 请检查网络",
+      notSeated: "未入座",
       dares: [
         "用三种不同的语气说「我没事」",
         "学一种动物叫，让大家猜是什么",
@@ -726,6 +806,7 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       hintFull: "8席すべて埋まっています。",
       watching: "観戦中", waitFor: nm => `${nm}が考え中…`, youNext: "次はあなたの番",
       queuedNote: "このゲームが終わったら席に着きます。",
+      away: (nm, t) => `${nm}が離れて ${t}`, awayPlay: nm => `${nm}をとばす`, awayFree: "席を空ける",
       msgOneThem: (nm, lo) => `残り1個……${nm}は${lo}を言うしかない`,
       msgLobby: (lo, hi) => `スタートすると${lo}〜${hi}に爆弾が隠れます`,
       nextRound: "次のゲーム", needTwo: "2人から遊べます", full: "満席", leave: "席を立つ",
@@ -739,6 +820,15 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       rangeNext: x => `次のゲームは1–${x}。`,
       rulesShared0: ["人数：", "2〜8人、それぞれ自分のスマホで。「参加」を押して、参加した誰かが「スタート」。座った順に回り、ランプが光っている人の番です。"],
       rulesNoteShared: "爆弾の数字はどの画面にも出ませんが、共有のゲームデータには入っています。パーティーなら十分フェア、賭けには向きません。アプリを閉じても席はそのままです。",
+      awayPlayArm: "もう一度でとばす", awayFreeArm: "もう一度で空ける",
+      msgSkip: (nm, lo, hi) => `${nm}をとばした・${lo}〜${hi}から`,
+      msgFreed: (nm, lo, hi) => `${nm}が抜けた・${lo}〜${hi}から`,
+      offLbl: "人数が足りません", offName: "ノーゲーム", offWord: "ノーゲーム",
+      offLine1: "残りの人数が足りません", offLine2: "2人から遊べます・今なら誰でも参加OK",
+      msgOff: b => `ノーゲーム・爆弾は${b}でした`,
+      unsent: "未送信・接続を確認して「決定」", retry: "未送信・もう一度「決定」",
+      netFail: "未送信・接続を確認してください",
+      notSeated: "席なし",
       dares: [
         "「全然平気」を3種類の言い方で言う",
         "動物の鳴きまねをして、何の動物か当ててもらう",
@@ -778,7 +868,7 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
   try {
     if (api && typeof api.game === "function") {
       game = api.game({
-        seats: SEATS, min: 2,
+        seats: SEATS, min: 2, patience: 60,
         fresh: () => freshShared(),
         // whoever blew up last starts the next round
         first: () => { const s = sget()["nb:loser"]; return SEATS.includes(s) ? s : null; }
@@ -788,9 +878,10 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
   const SHARED = !!(game && game.state && game.state.shared === true && typeof game.state.min === "number");
   // Language and sound belong to each phone; the frame's origin is opaque, so storage may refuse.
   const LS_LANG = "number-bomb:lang", LS_SOUND = "number-bomb:sound";
+  const dev = api && api.device && typeof api.device.get === "function" ? api.device : null, mem = {};
   const local = {
-    get: k => { try { return window.localStorage.getItem(k); } catch { return null; } },
-    set: (k, v) => { try { window.localStorage.setItem(k, v); } catch {} }
+    get: k => { if (dev) { const v = dev.get(k); return v == null ? null : String(v); } try { return window.localStorage.getItem(k); } catch { return k in mem ? mem[k] : null; } },
+    set: (k, v) => { if (dev) { Promise.resolve(dev.set(k, v)).catch(() => {}); return; } try { window.localStorage.setItem(k, v); } catch { mem[k] = v; } }
   };
   const save = patch => { if (SHARED) return; try { const p = api?.setState?.({ v: VERSION, ...patch }); p?.catch?.(() => {}); } catch {} };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -814,6 +905,9 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
   let lang = deviceLang(), T = I18N[lang];
   // shared mode only: the room as last read, the shared settings, and this phone's wish to sit in
   let GS = null, setMax = 100, setDare = true, wantSeat = false, sitting = false, seen = null;
+  // off: the round ended without a boom (a seat was freed and too few were left); board: tonight's tally by person;
+  // lost: who blew up this round ({ r, id, name }); skip: the turn last passed over someone who walked away
+  let off = false, board = [], lost = null, skip = null, netUntil = 0, netTimer = 0;
 
   const nameOf = i => (names[i] || "").trim() || T.defName(i + 1);
   const bombOf = () => Math.floor(mulberry32(seed)() * max) + 1;
@@ -871,8 +965,26 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
 
   // ---------- shared mode: one phone per player ----------
   // Keys: nb:seed / nb:max / nb:g / nb:dare / nb:dareIx = the round (written by fresh() when it starts, nb:g by each call);
-  // nb:loser = who blew up last (starts the next round); nb:loss:<seat> + nb:lossBy:<seat> = the tally, counted for
-  // whoever holds that seat; nb:rounds = booms so far; nb:set:max / nb:set:dare = settings for the next round.
+  // nb:loser = the seat that blew up last (starts the next round); nb:lost = [round, player id, name] of that boom;
+  // nb:b:<player id> = "count|name", the tally, kept with the person so it survives a freed or changed seat
+  // (v2 kept it per seat in nb:loss:<seat> + nb:lossBy:<seat>; still read, never written);
+  // nb:skip = [round, calls, name, "s" | "f"], someone skipped (s) or freed (f) on their turn; nb:rounds = booms so far;
+  // nb:set:max / nb:set:dare = settings for the next round.
+  const tallyKey = id => "nb:b:" + (/^[a-zA-Z0-9._:-]{1,100}$/.test(id) ? id : "h" + hashStr(id));
+  function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+  function parseTally(v) {
+    if (typeof v !== "string" && typeof v !== "number") return null;
+    const s = String(v), i = s.indexOf("|");
+    return { c: clampInt(i < 0 ? s : s.slice(0, i), 0, 99999, 0), name: i < 0 ? "" : s.slice(i + 1) };
+  }
+  // A person's booms tonight: their own key, else what v2 kept under a seat they held.
+  function tallyOf(st, id) {
+    if (!id) return 0;
+    const t = parseTally(st[tallyKey(id)]);
+    if (t) return t.c;
+    for (const s of SEATS) if (st["nb:lossBy:" + s] === id) return clampInt(st["nb:loss:" + s], 0, 99999, 0);
+    return 0;
+  }
   function freshShared() {
     const st = sget();
     return {
@@ -898,7 +1010,15 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     rounds = clampInt(st["nb:rounds"], 0, 1e7, 0);
     dareIx = clampInt(st["nb:dareIx"], 0, 21, 0);
     names = SEATS.map(s => (gs.players[s] ? gs.players[s].name : ""));
-    losses = SEATS.map(s => { const p = gs.players[s]; return p && st["nb:lossBy:" + s] === p.id ? clampInt(st["nb:loss:" + s], 0, 99999, 0) : 0; });
+    losses = SEATS.map(s => { const p = gs.players[s]; return p ? tallyOf(st, p.id) : 0; });
+    // the tally: everyone seated, then anyone who blew up tonight and has since left their seat
+    const ids = new Set();
+    board = gs.seated.map(s => { const p = gs.players[s]; ids.add(tallyKey(p.id)); return { i: SEATS.indexOf(s), name: p.name, c: tallyOf(st, p.id), me: gs.mine.includes(s) }; });
+    for (const k of Object.keys(st)) {
+      if (!k.startsWith("nb:b:") || ids.has(k)) continue;
+      const t = parseTally(st[k]);
+      if (t && t.c > 0) board.push({ i: -1, name: t.name, c: t.c, me: false });
+    }
     if (gs.round >= 1 && st["nb:seed"] !== undefined && st["nb:seed"] !== null) {
       max = MAXES.includes(+st["nb:max"]) ? +st["nb:max"] : 100;
       seed = Number(st["nb:seed"]) >>> 0;
@@ -908,36 +1028,86 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       max = setMax; seed = 0; dareOn = setDare; g = [];
     }
     recompute();
+    off = gs.status === "over" && !R.done;
     turn = gs.turn ? SEATS.indexOf(gs.turn) : R.done ? R.loser : -1;
+    lost = null;
+    try { const a = JSON.parse(st["nb:lost"] || "null"); if (Array.isArray(a) && a[0] === gs.round) lost = { id: a[1], name: String(a[2] || "") }; } catch {}
+    skip = null;
+    try { const a = JSON.parse(st["nb:skip"] || "null"); if (Array.isArray(a) && a[0] === gs.round && a[1] === g.length) skip = { name: String(a[2] || ""), freed: a[3] === "f" }; } catch {}
+    awayKey = watchKey(gs);
   }
+  // Who blew up this round, even if they have left the seat since.
+  const loserName = () => (SHARED && lost && lost.name) || nameOf(R.loser);
+  const loserTimes = () => Math.max(1, SHARED ? (lost ? tallyOf(sget(), lost.id) : losses[R.loser] || 0) : losses[R.loser] || 0);
+  // What the away row depends on; the clock alone changes it, so it is re-read every second.
+  let awayKey = "";
+  const watchKey = s => [s.status, s.round, s.turn, s.canTakeOver, (s.canVacate || []).join(",")].join("|");
   const canCall = () => !SHARED || !!(GS && GS.status === "playing" && GS.myTurn && !R.done);
   const canSeat = () => SHARED && api.writable === true && !!GS.me && GS.mine.length === 0;
   const canEdit = () => SHARED && api.writable === true && GS.mine.length > 0 && GS.status !== "playing";
   // Every game call redraws once it settles; a refused one has already brought the current state.
-  const act = p => { Promise.resolve(p).catch(() => {}).then(() => onShared()); };
+  // Refused although nobody else moved the game, after a trip to the server (a call the page refuses itself
+  // answers at once): the write never got through, as when the phone is offline. Say so instead of nothing.
+  function act(call, refused) {
+    const st = sget(), seq = st["g:seq"] ?? null, round = st["g:round"] ?? null, t0 = performance.now();
+    let p;
+    try { p = call(); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).then(ok => ok, () => false).then(ok => {
+      const now = sget();
+      if (ok === false && performance.now() - t0 > 60) {
+        const same = (now["g:seq"] ?? null) === seq && (now["g:round"] ?? null) === round;
+        if (refused) refused(same); else if (same) netFail();
+      }
+      onShared();
+    });
+  }
+  function netFail() {
+    netUntil = performance.now() + 4000; buzz();
+    clearTimeout(netTimer); netTimer = setTimeout(() => { netUntil = 0; render(); }, 4050);
+  }
   // Settings, the forfeit card and the tally change only between rounds, and never into a round that just started.
   function writeShared(patch) {
     const st = sget();
-    try { act(api.setState(patch, { expect: { "g:round": st["g:round"] ?? null, "g:over": st["g:over"] ?? null } })); } catch {}
+    act(() => api.setState(patch, { expect: { "g:round": st["g:round"] ?? null, "g:over": st["g:over"] ?? null } }));
     onShared();
+  }
+  // "Join next round" is kept on this phone, so closing the app does not forget it.
+  const LS_WANT = "number-bomb:want";
+  function setWant(v) {
+    v = !!v;
+    if (v === wantSeat) return;
+    wantSeat = v;
+    local.set(LS_WANT, v ? String(GS ? GS.round : 0) : null);
+  }
+  function restoreWant() {
+    const r = parseInt(local.get(LS_WANT), 10);
+    if (!Number.isFinite(r)) return;
+    if (canSeat() && GS.round - r <= 1) wantSeat = true;
+    else local.set(LS_WANT, null);
   }
   // The first empty seat; if someone takes it at the same moment, the next one. A refused sit means someone
   // else's write landed first, so each try sees fewer empty seats; a short random pause keeps a table of
   // people all tapping Join at once from colliding again and again.
   async function trySit() {
     if (sitting) return;
-    if (!canSeat()) { wantSeat = false; return; }
+    if (!canSeat()) { setWant(false); return; }
     sitting = true;
+    let stuck = 0;
     try {
       for (let i = 0; i < 12 && canSeat() && GS.status !== "playing"; i++) {
         const seat = SEATS.find(s => !GS.players[s]);
-        if (!seat) { wantSeat = false; break; }
+        if (!seat) { setWant(false); break; }
+        const seq = sget()["g:seq"] ?? null, t0 = performance.now();
         if (await game.sit(seat)) break;
+        // refused with nothing changed: not someone else's seat, the write did not get through. Say so and
+        // forget the wish, so nobody is seated by surprise once the connection comes back; they tap again.
+        if (performance.now() - t0 > 60 && (sget()["g:seq"] ?? null) === seq && ++stuck >= 2) { netFail(); setWant(false); break; }
         await new Promise(r => setTimeout(r, 40 + Math.random() * 160 * Math.min(4, i + 1)));
         loadShared();
       }
     } catch {} finally { sitting = false; }
-    if (GS.mine.length) wantSeat = false;
+    loadShared();
+    if (GS.mine.length) setWant(false);
     render();
   }
   function commitShared(v) {
@@ -947,16 +1117,23 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     const patch = { "nb:g": calls.map(([s, x]) => s + ":" + x).join(",") };
     let end;
     if (v === R.bomb) {
-      const st = sget(), seat = gs.turn, p = gs.players[seat];
-      const before = p && st["nb:lossBy:" + seat] === p.id ? clampInt(st["nb:loss:" + seat], 0, 99999, 0) : 0;
+      const st = sget(), seat = gs.turn, p = gs.players[seat], nm = p ? p.name.slice(0, 40) : "";
       Object.assign(patch, {
-        "nb:loser": seat, ["nb:loss:" + seat]: before + 1, ["nb:lossBy:" + seat]: p ? p.id : null,
+        "nb:loser": seat, "nb:lost": JSON.stringify([gs.round, p ? p.id : null, nm]),
         "nb:rounds": rounds + 1, "nb:dareIx": Math.floor(Math.random() * 22)
       });
+      if (p) patch[tallyKey(p.id)] = (tallyOf(st, p.id) + 1) + "|" + nm;
       end = { winner: "draw" }; // the round ends with one loser, nobody wins it
     }
     entry = ""; warnMsg = null; disarm();
-    act(game.move(patch, end));
+    // A call that never reached the others (offline) comes back: the number in the readout and a word on why.
+    const sent = { round: gs.round, calls: g.length };
+    // Also when someone else's write landed first (a restart asked, a seat freed) and it is still this turn.
+    act(() => game.move(patch, end), offline => {
+      const now = game.state;
+      if (now.round !== sent.round || !now.myTurn || parseCalls(sget()["nb:g"]).length !== sent.calls) return;
+      entry = String(v); warnMsg = { k: offline ? "unsent" : "retry" }; buzz();
+    });
   }
   // Every change, from this phone or another: read the room, then sound what happened.
   function onShared() {
@@ -980,23 +1157,24 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       }
       if (GS.myTurn && !prev.myTurn) touched();
     }
-    if (GS.mine.length) wantSeat = false;
+    if (GS.mine.length) setWant(false);
     render(); scheduleTick();
     if (wantSeat && !sitting && GS.status !== "playing") trySit();
   }
   function sharedMain() {
+    loadShared();
     const gs = GS;
     if (gs.status === "playing" && !R.done) {
       if (gs.mine.length) {
         if (gs.restartBy) return;
         if (!armed) { armed = true; render(); clearTimeout(armTimer); armTimer = setTimeout(() => { armed = false; render(); }, 3000); return; }
-        disarm(); act(game.restart());
-      } else if (canSeat()) { wantSeat = !wantSeat; click(2400); render(); }
+        disarm(); act(() => game.restart());
+      } else if (canSeat()) { setWant(!wantSeat); click(2400); render(); }
       return;
     }
     if (gs.status === "seating") return;
-    if (gs.mine.length) { if (gs.seated.length >= 2) act(game.restart()); return; }
-    if (canSeat()) { wantSeat = true; trySit(); }
+    if (gs.mine.length) { if (gs.seated.length >= 2) act(() => game.restart()); return; }
+    if (canSeat()) { setWant(true); trySit(); }
   }
 
   // ---------- sound (Web Audio, made on first tap) ----------
@@ -1137,6 +1315,25 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     render();
   }
   function disarm() { armed = false; clearTimeout(armTimer); }
+  // A button whose action changes under the finger (Join becomes Start, Next round becomes Restart, Restart becomes
+  // Tap again) ignores taps for a moment, so a double tap or a tap meant for the old label does not do the new thing.
+  const guards = {};
+  function guardBtn(el, what) {
+    const g = guards[el.id] || (guards[el.id] = { what: undefined, until: 0, timer: 0 });
+    if (g.what !== undefined && g.what !== what && what) {
+      const ms = what === "arm" || /^(queued|joinNext)$/.test(what) && /^(queued|joinNext)$/.test(g.what) ? 450 : 1000;
+      g.until = performance.now() + ms;
+      clearTimeout(g.timer); g.timer = setTimeout(() => el.classList.remove("cool"), ms);
+    }
+    g.what = what;
+    el.classList.toggle("cool", performance.now() < g.until);
+  }
+  const guarded = el => performance.now() < ((guards[el.id] && guards[el.id].until) || 0);
+  // The same for what appears over the keypad while someone may be typing: another player's restart
+  // question (Start over sits where the keys were) and the forfeit card that a double tap on OK lands on.
+  const shownAt = { banner: 0, ask: 0 };
+  let askOn = false;
+  const justShown = what => performance.now() - shownAt[what] < 700;
   function setN(k) {
     if (SHARED) return;
     startAudio();
@@ -1169,10 +1366,13 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
   }
 
   function message() {
+    if (SHARED && netUntil > performance.now()) return [T.netFail, "warn"];
     if (SHARED && GS.status === "seating") return [T.msgLobby(1, max), ""];
-    if (R.done) return [T.msgDone(nameOf(R.loser), R.bomb), "hot"];
-    if (warnMsg) return [warnMsg.k === "empty" ? T.msgEmpty : T.msgRange(warnMsg.lo, warnMsg.hi), "warn"];
+    if (SHARED && off) return [T.msgOff(R.bomb), "hot"];
+    if (R.done) return [T.msgDone(loserName(), R.bomb), "hot"];
+    if (warnMsg) return [warnMsg.k === "empty" ? T.msgEmpty : warnMsg.k === "unsent" ? T.unsent : warnMsg.k === "retry" ? T.retry : T.msgRange(warnMsg.lo, warnMsg.hi), "warn"];
     if (lastOne()) return [canCall() ? T.msgOne(R.lo) : T.msgOneThem(nameOf(turn), R.lo), "hot"];
+    if (SHARED && skip) return [(skip.freed ? T.msgFreed : T.msgSkip)(skip.name, R.lo, R.hi), ""];
     if (g.length) { const [s, v] = g[g.length - 1]; return [T.msgSafe(nameOf(s), v, v > R.bomb), ""]; }
     return [T.msgStart(nameOf(turn), R.lo, R.hi), ""];
   }
@@ -1185,23 +1385,24 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
 
     // status
     const seat = R.done ? R.loser : turn;
-    const lobby = SHARED && GS.status === "seating", live = canCall();
-    if (lobby) {
+    const lobby = SHARED && GS.status === "seating", live = canCall(), dead = SHARED && off;
+    if (lobby || dead) {
+      // nobody is up: how many have sat down (a round called off for too few players says so)
       const k = GS.seated.length;
       $("whoLamp").style.setProperty("--c", COLORS[9]);
       $("whoLamp").textContent = k;
-      $("whoLabel").textContent = T.seatedLbl;
-      $("whoName").textContent = T.seatedOf(k);
+      $("whoLabel").textContent = dead ? T.offLbl : T.seatedLbl;
+      $("whoName").textContent = dead ? T.offName : T.seatedOf(k);
     } else {
       $("whoLamp").style.setProperty("--c", COLORS[seat] || COLORS[0]);
       $("whoLamp").textContent = seat + 1;
       $("whoLabel").textContent = R.done ? T.out : SHARED ? (GS.myTurn ? T.turnYou : g.length === 0 ? T.start : T.upNow) : g.length === 0 ? T.start : T.turn;
-      $("whoName").textContent = nameOf(seat);
+      $("whoName").textContent = R.done ? loserName() : nameOf(seat);
     }
-    if (R.done) { $("leftLabel").textContent = T.bombPre; $("leftNum").textContent = R.bomb; $("leftUnit").textContent = ""; }
+    if (R.done || dead) { $("leftLabel").textContent = T.bombPre; $("leftNum").textContent = R.bomb; $("leftUnit").textContent = ""; }
     else { $("leftLabel").textContent = left === 1 ? T.leftPreOne : T.leftPre; $("leftNum").textContent = left; $("leftUnit").textContent = T.leftUnit; }
     $("leftLabel").hidden = !$("leftLabel").textContent;
-    $("leftBox").classList.toggle("hot", R.done || left <= 5);
+    $("leftBox").classList.toggle("hot", R.done || dead || left <= 5);
 
     // lamps
     let lamps = "";
@@ -1248,16 +1449,23 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     $("okKey").textContent = lone ? T.okOne : T.ok;
     $("okKey").classList.toggle("pulse", lone && live);
 
-    // banner
-    $("banner").hidden = !R.done;
-    $("case").classList.toggle("done", R.done);
+    // banner: the boom, or a round called off because too few were left
+    const bannerOn = R.done || dead;
+    if (bannerOn && $("banner").hidden) shownAt.banner = performance.now();
+    $("banner").hidden = !bannerOn;
+    $("case").classList.toggle("done", R.done || dead);
+    $("boomWord").textContent = dead ? T.offWord : T.boom;
     if (R.done) {
-      const nm = nameOf(R.loser), times = losses[R.loser] || 1;
+      const nm = loserName();
       $("bLine1").textContent = T.line1(nm, R.bomb);
-      $("bLine2").textContent = T.line2(nm, times);
+      $("bLine2").textContent = T.line2(nm, loserTimes());
       $("dare").hidden = !dareOn;
       $("dareText").textContent = T.dares[dareIx] || T.dares[0];
       $("dareNext").hidden = SHARED && !(GS.mine.length && api.writable === true);
+    } else if (dead) {
+      $("bLine1").textContent = T.offLine1;
+      $("bLine2").textContent = T.offLine2;
+      $("dare").hidden = true;
     }
     $("case").classList.toggle("lobby-on", lobby);
     if (SHARED) renderLayers(lobby, live);
@@ -1268,6 +1476,7 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     else {
       nb.textContent = R.done ? T.again : armed ? T.arm : T.restart;
       nb.className = "btn" + (R.done ? " primary" : armed ? " arm" : "");
+      guardBtn(nb, R.done ? "again" : armed ? "arm" : "restart");
     }
     $("countNum").textContent = n;
     $("countWord").textContent = " " + T.players(n);
@@ -1310,15 +1519,19 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       else hint = gs.round >= 1 ? T.hintNeedOneRound : T.hintNeedOne;
       const b = $("lobbyBtn");
       b.hidden = !what; b.textContent = label; b.dataset.act = what;
+      guardBtn(b, what);
       $("lobbyHint").textContent = hint;
     }
     const playing = gs.status === "playing" && !R.done;
     const ask = playing && !!gs.restartBy && mine;
+    if (ask && !askOn) shownAt.ask = performance.now();
+    askOn = ask;
     const show = playing && (!live || ask);
     $("wait").hidden = !show;
-    if (!show) return;
+    if (!show) { clearInterval(awayTimer); $("away").hidden = true; return; }
     const l1 = $("waitLine1"), l2 = $("waitLine2"), yes = $("askYes"), no = $("askNo");
     if (ask) {
+      clearInterval(awayTimer); $("away").hidden = true;
       const asker = SEATS.indexOf(gs.restartBy), mineAsk = gs.mine.includes(gs.restartBy);
       l1.hidden = true;
       l2.textContent = mineAsk ? T.restartMine : T.restartAsk(nameOf(asker));
@@ -1330,7 +1543,9 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
       return;
     }
     l1.hidden = false;
-    l1.innerHTML = `<span class="lamp" style="--c:${COLORS[turn] || COLORS[0]}">${turn + 1}</span><span>${esc(T.waitFor(nameOf(turn)))}</span>`;
+    const [wa, wb = ""] = T.waitFor("\u0001").split("\u0001"), part = t => (t ? `<span class="wa">${esc(t)}</span>` : "");
+    l1.innerHTML = `<span class="lamp" style="--c:${COLORS[turn] || COLORS[0]}">${turn + 1}</span><span class="wt">${part(wa)}<span class="wn">${esc(nameOf(turn))}</span>${part(wb)}</span>`;
+    fitWait();
     const order = gs.seated, next = order[(order.indexOf(gs.turn) + 1) % order.length];
     let line = "", you = false;
     if (!mine) line = wantSeat ? T.queuedNote : T.watching;
@@ -1339,25 +1554,74 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     l2.className = "wline2" + (you ? " you" : "");
     l2.hidden = !line;
     $("waitBtns").hidden = true;
+    renderAway();
+  }
+  // The waiting line keeps its words whole: it steps down from its own size to 14px until the name fits,
+  // and only a name too long even then is cut (the words around it never are).
+  function fitWait() {
+    const wt = document.querySelector("#waitLine1 .wt"), wn = wt && wt.querySelector(".wn");
+    if (!wt || $("wait").hidden) return;
+    wt.style.fontSize = "";
+    for (let fs = parseFloat(getComputedStyle(wt).fontSize); wn.scrollWidth > wn.clientWidth && fs > 14; ) wt.style.fontSize = --fs + "px";
+  }
+  // Someone whose turn it is and who has done nothing for `patience` seconds (an app without
+  // game.takeOver offers nothing): skip them this once, or free their seat for the rest of the evening.
+  // Both sit where the keypad was, so each takes two taps (the first arms it), and neither answers for a
+  // moment after it appears.
+  let awayTimer = 0, awaySeat = null, awayShownAt = 0, awayArm = null, awayArmTimer = 0;
+  function renderAway() {
+    const gs = GS, row = $("away");
+    const seat = gs && gs.status === "playing" && !R.done && gs.turn && !gs.mine.includes(gs.turn) ? gs.turn : null;
+    const can = typeof game.takeOver === "function" && seat && (gs.canTakeOver || (gs.canVacate || []).includes(seat));
+    clearInterval(awayTimer);
+    row.hidden = !can;
+    $("wait").classList.toggle("withaway", !!can);
+    if (!can) { awaySeat = null; disarmAway(); return; }
+    if (awaySeat !== seat) { awaySeat = seat; awayShownAt = performance.now(); disarmAway(); }
+    const i = SEATS.indexOf(seat), since = Date.now() - (gs.idle[seat] || 0) * 1000;
+    const tick = () => { const s = Math.max(0, Math.floor((Date.now() - since) / 1000)); $("awayText").textContent = T.away(nameOf(i), Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")); };
+    tick(); awayTimer = setInterval(tick, 1000);
+    const play = $("awayPlay"), free = $("awayFree"), armP = awayArm && awayArm.what === "play", armF = awayArm && awayArm.what === "free";
+    play.textContent = armP ? T.awayPlayArm : T.awayPlay(nameOf(i)); play.hidden = !gs.canTakeOver; play.dataset.seat = seat; play.classList.toggle("arm", !!armP);
+    free.textContent = armF ? T.awayFreeArm : T.awayFree; free.hidden = !(gs.canVacate || []).includes(seat); free.dataset.seat = seat; free.classList.toggle("arm", !!armF);
+  }
+  function disarmAway() { awayArm = null; clearTimeout(awayArmTimer); }
+  function awayTap(what, seat) {
+    const now = performance.now();
+    if (now - awayShownAt < 700 || (awayArm && now - awayArm.at < 350)) return;
+    loadShared();
+    const s = GS, ok = what === "play" ? s.canTakeOver && s.turn === seat : (s.canVacate || []).includes(seat);
+    if (!ok) { disarmAway(); render(); return; }
+    if (!awayArm || awayArm.what !== what || awayArm.seat !== seat) {
+      awayArm = { what, seat, at: now }; click(2400);
+      clearTimeout(awayArmTimer); awayArmTimer = setTimeout(() => { awayArm = null; render(); }, 3000);
+      render(); return;
+    }
+    disarmAway();
+    const nm = nameOf(SEATS.indexOf(seat)).slice(0, 40), note = JSON.stringify([s.round, g.length, nm, what === "play" ? "s" : "f"]);
+    // skipping keeps the calls as they are and passes the turn on; a freed seat counts as that player leaving the round
+    if (what === "play") act(() => game.takeOver({ "nb:skip": note }, {}));
+    else act(() => game.vacate(seat, { "nb:skip": note }));
   }
 
   // Under the box: Restart (asks the others) during a round, Next round after a boom, Join for whoever is watching.
   function renderSharedControls() {
     const gs = GS, nb = $("newBtn"), mine = gs.mine.length > 0;
-    let label = "", cls = "btn", show = true, off = false;
+    let label = "", cls = "btn", show = true, dis = false, what = "";
     if (gs.status === "seating") show = false;
     else if (gs.status === "playing" && !R.done) {
-      if (mine) { label = armed ? T.arm : T.restart; cls += armed ? " arm" : ""; off = !!gs.restartBy; }
-      else if (canSeat()) { label = wantSeat ? T.joinQueued : T.joinNext; cls += wantSeat ? "" : " primary"; }
+      if (mine) { label = armed ? T.arm : T.restart; cls += armed ? " arm" : ""; dis = !!gs.restartBy; what = armed ? "arm" : "restart"; }
+      else if (canSeat()) { label = wantSeat ? T.joinQueued : T.joinNext; cls += wantSeat ? "" : " primary"; what = wantSeat ? "queued" : "joinNext"; }
       else show = false;
     } else if (mine) {
       const two = gs.seated.length >= 2;
-      label = two ? T.nextRound : T.needTwo; off = !two; cls += " primary";
+      label = two ? T.nextRound : T.needTwo; dis = !two; cls += " primary"; what = two ? "next" : "needTwo";
     } else if (canSeat()) {
       const empty = SEATS.some(s => !gs.players[s]);
-      label = empty ? T.joinNext : T.full; off = !empty; cls += " primary";
+      label = empty ? T.joinNext : T.full; dis = !empty; cls += " primary"; what = empty ? "joinNext" : "full";
     } else show = false;
-    nb.hidden = !show; nb.textContent = label; nb.className = cls; nb.disabled = off;
+    nb.hidden = !show; nb.textContent = label; nb.className = cls; nb.disabled = dis;
+    guardBtn(nb, show ? what : "");
     const lv = $("leaveBtn");
     lv.hidden = !(mine && gs.status !== "playing" && api.writable === true);
     lv.textContent = T.leave;
@@ -1365,12 +1629,14 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
 
   function renderBoard() {
     if (SHARED) {
-      // whoever is seated now; a seat's count belongs to the person who blew up in it
-      const list = GS.seated.map(s => SEATS.indexOf(s)).sort((a, b) => (losses[b] || 0) - (losses[a] || 0) || a - b);
-      const top = Math.max(1, ...list.map(i => losses[i] || 0)), most = Math.max(0, ...list.map(i => losses[i] || 0));
-      $("boardList").innerHTML = list.map(i => {
-        const c = losses[i] || 0, me = GS.mine.includes(SEATS[i]);
-        return `<li${me ? ' class="me"' : ""}><span class="lamp" style="--c:${COLORS[i]}">${i + 1}</span><span class="nm">${esc(nameOf(i))}${me ? `<span class="sr"> (${esc(T.you)})</span>` : ""}</span><span class="bar"><span style="transform:scaleX(${c / top})"></span></span><span class="cnt">${esc(T.cnt(c))}${c > 0 && c === most ? `<span class="tag">${esc(T.most)}</span>` : ""}</span></li>`;
+      // whoever is seated now, then whoever blew up tonight and has left their seat since: counts go with the person
+      const list = board.slice().sort((a, b) => b.c - a.c || (a.i < 0) - (b.i < 0) || a.i - b.i);
+      const top = Math.max(1, ...list.map(r => r.c)), most = Math.max(0, ...list.map(r => r.c));
+      $("boardList").innerHTML = list.map(r => {
+        const c = r.c, gone = r.i < 0, nm = r.name || (gone ? "?" : T.defName(r.i + 1));
+        const lamp = gone ? `<span class="lamp">–</span>` : `<span class="lamp" style="--c:${COLORS[r.i]}">${r.i + 1}</span>`;
+        const sr = r.me ? ` (${T.you})` : gone ? ` (${T.notSeated})` : "";
+        return `<li class="${r.me ? "me" : ""}${gone ? " gone" : ""}">${lamp}<span class="nm">${esc(nm)}${sr ? `<span class="sr">${esc(sr)}</span>` : ""}</span><span class="bar"><span style="transform:scaleX(${c / top})"></span></span><span class="cnt">${esc(T.cnt(c))}${c > 0 && c === most ? `<span class="tag">${esc(T.most)}</span>` : ""}</span></li>`;
       }).join("");
       $("roundsInfo").textContent = T.rounds(rounds);
       const cb = $("clearBtn");
@@ -1407,17 +1673,27 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     try { device.focus({ preventScroll: true }); } catch {}
   });
   function flashKey(k) { const b = $("pad").querySelector(`[data-k="${k}"]`); if (!b || b.disabled) return; b.classList.add("down"); setTimeout(() => b.classList.remove("down"), 110); }
-  device.addEventListener("keydown", e => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target.closest && e.target.closest("button:not(.k)")) return;
-    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); flashKey(e.key); input(e.key); }
-    else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); flashKey("back"); back(); }
-    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flashKey("ok"); enter(); }
+  // Keys work with the bomb box focused or with nothing in particular focused (the page itself), never while
+  // typing a name or on another control. Space presses OK only inside the box, so it still scrolls the Note.
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    const t = e.target, inBox = !!(t && t.nodeType === 1 && device.contains(t));
+    const onPage = !t || t === document.body || t === document.documentElement || t === document;
+    if (!inBox && !onPage) return;
+    if (inBox && t.closest && t.closest("button:not(.k)")) return;
+    const digit = /^[0-9]$/.test(e.key), del = e.key === "Backspace" || e.key === "Delete", ok = e.key === "Enter" || (inBox && e.key === " ");
+    if (!digit && !del && !ok) return;
+    e.preventDefault();
+    if (onPage) { try { device.focus({ preventScroll: true }); } catch {} }
+    if (digit) { flashKey(e.key); input(e.key); }
+    else if (del) { flashKey("back"); back(); }
+    else { flashKey("ok"); enter(); }
   });
   device.addEventListener("pointerdown", () => startAudio());
 
-  $("newBtn").addEventListener("click", () => {
+  $("newBtn").addEventListener("click", e => {
     startAudio();
+    if (guarded(e.currentTarget)) return;
     if (SHARED) { sharedMain(); return; }
     if (R.done || g.length === 0 || armed) { newRound(); return; }
     armed = true; render();
@@ -1434,6 +1710,7 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
   document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang || chosenLang !== lang) setLang(b.dataset.lang, true); }));
   $("dareNext").addEventListener("click", () => {
     startAudio();
+    if (justShown("banner")) return;
     if (SHARED) {
       if (GS.mine.length && GS.status !== "playing") { writeShared({ "nb:dareIx": (dareIx + 1 + Math.floor(Math.random() * 21)) % 22 }); click(2600); }
       return;
@@ -1446,8 +1723,9 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     if (!clearArmed) { clearArmed = true; renderBoard(); clearTimeout(clearTimer); clearTimer = setTimeout(() => { clearArmed = false; renderBoard(); }, 3000); return; }
     clearArmed = false; clearTimeout(clearTimer);
     if (SHARED) {
-      const patch = { "nb:rounds": 0 };
-      SEATS.forEach(s => { patch["nb:loss:" + s] = null; patch["nb:lossBy:" + s] = null; });
+      const st = sget(), patch = { "nb:rounds": 0 };
+      for (const k of Object.keys(st)) if (k.startsWith("nb:b:") && st[k] !== null) patch[k] = null;
+      SEATS.forEach(s => { if (st["nb:loss:" + s] != null) patch["nb:loss:" + s] = null; if (st["nb:lossBy:" + s] != null) patch["nb:lossBy:" + s] = null; });
       writeShared(patch); return;
     }
     losses = Array(10).fill(0); rounds = 0;
@@ -1476,13 +1754,16 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
 
   $("lobbyBtn").addEventListener("click", e => {
     startAudio();
+    if (guarded(e.currentTarget)) return;
     const what = e.currentTarget.dataset.act;
-    if (what === "join") { wantSeat = true; trySit(); }
-    else if (what === "start") act(game.start());
+    if (what === "join") { setWant(true); trySit(); }
+    else if (what === "start") act(() => game.start());
   });
-  $("askYes").addEventListener("click", () => act(game.answerRestart(true)));
-  $("askNo").addEventListener("click", () => act(game.answerRestart(false)));
-  $("leaveBtn").addEventListener("click", () => { wantSeat = false; act(game.leave()); });
+  $("askYes").addEventListener("click", () => { if (!justShown("ask")) act(() => game.answerRestart(true)); });
+  $("askNo").addEventListener("click", () => { if (!justShown("ask")) act(() => game.answerRestart(false)); });
+  $("leaveBtn").addEventListener("click", () => { setWant(false); act(() => game.leave()); });
+  $("awayPlay").addEventListener("click", e => awayTap("play", e.currentTarget.dataset.seat));
+  $("awayFree").addEventListener("click", e => awayTap("free", e.currentTarget.dataset.seat));
 
   if (SHARED) {
     // the seats, turns and round come from the room; language and sound stay with this phone
@@ -1493,9 +1774,16 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
     if (LANGS.includes(l)) chosenLang = l;
     if (local.get(LS_SOUND) === "0") soundOn = false;
     document.addEventListener("pointerdown", () => startAudio(), { capture: true, passive: true });
+    loadShared();
+    restoreWant();
     onShared();
     setLang(chosenLang || deviceLang(), false);
     game.onChange(onShared);
+    // Patience runs out by the clock alone, with nothing written: re-read the room every second, so every
+    // waiting phone offers Skip / Free the seat at once (a timer can be late on a phone that slept), and
+    // the buttons always act on what the room says now.
+    setInterval(() => { if (!document.hidden && watchKey(game.state) !== awayKey) onShared(); }, 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) onShared(); });
     return;
   }
 
@@ -1516,6 +1804,40 @@ details > div { padding-top: 10px; display: grid; gap: 10px; }
 <script>
 // Outside dodojo, show the attached photos from the folder beside the page.
 if (!window.dodojo) document.querySelectorAll('[src^="attachment:"]').forEach(el => { el.src = el.getAttribute('src').slice(11); });
+</script>
+
+<script>
+/* full screen: how to play, the tally, names, settings and rules open as a sheet over the bomb box. A tap outside it
+   only puts it away: its press, release and click stop here, so it never types a digit or presses a button. */
+(function () {
+  const root = document.documentElement;
+  const open = document.getElementById("btnRules"), shut = document.getElementById("btnRulesClose"), read = document.getElementById("sheet");
+  if (!open || !read) return;
+  const showing = () => root.classList.contains("rules-open");
+  const set = on => {
+    root.classList.toggle("rules-open", on);
+    open.setAttribute("aria-expanded", String(on));
+    if (on) { read.scrollTop = 0; (shut || read).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
+  };
+  open.addEventListener("click", event => { event.stopPropagation(); set(!showing()); });
+  if (shut) shut.addEventListener("click", event => { event.stopPropagation(); set(false); });
+  let eatUntil = 0;
+  const stop = event => { if (event.cancelable) event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); };
+  window.addEventListener("pointerdown", event => {
+    if (showing() && !read.contains(event.target) && !open.contains(event.target)) { stop(event); eatUntil = performance.now() + 2500; set(false); }
+    else if (performance.now() < eatUntil) stop(event);
+  }, true);
+  const eat = event => {
+    if (performance.now() >= eatUntil) return;
+    stop(event);
+    if (event.type === "click") eatUntil = 0;
+    else if (event.type !== "mousedown") eatUntil = Math.min(eatUntil, performance.now() + 450);   // the click that ends the tap comes next
+  };
+  for (const type of ["pointerup", "pointercancel", "mousedown", "mouseup", "click", "contextmenu"]) window.addEventListener(type, eat, true);
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && showing()) { stop(event); set(false); } }, true);
+  new MutationObserver(() => { if (showing() && root.getAttribute("data-dodojo-screen") !== "full") set(false); })
+    .observe(root, { attributes: true, attributeFilter: ["data-dodojo-screen"] });
+})();
 </script>
 </body>
 </html>

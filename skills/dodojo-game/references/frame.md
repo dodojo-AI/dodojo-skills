@@ -48,10 +48,23 @@ detecting them.
 img { max-width: 100%; height: auto; }
 body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   font-family: var(--dodojo-font-sans, system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif); }
+/* On dodojo's full-screen game view the root says data-dodojo-screen="full"
+   ("page" in a Note): fill the screen there. See "Fill the full screen". */
+.full-only { display: none !important; }
+:root[data-dodojo-screen="full"] .full-only { display: grid !important; }
+:root[data-dodojo-screen="full"], :root[data-dodojo-screen="full"] body { height: 100%; overflow: hidden; }
+:root[data-dodojo-screen="full"] body { padding: 0; } /* and the scene's own background, to the edges */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
-  <!-- real content here -->
+  <!-- real content here: the play area, then a controls row that ends with
+       <button class="icon full-only" id="btnRules" type="button" aria-expanded="false" aria-controls="rules">
+         <span aria-hidden="true">?</span><span class="sr">How to play and settings</span></button>
+       then what is read, in <div class="read" id="rules" tabindex="-1"> starting with a
+       <button class="full-only rules-close" id="btnRulesClose" type="button">
+         <span aria-hidden="true">✕</span><span class="sr">Close</span></button>
+       (each .sr in every language the page speaks) -->
   <script>
   // Outside dodojo, show the attached photos from the folder beside the page.
   if (!window.dodojo) document.querySelectorAll('[src^="attachment:"]').forEach(el => { el.src = el.getAttribute('src').slice(11); });
@@ -77,13 +90,108 @@ body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink);
   page's saved state. Keep it when you revise the page.
 - `dodojo-page-kind` `game` says the page is a game. On a phone or tablet
   dodojo then shows it in the Note as a preview that one tap opens on a screen
-  of its own: the page fills the screen below a slim bar and scrolls inside
-  itself, the edges do not navigate, the screen stays on, and a held finger
+  of its own with no bar, the page edge to edge (Back and Play together float
+  over its top corners), and marks the page's root `data-dodojo-screen="full"`
+  there ("page" in a Note) so it can fill that screen; the edges do not navigate, the screen stays on, and a held finger
   does not select text or raise a menu, nor do two quick taps zoom (text
   fields still select). On a computer it plays in the Note. Without the meta
   the game is shown as an ordinary page that scrolls with the Note.
 - The closing script is the only line that cares where the page runs; keep it
   last.
+
+## Fill the full screen
+
+On the full-screen game view (a phone or tablet after one tap, or Play full
+screen on a computer) the root carries `data-dodojo-screen="full"` and
+`window.dodojo.screen` is `"full"`. In a Note it is `"page"`, and on its own
+in a browser there is no attribute: both keep the stacked layout. Under
+`:root[data-dodojo-screen="full"]`:
+
+- No page padding or max-width; `html` and `body` 100% tall with
+  `overflow: hidden`. Nothing scrolls the page: only the sheet, or a panel
+  that must (a long scene, a setup list) inside itself.
+- The play area as large as the screen allows and centred. Its height is the
+  screen less everything stacked with it: 56px at the top, any status strip
+  or line under the board, and about 84px for the floating controls row. A
+  bare square board is `width: min(100vw, calc(100vh - 150px))`; with a
+  status strip and a line under it, nearer 230px. A fixed shape that is not
+  square multiplies by its ratio: `min(100vw, calc((100vh - 230px) * 1.6))`
+  for a 1.6:1 board. A field that draws any shape may take the whole screen.
+  Check the resize code first: a script that sizes a grid to its column with
+  a cap of its own (44px a cell) keeps it small until the cap is lifted here,
+  for instance with a wrapper that has `container-type: size` and a cell size
+  worked out in CSS.
+- The scene's own background runs on past the play area to the edges (the
+  sky above, the sea below, the felt of the table), never a card on the
+  page colour.
+- The controls row floats over the bottom: `position: fixed; left: 14px;
+  right: 14px; bottom: 28px`, see-through buttons that read on the scene.
+- Keep about 56px at the top left and right free of anything to tap: dodojo's
+  Back and Play together sit there. A status strip or standings bar goes
+  under them (`top: 56px`). From 720px wide a centred column already clears
+  the corners and may start 8px from the top.
+- What is read rather than played (how to play, settings, records, rules)
+  goes behind a `?` at the end of the controls row and opens as a sheet from
+  the bottom, about 60% tall, scrolling inside, with a `✕` at its top. On a
+  wide screen the sheet stays a centred column. A language switch moves into
+  the sheet, at its top: hide the in-page one in full screen and put a second
+  copy there (switch buttons wired with `querySelectorAll` work as they are;
+  a `.full-only` row of them needs `grid-auto-flow: column`). Mark anything
+  in the sheet that starts play (a level, a day, Play, a new game with these
+  settings) with `data-close-sheet`, so the game does not open behind it.
+
+```css
+:root[data-dodojo-screen="full"] .read { display: none; }
+:root[data-dodojo-screen="full"].rules-open .read {
+  display: grid; position: fixed; bottom: 0; max-height: 62%; z-index: 20;
+  left: max(0px, calc(50% - 340px)); right: max(0px, calc(50% - 340px));
+  overflow: auto; overscroll-behavior: contain; padding: 18px 18px 40px;
+  /* the page's own background and text colours, whatever it names them */
+  background: var(--paper); color: var(--ink); border-radius: 18px 18px 0 0;
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, .35); touch-action: pan-y; user-select: text;
+}
+:root[data-dodojo-screen="full"] .rules-close {
+  position: sticky; top: 0; justify-self: end; align-self: start; z-index: 1;
+  width: 44px; height: 44px; margin: -6px -6px -50px 0; place-items: center;
+}
+```
+
+```js
+// The sheet: ? and ✕ open and close it, Escape closes it, and a tap outside
+// puts it away without also making a move.
+(function () {
+  const root = document.documentElement, open = document.getElementById("btnRules"),
+    shut = document.getElementById("btnRulesClose"), read = document.getElementById("rules");
+  if (!open || !read) return;
+  const showing = () => root.classList.contains("rules-open");
+  const set = on => {
+    root.classList.toggle("rules-open", on); open.setAttribute("aria-expanded", String(on));
+    if (on) { read.scrollTop = 0; (shut || read).focus({ preventScroll: true }); }
+    else if (read.contains(document.activeElement)) open.focus({ preventScroll: true });
+  };
+  open.addEventListener("click", e => { e.stopPropagation(); set(!showing()); });
+  if (shut) shut.addEventListener("click", e => { e.stopPropagation(); set(false); });
+  read.addEventListener("click", e => { if (e.target.closest("[data-close-sheet]")) set(false); });
+  // Cancelling pointerdown does not cancel the click that follows it, so the
+  // tap that closes the sheet swallows that click too (or a button under the
+  // sheet would still start a run). A tap that turns into a drag has no click:
+  // every pointerdown starts afresh, so the next real tap is never eaten.
+  let swallow = false;
+  document.addEventListener("pointerdown", e => {
+    swallow = false;
+    if (showing() && !read.contains(e.target) && !open.contains(e.target)) { e.preventDefault(); e.stopPropagation(); swallow = true; set(false); }
+  }, true);
+  document.addEventListener("click", e => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && showing()) { e.preventDefault(); e.stopPropagation(); set(false); } }, true);
+})();
+```
+
+Only `pointerdown` and `click` are stopped: a game that moves on `pointerup`
+or `touchend` alone also ignores a touch that began while the sheet was
+open. Give `?` and `✕` spoken names in each of the page's languages, with
+the mark itself `aria-hidden` (see the skeleton). Check the page both ways
+before saving: open it, then set `data-dodojo-screen` to `"full"` (390×790,
+360×700 and 1024×740) and to `"page"`, and look at both.
 
 ## Rules
 

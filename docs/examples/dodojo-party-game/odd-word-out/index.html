@@ -278,6 +278,64 @@ summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; al
   .slip .badge, .crow .badge { width: 22px; height: 22px; font-size: 12px; }
   .slip .cnt, .crow .cnt { font-size: 20px; min-width: 1em; }
 }
+
+/* full screen: dodojo's own game screen (dodojo.screen === "full", html[data-dodojo-screen=full]).
+   The green felt blotter is the whole screen, framed in the colour of whoever holds the phone; the envelopes, cards
+   and the big word sit centred and larger on it. The status strip floats at the top between dodojo's two round
+   buttons, the buttons float over the bottom of the felt, and the reading (languages, how to play, players,
+   settings, tally, rules, word lists) waits behind a ? as a sheet. */
+.full-only { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ml > [lang] { display: none; }   /* the new buttons' names, read in the page's language only */
+:root:lang(en) .ml > [lang="en"], :root:lang(zh) .ml > [lang="zh"], :root:lang(ja) .ml > [lang="ja"] { display: inline; }
+:root[data-dodojo-screen="full"], :root[data-dodojo-screen="full"] body { height: 100%; overflow: hidden; }
+:root[data-dodojo-screen="full"] body { padding: 0; background: var(--blotter); }
+:root[data-dodojo-screen="full"] .app { display: block; max-width: none; height: 100%; }
+:root[data-dodojo-screen="full"] .game { display: block; }
+:root[data-dodojo-screen="full"] .desk { position: fixed; inset: 0; height: auto; border-radius: 0; }
+:root[data-dodojo-screen="full"] .view { padding: 62px 12px 166px; }
+:root[data-dodojo-screen="full"] .stage { width: 100%; max-width: 520px; margin: 0 auto; }
+:root[data-dodojo-screen="full"] .stack, :root[data-dodojo-screen="full"] .outstage, :root[data-dodojo-screen="full"] .stage > .env { width: min(100%, 380px); }
+:root[data-dodojo-screen="full"] .stack > .env { width: 100%; }
+:root[data-dodojo-screen="full"] .lab-title { font-size: 30px; }
+:root[data-dodojo-screen="full"] .secret { inset: 58px max(8px, calc(50% - 300px)) 162px; }
+:root[data-dodojo-screen="full"] .secret .fitbox { display: flex; align-items: center; justify-content: center; }
+:root[data-dodojo-screen="full"] .strip { position: fixed; top: 6px; left: max(56px, calc(50% - 260px)); right: max(56px, calc(50% - 260px)); height: 44px; margin: 0; z-index: 6; }
+:root[data-dodojo-screen="full"] .controls {
+  position: fixed; left: 14px; right: 14px; bottom: 28px; z-index: 6; max-width: 520px; margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) 48px;
+}
+:root[data-dodojo-screen="full"] .main { grid-column: 1 / -1; }
+:root[data-dodojo-screen="full"] .controls .sec, :root[data-dodojo-screen="full"] .controls .step {
+  background: rgba(10, 24, 17, .42); border-color: rgba(238, 243, 234, .22); color: var(--blotter-ink);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+:root[data-dodojo-screen="full"] .step .cnt small { color: var(--blotter-soft); }
+@media (max-width: 379px) {
+  :root[data-dodojo-screen="full"] .strip .who { font-size: 17px; }
+  :root[data-dodojo-screen="full"] .strip .info { font-size: 13px; }
+  :root[data-dodojo-screen="full"] .controls { grid-template-columns: minmax(0, 1fr) 44px; }
+  :root[data-dodojo-screen="full"] .row { gap: 6px; }
+  :root[data-dodojo-screen="full"] .row .snd { flex-basis: 44px; }
+  :root[data-dodojo-screen="full"] .step button { width: 38px; }
+  :root[data-dodojo-screen="full"] .sec { padding: 0 6px; }
+}
+:root[data-dodojo-screen="full"] .full-only { display: grid !important; }
+:root[data-dodojo-screen="full"] .qbtn { place-items: center; padding: 0; font: 800 20px/1 var(--ui); }
+:root[data-dodojo-screen="full"] .side { display: none; }
+:root[data-dodojo-screen="full"].rules-open .side {
+  display: grid; gap: 26px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  max-width: 760px; max-height: 62%; margin: 0 auto; overflow: auto; overscroll-behavior: contain;
+  padding: 18px 18px 40px; background: var(--paper); color: var(--ink); border-radius: 18px 18px 0 0; box-shadow: 0 -14px 40px rgba(0, 0, 0, .45);
+  touch-action: pan-y; user-select: text; -webkit-user-select: text;
+}
+:root[data-dodojo-screen="full"] .side > .langs { justify-content: flex-start; margin: -2px 0 -18px -10px; }
+:root[data-dodojo-screen="full"] .side > .langnote { text-align: left; margin-top: -8px; }
+:root[data-dodojo-screen="full"] .side > .how { margin-top: 0; }
+:root[data-dodojo-screen="full"] .rules-close {
+  position: sticky; top: 0; justify-self: end; width: 44px; height: 44px; margin: -4px -4px -66px 0; z-index: 1;
+  place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 17px;
+}
 </style>
 </head>
 <body>
@@ -302,6 +360,10 @@ summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; al
     <div class="controls">
       <button type="button" class="main" id="main">Deal 5 envelopes</button>
       <div class="row" id="row"></div>
+      <button type="button" class="sec qbtn full-only" id="btnRules" aria-expanded="false" aria-controls="sheet">
+        <span aria-hidden="true">?</span>
+        <span class="sr ml"><span lang="en">How to play</span><span lang="zh">怎么玩</span><span lang="ja">遊び方</span></span>
+      </button>
     </div>
     <nav class="langs" id="langs" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><span aria-hidden="true">·</span><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
@@ -315,7 +377,11 @@ summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; al
     </section>
   </main>
 
-  <aside class="side">
+  <aside class="side" id="sheet">
+    <button type="button" class="full-only rules-close" id="btnRulesClose">
+      <span aria-hidden="true">✕</span>
+      <span class="sr ml"><span lang="en">Close</span><span lang="zh">关闭</span><span lang="ja">閉じる</span></span>
+    </button>
     <section id="players" aria-labelledby="playersH">
       <h2 id="playersH" data-t="hPlayers">Players</h2>
       <div class="pcount"><button type="button" id="pMinus" aria-label="Fewer players">−</button><b id="pNum">5</b><button type="button" id="pPlus" aria-label="More players">+</button></div>
@@ -1288,6 +1354,54 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitA
 <script>
 // Outside dodojo, show the attached photos from the folder beside the page.
 if (!window.dodojo) document.querySelectorAll('[src^="attachment:"]').forEach(el => { el.src = el.getAttribute('src').slice(11); });
+</script>
+
+<script>
+/* full screen: the language switch, how to play, players, settings, tally, rules and word lists open as a sheet over
+   the felt. A tap outside it only puts it away: its press, release and click stop here, so it never deals, reveals a
+   word or casts a vote. The language switch and how to play live under the game in a Note; on this screen they move
+   to the top of the sheet, and back if the page leaves full screen. */
+(function () {
+  const root = document.documentElement;
+  const open = document.getElementById("btnRules"), shut = document.getElementById("btnRulesClose"), read = document.getElementById("sheet");
+  if (!open || !read) return;
+  const showing = () => root.classList.contains("rules-open");
+  const set = on => {
+    root.classList.toggle("rules-open", on);
+    open.setAttribute("aria-expanded", String(on));
+    if (on) { read.scrollTop = 0; (shut || read).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
+  };
+  open.addEventListener("click", event => { event.stopPropagation(); set(!showing()); });
+  if (shut) shut.addEventListener("click", event => { event.stopPropagation(); set(false); });
+  let eatUntil = 0;
+  const stop = event => { if (event.cancelable) event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); };
+  window.addEventListener("pointerdown", event => {
+    if (showing() && !read.contains(event.target) && !open.contains(event.target)) { stop(event); eatUntil = performance.now() + 2500; set(false); }
+    else if (performance.now() < eatUntil) stop(event);
+  }, true);
+  const eat = event => {
+    if (performance.now() >= eatUntil) return;
+    stop(event);
+    if (event.type === "click") eatUntil = 0;
+    else if (event.type !== "mousedown") eatUntil = Math.min(eatUntil, performance.now() + 450);   // the click that ends the tap comes next
+  };
+  for (const type of ["pointerup", "pointercancel", "mousedown", "mouseup", "click", "contextmenu"]) window.addEventListener(type, eat, true);
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && showing()) { stop(event); set(false); } }, true);
+  const moving = [document.getElementById("langs"), document.getElementById("langNote"), document.querySelector(".game > .how")].filter(Boolean);
+  const homes = moving.map(el => [el.parentNode, el.nextSibling]);
+  let inSheet = false;
+  const place = () => {
+    const full = root.getAttribute("data-dodojo-screen") === "full";
+    if (!full && showing()) set(false);
+    if (full === inSheet) return;
+    inSheet = full;
+    if (full) { const at = shut ? shut.nextSibling : read.firstChild; moving.forEach(el => read.insertBefore(el, at)); }
+    else moving.forEach((el, i) => homes[i][0].insertBefore(el, homes[i][1]));
+    window.dispatchEvent(new Event("resize"));   // the game fits its big words to their new room
+  };
+  place();
+  new MutationObserver(place).observe(root, { attributes: true, attributeFilter: ["data-dodojo-screen"] });
+})();
 </script>
 </body>
 </html>

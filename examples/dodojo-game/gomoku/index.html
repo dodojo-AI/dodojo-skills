@@ -129,6 +129,43 @@ dd{margin:0;color:var(--muted)}
   .plate.turn .pip,.role.busy::after{animation:none}
   .result{animation:none}
 }
+
+/* Full screen: dodojo's game view marks the root data-dodojo-screen="full" ("page" in a Note, which keeps the layout above).
+   The board as large as fits, square, on a walnut table that runs to the edges; the name plates under dodojo's Back and
+   Play together; the buttons float 28px up; the opponent, record and rules wait behind ? as a sheet. */
+.full-only{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root[data-dodojo-screen="full"] .full-only{display:grid !important}
+:root[data-dodojo-screen="full"],:root[data-dodojo-screen="full"] body{height:100%;overflow:hidden}
+:root[data-dodojo-screen="full"] body{padding:0;background:radial-gradient(130% 75% at 50% 46%,#4b321a 0%,#33220f 55%,#22160a 100%)}
+:root[data-dodojo-screen="full"] .layout{display:block;max-width:none;height:100%}
+:root[data-dodojo-screen="full"] .game{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 0 84px}
+/* plates, line and buttons read light on the walnut, with the dark theme's indigo; the result card on the board keeps the page's colors */
+:root[data-dodojo-screen="full"] :is(.strip,.controls,.replay,.hint){--fg:#f3e6cf;--muted:rgba(243,230,207,.66);--surface:rgba(255,255,255,.07);--line:rgba(243,230,207,.2);--ai:#9ab6ec;--ai-fg:#0e1930;color:var(--fg)}
+:root[data-dodojo-screen="full"] :is(.strip,.hint){flex:none;width:min(560px,100% - 24px)}
+/* 234px = 56 at the top + the strip (62) + the line under the board (32) + the floating row (84) */
+:root[data-dodojo-screen="full"] .board{flex:none;width:min(100vw,calc(100vh - 234px))}
+/* on a wide screen the strip clears the top corners, so it starts higher and the board grows */
+@media (min-width:720px){
+  :root[data-dodojo-screen="full"] .game{padding-top:8px}
+  :root[data-dodojo-screen="full"] .board{width:min(100vw,calc(100vh - 186px))}
+}
+:root[data-dodojo-screen="full"] :is(.controls,.replay){position:fixed;left:14px;right:14px;bottom:28px;z-index:5;max-width:560px;margin:0 auto}
+:root[data-dodojo-screen="full"] .controls{grid-template-columns:1fr 1.35fr 48px 48px}
+@media (max-width:340px){:root[data-dodojo-screen="full"] .controls{gap:6px;grid-template-columns:1fr 1.35fr 44px 44px}}
+:root[data-dodojo-screen="full"] .btn.full-only{place-items:center;padding:0}
+.rules-mark{font:700 20px/1 var(--font)}
+:root[data-dodojo-screen="full"] .read { display: none; }
+:root[data-dodojo-screen="full"].rules-open .read {
+  display: grid; position: fixed; left: 0; right: 0; bottom: 0; max-height: 62%;
+  overflow: auto; overscroll-behavior: contain; z-index: 20; padding: 18px 18px 40px;
+  background: var(--bg); color: var(--fg); border-radius: 18px 18px 0 0;
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, .35); touch-action: pan-y; user-select: text;
+}
+/* on a wide screen the sheet keeps a readable width */
+@media (min-width:720px){:root[data-dodojo-screen="full"].rules-open .read{left:calc(50% - 340px);right:calc(50% - 340px)}}
+/* ✕ stays at the top right while the sheet scrolls, beside the first heading */
+:root[data-dodojo-screen="full"] .rules-close{position:sticky;top:0;justify-self:end;align-self:start;width:44px;height:44px;margin:-6px -6px -50px 0;z-index:1;font-size:17px}
 </style>
 </head>
 <body>
@@ -154,6 +191,7 @@ dd{margin:0;color:var(--muted)}
     <button class="btn" id="undo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span id="undoLabel">Undo</span></button>
     <button class="btn" id="fresh" type="button">New game</button>
     <button class="btn" id="sound" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path id="mute" d="m16 9 6 6m0-6-6 6" hidden/></svg></button>
+    <button class="btn full-only" id="btnRules" type="button" aria-expanded="false" aria-controls="rules"><span class="rules-mark" aria-hidden="true">?</span><span class="sr">Opponent, record and rules</span></button>
   </div>
   <div class="replay" id="replay" hidden>
     <button class="btn" id="rFirst" type="button" aria-label="First move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M18 6l-7 6 7 6"/></svg></button>
@@ -166,7 +204,8 @@ dd{margin:0;color:var(--muted)}
   <p class="hint" id="hint">Click a point, or arrow keys and Enter</p>
 </div>
 
-<div class="side">
+<div class="side read" id="rules">
+  <button class="btn full-only rules-close" id="btnRulesClose" type="button"><span aria-hidden="true">✕</span><span class="sr">Close</span></button>
   <section aria-labelledby="h-opp">
     <h3 id="h-opp">Opponent</h3>
     <div class="seg" role="group" aria-labelledby="h-opp">
@@ -1042,6 +1081,28 @@ function makeAI() {
   resize();
   render();
   maybeCpu();
+})();
+</script>
+<script>
+// The sheet: ? and ✕ open and close it, Escape closes it, and a tap outside
+// puts it away without also making a move.
+(function () {
+  const root = document.documentElement, open = document.getElementById("btnRules"),
+    shut = document.getElementById("btnRulesClose"), read = document.getElementById("rules");
+  if (!open || !read) return;
+  const showing = () => root.classList.contains("rules-open");
+  const set = on => { root.classList.toggle("rules-open", on); open.setAttribute("aria-expanded", String(on)); if (on) read.scrollTop = 0; };
+  open.addEventListener("click", e => { e.stopPropagation(); set(!showing()); });
+  if (shut) shut.addEventListener("click", e => { e.stopPropagation(); set(false); });
+  // Cancelling pointerdown does not cancel the click that follows it, so the
+  // tap that closes the sheet swallows that click too (or a button under the
+  // sheet would still start a run).
+  // Every pointerdown starts afresh: a closing touch that turned into a drag
+  // brings no click, and must not eat the next real tap.
+  let swallow = false;
+  document.addEventListener("pointerdown", e => { swallow = false; if (showing() && !read.contains(e.target) && !open.contains(e.target)) { e.preventDefault(); e.stopPropagation(); swallow = true; set(false); } }, true);
+  document.addEventListener("click", e => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && showing()) { e.preventDefault(); e.stopPropagation(); set(false); } }, true);
 })();
 </script>
 </body>

@@ -304,6 +304,52 @@ html.large { --scene-size: 20.5px; --choice-size: 19px; --doc-size: 16px; }
   .scene.enter { animation: none; }
   .chart .ring, #lk-shackle { transition: none; }
 }
+
+/* full screen: dodojo's own game screen (dodojo.screen === "full", html[data-dodojo-screen=full]).
+   The manila folder is the whole screen. Its tab runs along the top with the place's name between dodojo's two round
+   buttons; the typed sheet is a readable column down the middle (edge to edge on a phone), and the scene's text
+   scrolls inside it with the choices at its foot. The folder's bottom edge holds the clue count and a ? that opens
+   the notebook (clues, people, endings, how to play, settings, start again) as a sheet. */
+.full-only { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root[data-dodojo-screen="full"], :root[data-dodojo-screen="full"] body { height: 100%; overflow: hidden; }
+:root[data-dodojo-screen="full"] body { padding: 0; background: var(--folder); }
+:root[data-dodojo-screen="full"] .file { display: block; max-width: none; height: 100%; }
+:root[data-dodojo-screen="full"] .folder { height: 100%; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+:root[data-dodojo-screen="full"] .strip { flex: none; height: 56px; min-height: 0; padding: 0 60px; justify-content: center; }
+:root[data-dodojo-screen="full"] .strip .count {
+  position: fixed; left: max(20px, calc(50% - 340px)); bottom: 28px; height: 44px; display: flex; align-items: center; gap: .4em;
+}
+:root[data-dodojo-screen="full"] .sheet {
+  flex: 1 1 0; min-height: 0; width: 100%; max-width: 720px; margin: 0 auto; padding: 0;
+  display: flex; flex-direction: column; border-radius: 0;
+}
+:root[data-dodojo-screen="full"] .scene {
+  flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; padding: 18px 20px 0;
+}
+:root[data-dodojo-screen="full"] .scene > * { flex: none; }
+:root[data-dodojo-screen="full"] .choices { margin: auto -20px 0; }
+:root[data-dodojo-screen="full"] .pic svg { max-height: 38vh; }
+:root[data-dodojo-screen="full"] .full-only { display: grid !important; }
+:root[data-dodojo-screen="full"] .notes-btn {
+  flex: none; align-self: flex-end; width: 44px; height: 44px; margin: 8px max(14px, calc(50% - 360px)) 28px 0; padding: 0;
+  place-items: center; border: 1.5px solid var(--folder-edge); border-radius: 50%; background: var(--sheet); color: var(--type);
+  font: 700 21px/1 "Courier Prime", "Courier New", monospace; cursor: pointer; box-shadow: var(--shadow); -webkit-tap-highlight-color: transparent;
+}
+:root[data-dodojo-screen="full"] .notes-btn:focus-visible, :root[data-dodojo-screen="full"] .notes-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-dodojo-screen="full"] .notebook { display: none; }
+:root[data-dodojo-screen="full"].notes-open .notebook {
+  display: flex; flex-direction: column; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  max-width: 760px; max-height: 62%; margin: 0 auto; overflow: auto; overscroll-behavior: contain;
+  padding: 26px 18px 40px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; box-shadow: 0 -14px 40px rgba(40, 30, 10, .4);
+  touch-action: pan-y;
+}
+:root[data-dodojo-screen="full"] .notebook > * { flex: none; }
+:root[data-dodojo-screen="full"] .notes-close {
+  position: sticky; top: -12px; align-self: flex-end; width: 40px; height: 40px; margin: -12px -6px -28px 0; padding: 0; z-index: 1;
+  place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); font-size: 17px; cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -783,9 +829,17 @@ html.large { --scene-size: 20.5px; --choice-size: 19px; --doc-size: 16px; }
 </section>
 
     </article>
+    <button class="full-only notes-btn" id="btnNotes" type="button" aria-expanded="false" aria-controls="notebook">
+      <span aria-hidden="true">?</span>
+      <span class="sr">Your notebook and how to play</span>
+    </button>
   </div>
 
-  <aside class="notebook" aria-labelledby="nb-title">
+  <aside class="notebook" id="notebook" aria-labelledby="nb-title">
+    <button class="full-only notes-close" id="btnNotesClose" type="button">
+      <span aria-hidden="true">✕</span>
+      <span class="sr">Close the notebook</span>
+    </button>
     <h2 id="nb-title">Your notebook</h2>
     <div class="nb-part">
       <h3>Clues <span class="n"><span data-count="clues">0</span> of <span data-count="clues-total">14</span></span></h3>
@@ -1062,6 +1116,49 @@ html.large { --scene-size: 20.5px; --choice-size: 19px; --doc-size: 16px; }
 <script>
 // Outside dodojo, show the attached photos from the folder beside the page.
 if (!window.dodojo) document.querySelectorAll('[src^="attachment:"]').forEach(el => { el.src = el.getAttribute('src').slice(11); });
+</script>
+
+<script>
+/* full screen: the notebook opens as a sheet over the case file. A tap outside it only puts it away: its press,
+   release and click stop here, so it never also ticks a choice. Each scene scrolls inside the typed sheet, so a scene
+   you go to opens at its top. */
+(function () {
+  const root = document.documentElement;
+  const open = document.getElementById("btnNotes"), shut = document.getElementById("btnNotesClose"), read = document.getElementById("notebook");
+  if (!open || !read) return;
+  const showing = () => root.classList.contains("notes-open");
+  const set = on => {
+    root.classList.toggle("notes-open", on);
+    open.setAttribute("aria-expanded", String(on));
+    if (on) { read.scrollTop = 0; (shut || read).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
+  };
+  open.addEventListener("click", event => { event.stopPropagation(); set(!showing()); });
+  if (shut) shut.addEventListener("click", event => { event.stopPropagation(); set(false); });
+  let eatUntil = 0;
+  const stop = event => { if (event.cancelable) event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); };
+  window.addEventListener("pointerdown", event => {
+    if (showing() && !read.contains(event.target) && !open.contains(event.target)) { stop(event); eatUntil = performance.now() + 2500; set(false); }
+    else if (performance.now() < eatUntil) stop(event);
+  }, true);
+  const eat = event => {
+    if (performance.now() >= eatUntil) return;
+    stop(event);
+    if (event.type === "click") eatUntil = 0;
+    else if (event.type !== "mousedown") eatUntil = Math.min(eatUntil, performance.now() + 450);   // the click that ends the tap comes next
+  };
+  for (const type of ["pointerup", "pointercancel", "mousedown", "mouseup", "click", "contextmenu"]) window.addEventListener(type, eat, true);
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && showing()) { stop(event); set(false); } }, true);
+  new MutationObserver(() => { if (showing() && root.getAttribute("data-dodojo-screen") !== "full") set(false); })
+    .observe(root, { attributes: true, attributeFilter: ["data-dodojo-screen"] });
+  // a scene that is entered (the page marks it "enter") starts at its top
+  const paper = document.querySelector(".sheet");
+  if (paper) new MutationObserver(records => {
+    for (const r of records) {
+      const s = r.target;
+      if (s.classList.contains("scene") && s.classList.contains("enter") && !/\benter\b/.test(r.oldValue || "")) s.scrollTop = 0;
+    }
+  }).observe(paper, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+})();
 </script>
 </body>
 </html>

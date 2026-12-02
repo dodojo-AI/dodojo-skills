@@ -118,13 +118,117 @@ kbd { font: 600 13px var(--sans); border: 1px solid var(--line); border-bottom-w
 .set label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 0; cursor: pointer; border-bottom: 1px solid var(--line); }
 .set input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
 .set small { display: block; color: var(--soft); font-size: 13px; }
-.world p + p { margin-top: 6px; }
+.world p + p, #raceHow p + p { margin-top: 6px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* racing friends (a game room or a group only): the standings above the scene, the clock in it, a card for the room */
+.rbar { height: 36px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.rbar::-webkit-scrollbar { display: none; }
+.rbar ol { list-style: none; margin: 0; padding: 0; height: 100%; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 2px 10px 0; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line); font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+.chip .rk { color: var(--soft); font-weight: 800; }
+.chip .nm { max-width: 6em; overflow: hidden; text-overflow: ellipsis; line-height: 1.45; }   /* room for accents: É, Å */
+.chip .sc { font-weight: 800; }
+.chip.me { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.chip.me .rk { color: inherit; opacity: .75; }
+.chip.fin .sc::after { content: " \2713"; font-weight: 600; }
+.chip.empty { color: var(--soft); border-style: dashed; }
+.pill.best.clock { font-size: 16px; font-weight: 800; min-width: 52px; text-align: center; }
+.pill.best.clock.low { color: #ffb08a; }
+.count { position: absolute; left: 0; right: 0; top: 34%; text-align: center; pointer-events: none;
+  font-size: 84px; line-height: 1; font-weight: 800; color: #fff1d1; text-shadow: 0 3px 0 rgba(27, 14, 6, .5); font-variant-numeric: tabular-nums; }
+.count.go { font-size: 48px; top: 38%; }
+.rc { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 88%; max-height: 94%; display: flex; flex-direction: column; overflow: hidden;
+  padding: 14px 14px 12px; border-radius: 16px; background: rgba(27, 14, 6, .9); color: #fff1d1; text-align: center; cursor: default; }
+.rc .mid { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }   /* a long list scrolls; the buttons below it always show */
+.rc .mid::-webkit-scrollbar { display: none; }
+.rc .head, .rc .acts { flex: none; }
+.rc p { margin: 0; }
+.rc .big { font-size: 19px; font-weight: 800; line-height: 1.3; text-wrap: balance; }
+.rc .small { font-size: 14px; line-height: 1.45; color: rgba(255, 241, 209, .8); margin-top: 6px; text-wrap: pretty; }
+.rc .final { font-size: 44px; font-weight: 800; line-height: 1.05; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.rc .who { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.rc .who li { padding: 3px 8px 1px; border-radius: 999px; background: rgba(255, 241, 209, .14); font-size: 13px; line-height: 20px; font-weight: 600;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc .who li.me { background: #f3a852; color: #1b0e06; }
+.rc .res { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; text-align: left; }
+.rc .res li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 28px; padding: 2px 8px 0;
+  border-radius: 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.rc .res li.me { background: rgba(243, 168, 82, .26); font-weight: 800; }
+.rc .res .rk { color: rgba(255, 241, 209, .7); font-weight: 800; text-align: right; }
+.rc .res .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc .res .sc { font-weight: 800; }
+.rc .seg { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.rc .seg button { min-width: 64px; height: 40px; padding: 2px 10px 0; border-radius: 10px; border: 1px solid rgba(255, 241, 209, .32); background: transparent;
+  color: #fff1d1; font: 600 14px var(--sans); cursor: pointer; white-space: nowrap; }
+.rc .seg button[aria-pressed="true"] { background: #fff1d1; color: #1b0e06; border-color: transparent; }
+.rc .cta { display: block; width: 100%; height: 44px; margin-top: 10px; padding: 2px 8px 0; border: 0; border-radius: 12px; background: #f3a852; color: #1b0e06;
+  font: 800 16px var(--sans); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc .cta:disabled { opacity: .5; cursor: default; }
+.rc .ghost { display: inline-block; min-height: 40px; margin-top: 2px; padding: 0 10px; border: 0; background: none; color: rgba(255, 241, 209, .82);
+  font: 600 14px var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.rc button:focus-visible { outline: 2px solid #fff1d1; outline-offset: 2px; }
+.room { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.room > div { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--panel); min-width: 0; }
+.room h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--soft); line-height: 1.4; }
+.room ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.room li { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; min-width: 0; }
+.room li .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.room li.me .nm { font-weight: 800; }
+.room li b { font-weight: 800; }
+.room li.none { color: var(--soft); font-size: 14px; }
+
+/* full screen: dodojo's own game screen (dodojo.screen === "full", html[data-dodojo-screen=full]).
+   The 4:5 scene is as big as the screen allows and centred; the lamplit sky (with the lamp's glow) runs on above it
+   and the pavement below, the row floats on the pavement, and everything read waits behind a ? as a sheet. */
+.full-only { display: none !important; }
+.read { display: contents; }
+:root[data-dodojo-screen="full"], :root[data-dodojo-screen="full"] body { height: 100%; overflow: hidden; }
+:root[data-dodojo-screen="full"] body {
+  --fw: min(100vw, calc((100vh - 160px) * .8));   /* the scene's width; its height is 1.25 times that */
+  --fh: calc(var(--fw) * 1.25);
+  --ft: calc((100vh - var(--fh)) / 2);           /* the scene's top */
+  padding: 0;
+  background:
+    radial-gradient(circle calc(var(--fw) * .78) at calc(50vw + var(--fw) * .06) calc(var(--ft) + var(--fw) * .1),
+      rgba(255, 228, 168, .9) 0, rgba(255, 206, 128, .35) calc(var(--fw) * .234), rgba(255, 196, 112, 0) calc(var(--fw) * .78)),
+    linear-gradient(180deg, #f3a852 var(--ft), #d27a2e calc(var(--ft) + var(--fh) * .55), #9f4f1a calc(var(--ft) + var(--fh) * .936),
+      #7a3a12 calc(var(--ft) + var(--fh) * .936), #7a3a12 calc(var(--ft) + var(--fh) * .945), #5a2a0e calc(var(--ft) + var(--fh) * .945),
+      #5a2a0e calc(var(--ft) + var(--fh) * .972), #71421f calc(var(--ft) + var(--fh) * .972), #71421f calc(var(--ft) + var(--fh) * .977), #5a2a0e calc(var(--ft) + var(--fh) * .977));
+  background-color: #5a2a0e;
+}
+:root[data-dodojo-screen="full"] main { max-width: none; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+:root[data-dodojo-screen="full"] .game { width: var(--fw); gap: 0; }
+:root[data-dodojo-screen="full"] .stage { border-radius: 0; }
+:root[data-dodojo-screen="full"] .stage:focus-visible:not([data-pointer]) { box-shadow: inset 0 0 0 3px var(--accent); }
+:root[data-dodojo-screen="full"] .rbar { position: fixed; top: 8px; left: 56px; right: 56px; height: 40px; z-index: 5; }
+:root[data-dodojo-screen="full"] .bar { position: fixed; left: 14px; right: 14px; bottom: 28px; z-index: 5; }
+:root[data-dodojo-screen="full"] .full-only { display: grid !important; }
+:root[data-dodojo-screen="full"] .bar .icon {
+  background: rgba(27, 14, 6, .42); border-color: rgba(255, 241, 209, .22); color: #fff1d1;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+:root[data-dodojo-screen="full"] .bar .icon[aria-pressed="false"] { color: rgba(255, 241, 209, .6); }
+:root[data-dodojo-screen="full"] .rules-mark { font: 800 19px/1 var(--sans); }
+:root[data-dodojo-screen="full"] .langs span { color: rgba(255, 241, 209, .55); }
+:root[data-dodojo-screen="full"] .langs button { color: rgba(255, 241, 209, .72); }
+:root[data-dodojo-screen="full"] .langs button[aria-pressed="true"] { color: #fff1d1; box-shadow: inset 0 -2px 0 #f3a852; }
+:root[data-dodojo-screen="full"] .read { display: none; }
+:root[data-dodojo-screen="full"].rules-open .read {
+  display: flex; flex-direction: column; gap: 28px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  max-width: 760px; max-height: 62%; margin: 0 auto; overflow: auto; overscroll-behavior: contain;
+  padding: 18px 18px 40px; background: var(--paper); color: var(--ink); border-radius: 18px 18px 0 0; box-shadow: 0 -14px 40px rgba(27, 14, 6, .45);
+  touch-action: pan-y; user-select: text; -webkit-user-select: text;
+}
+:root[data-dodojo-screen="full"] .read > section { flex: none; }
+:root[data-dodojo-screen="full"] .rules-close { position: sticky; top: 0; flex: none; align-self: flex-end; margin: -4px -4px -54px 0; z-index: 1; font-size: 17px; }
 </style>
 </head>
 <body>
 <main>
   <div class="game">
+    <div class="rbar" id="rbar" hidden><ol id="standings"></ol></div>
     <div class="stage" id="stage" tabindex="0" role="application" aria-label="Lamplight Spider. Hold Space or Down to drop, let go to climb. P pauses, Enter starts again.">
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="hud" aria-hidden="true">
@@ -139,6 +243,8 @@ kbd { font: 600 13px var(--sans); border: 1px solid var(--line); border-bottom-w
         <p class="r-stats" id="rStats"></p>
         <p class="r-again" id="rAgain"></p>
       </div>
+      <div class="count" id="count" aria-hidden="true" hidden></div>
+      <div class="rc" id="rc" hidden></div>
     </div>
     <div class="bar">
       <button class="icon" id="btnRun" type="button" aria-label="Start">
@@ -147,12 +253,22 @@ kbd { font: 600 13px var(--sans); border: 1px solid var(--line); border-bottom-w
       <button class="icon" id="btnSound" type="button" aria-pressed="true" aria-label="Sound">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path id="icoWaves" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M13 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10"/><path id="icoMute" hidden fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M13 7.5l4.5 5M17.5 7.5l-4.5 5"/></svg>
       </button>
+      <button class="icon full-only" id="btnRules" type="button" aria-expanded="false" aria-controls="rules">
+        <span class="rules-mark" aria-hidden="true">?</span>
+        <span class="sr"><span class="en">How to play</span><span class="zh">玩法</span><span class="ja">遊び方</span></span>
+      </button>
       <div class="langs" role="group" aria-label="Language">
         <button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">·</span><button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button><span aria-hidden="true">·</span><button type="button" lang="ja" data-lang="ja" aria-pressed="false">日本語</button>
       </div>
     </div>
     <p class="sr" id="live" aria-live="polite"></p>
   </div>
+
+  <div class="read" id="rules">
+  <button class="icon full-only rules-close" id="btnRulesClose" type="button">
+    <span aria-hidden="true">✕</span>
+    <span class="sr"><span class="en">Close</span><span class="zh">关闭</span><span class="ja">閉じる</span></span>
+  </button>
 
   <section>
     <h2><span class="en">How to play</span><span class="zh">玩法</span><span class="ja">遊び方</span></h2>
@@ -186,7 +302,23 @@ kbd { font: 600 13px var(--sans); border: 1px solid var(--line); border-bottom-w
     </ul>
   </section>
 
-  <section>
+  <section id="raceHow" hidden>
+    <h2><span class="en">Racing in a room</span><span class="zh">在房间里比赛</span><span class="ja">ルームでレース</span></h2>
+    <div class="en">
+      <p>In a dodojo game room or a group, this page is a race. Everyone taps Join, anyone starts, and after a three-second count every spider meets the same night: the same bats and moths at the same moments. Bats that hunt still aim at your own spider. The race lasts two, three or five minutes and never pauses.</p>
+      <p>A bat ends a run, not your race: you start again at once from the beginning of the same night, and your best single run is your score. Scores show live above the scene. When time runs out the highest score wins. If two best runs score the same, the one that got there sooner in its run wins.</p>
+    </div>
+    <div class="zh">
+      <p>在 dodojo 的游戏房间或群组里，这一页就是一场比赛。每个人点「加入比赛」，谁都可以开始；倒数三秒后，每只蜘蛛遇到的是同一个夜晚：同样的蝙蝠和飞蛾，在同样的时刻出现。会追人的蝙蝠，照样瞄准你自己的蜘蛛。比赛时长 2、3 或 5 分钟，中途不会暂停。</p>
+      <p>被蝙蝠逮住只结束这一局，比赛还在继续：你会马上从同一个夜晚的开头重来，最好的一局就是你的成绩。分数实时显示在画面上方。时间到时分数最高的赢；如果两人的最好成绩一样，在那一局里更早拿到这个分数的赢。</p>
+    </div>
+    <div class="ja">
+      <p>dodojo のゲームルームやグループでは、このページはレースになる。みんなが「参加する」を押し、だれかがスタートすると、3秒のカウントのあと、全員のクモが同じ夜をむかえる。同じコウモリとガが、同じタイミングでやってくる。追いかけてくるコウモリは、それぞれ自分のクモをねらう。レースは2分・3分・5分で、とちゅうで止まらない。</p>
+      <p>コウモリにつかまっても終わるのはその回だけ。すぐに同じ夜の最初からやり直し、いちばんいい1回がスコアになる。スコアは画面の上にリアルタイムで並ぶ。時間切れでいちばん高い人の勝ち。ベストが同点なら、その回の中でその点に早く届いた人の勝ち。</p>
+    </div>
+  </section>
+
+  <section id="records">
     <h2><span class="en">Records</span><span class="zh">记录</span><span class="ja">記録</span></h2>
     <dl class="stats">
       <div><dt><span class="en">Best</span><span class="zh">最佳</span><span class="ja">ベスト</span></dt><dd id="stBest">0</dd></div>
@@ -198,12 +330,20 @@ kbd { font: 600 13px var(--sans); border: 1px solid var(--line); border-bottom-w
     <p class="recent-note" id="relaxedLine" hidden><span class="en">Relaxed best: </span><span class="zh">轻松模式最佳：</span><span class="ja">ゆったりのベスト：</span><span id="stRelaxed">0</span></p>
   </section>
 
+  <section id="roomRec" hidden>
+    <h2><span class="en">Records in this room</span><span class="zh">这个房间的记录</span><span class="ja">このルームの記録</span></h2>
+    <div class="room">
+      <div><h3><span class="en">Wins this evening</span><span class="zh">今晚的胜场</span><span class="ja">今夜の勝ち数</span></h3><ol id="rrWins"></ol></div>
+      <div><h3><span class="en">Best race scores</span><span class="zh">比赛最高分</span><span class="ja">レースのベスト</span></h3><ol id="rrTop"></ol></div>
+    </div>
+  </section>
+
   <section class="set">
     <h2><span class="en">Settings</span><span class="zh">设置</span><span class="ja">設定</span></h2>
     <label><input type="checkbox" id="setSound" checked><span><span class="en">Sound</span><span class="zh">声音</span><span class="ja">サウンド</span></span></label>
     <label><input type="checkbox" id="setCalm"><span><span class="en">Calm motion</span><span class="zh">减少动效</span><span class="ja">動きをおさえる</span>
       <small><span class="en">No shake and no flashes.</span><span class="zh">不晃动，不闪光。</span><span class="ja">揺れとフラッシュなし。</span></small></span></label>
-    <label><input type="checkbox" id="setRelaxed"><span><span class="en">Relaxed</span><span class="zh">轻松模式</span><span class="ja">ゆったり</span>
+    <label id="relaxedSet"><input type="checkbox" id="setRelaxed"><span><span class="en">Relaxed</span><span class="zh">轻松模式</span><span class="ja">ゆったり</span>
       <small><span class="en">Slower bats from the next run, with its own best.</span><span class="zh">下一局起蝙蝠变慢，最佳另记。</span><span class="ja">次の回からコウモリが遅く。ベストは別記録。</span></small></span></label>
   </section>
 
@@ -222,6 +362,7 @@ kbd { font: 600 13px var(--sans); border: 1px solid var(--line); border-bottom-w
       <p>オレンジ色のナトリウム灯の下では何もかもが琥珀色に染まり、糸の冷たい白だけが、夜の中でただひとつ涼しい色になる。</p>
     </div>
   </section>
+  </div>
 </main>
 
 <script>
@@ -249,7 +390,7 @@ function makeGame() {
   function newWorld(seed, opts) {
     const w = {
       seed: seed >>> 0, r: (seed >>> 0) || 1, t: 0, over: false, cause: "", hit: -1,
-      scale: opts && opts.relaxed ? 0.78 : 1,
+      scale: opts && opts.relaxed ? 0.78 : 1, even: !!(opts && opts.even),
       y: C.REST_Y, py: C.REST_Y, vy: 0, held: false,
       score: 0, streak: 0, caught: 0, near: 0, speed: C.SPEED_START,
       nextBat: C.FIRST_BAT, nextMoth: 0.8, burstUntil: 0, nextBurst: C.FIRST_BURST,
@@ -313,11 +454,14 @@ function makeGame() {
     placeBat(w, b, y, vx, wave);
     // now and then a pair: a second bat at the same moment, far enough above or below to leave a way through
     if (!wave && t > C.PAIR_FROM && rnd(w) < C.PAIR_TOP * p) {
-      const b2 = free(w.bats);
+      const r0 = w.r, b2 = free(w.bats);
       if (b2) {
         const up = b.y0 - C.BAT_LO > C.BAT_HI - b.y0, room = up ? b.y0 - C.BAT_LO : C.BAT_HI - b.y0;
         if (room >= C.PAIR_MIN) placeBat(w, b2, b.y0 + (up ? -1 : 1) * (C.PAIR_MIN + rnd(w) * Math.min(C.PAIR_SPAN, room - C.PAIR_MIN)), vx, false);
       }
+      // in a race every spider meets the same night: the pair's two numbers are drawn whether it fits or not,
+      // so where a hunter went (it aims at the spider) never changes what comes after
+      if (w.even) w.r = (r0 + 2 * 0x6D2B79F5) | 0;
     }
     const gap = burst ? C.MIN_GAP + 0.06 : (C.GAP_START + (C.GAP_TOP - C.GAP_START) * p) * (0.85 + 0.35 * rnd(w));
     w.nextBat = t + gap / w.scale;
@@ -375,7 +519,37 @@ function makeGame() {
       if (m.x < -10) m.on = false;
     }
   }
-  return { C, newWorld, step, clone, speedAt, batY };
+  // a run under way as a short string, so a race carries on where it was when the app reopens
+  function save(w, extra) {
+    const o = { v: 1, s: w.seed, r: w.r, t: w.t, y: w.y, vy: w.vy, h: w.held ? 1 : 0, sc: w.score, k: w.streak, c: w.caught, n: w.near,
+      nb: w.nextBat, nm: w.nextMoth, bu: w.burstUntil, nx: w.nextBurst, e: w.even ? 1 : 0, x: extra || 0, b: [], m: [] };
+    for (const b of w.bats) if (b.on) o.b.push([b.x, b.y0, b.vx, b.amp, b.f, b.ph, b.age, b.arr, b.md, b.passed ? 1 : 0]);
+    for (const m of w.moths) if (m.on) o.m.push([m.x, m.y0, m.vx, m.amp, m.f, m.ph, m.age, m.missed ? 1 : 0]);
+    return JSON.stringify(o);
+  }
+  function load(str) {
+    try {
+      const o = JSON.parse(str);
+      if (!o || o.v !== 1 || !Array.isArray(o.b) || !Array.isArray(o.m)) return null;
+      const w = newWorld(Number(o.s) >>> 0, { even: o.e === 1 });
+      Object.assign(w, { r: o.r | 0, t: +o.t, y: +o.y, py: +o.y, vy: +o.vy, held: o.h === 1, score: o.sc | 0, streak: o.k | 0, caught: o.c | 0, near: o.n | 0,
+        nextBat: +o.nb, nextMoth: +o.nm, burstUntil: +o.bu, nextBurst: +o.nx });
+      if (![w.t, w.y, w.vy, w.nextBat, w.nextMoth, w.burstUntil, w.nextBurst].every(Number.isFinite)) return null;
+      w.speed = speedAt(w.t) * w.scale;
+      o.b.slice(0, NBAT).forEach((a, i) => {
+        const b = w.bats[i];
+        [b.x, b.y0, b.vx, b.amp, b.f, b.ph, b.age, b.arr, b.md] = a.slice(0, 9).map(Number);
+        b.passed = a[9] === 1; b.on = true; b.px = b.x; b.y = b.py = batY(b);
+      });
+      o.m.slice(0, NMOTH).forEach((a, i) => {
+        const m = w.moths[i];
+        [m.x, m.y0, m.vx, m.amp, m.f, m.ph, m.age] = a.slice(0, 7).map(Number);
+        m.missed = a[7] === 1; m.on = true; m.px = m.x; m.y = m.py = mothY(m);
+      });
+      return { w, extra: Number(o.x) || 0 };
+    } catch (e) { return null; }
+  }
+  return { C, newWorld, step, clone, speedAt, batY, save, load };
 }
 /* end game */
 
@@ -391,10 +565,49 @@ function makeGame() {
   try { state = Object.assign({}, api && api.getState ? api.getState() : {}); } catch (e) { state = {}; }
   function save(patch) { Object.assign(state, patch); try { const p = api && api.setState ? api.setState(patch) : null; if (p && p.catch) p.catch(() => {}); } catch (e) {} }
   const num = v => Number(v) || 0;
+
+  /* racing friends. In a dodojo game room or a group everyone shares this page's state, so there it is a race;
+     everywhere else, the owner's own Note included, it is the one-person game, unchanged. Seats p1-p8 belong to
+     dodojo.game. The race keeps ls:seed (the same night for every spider), ls:t0 (when the lamp comes on, on the
+     starter's clock), ls:len (seconds), ls:pick (the length chosen for the next race), ls:in (who was seated when it
+     opened), ls:p:<seat> (each player's race, written only by that player while the race is on), ls:wins (wins this
+     evening by player id, with names) and ls:top (the best race scores, with names). A room never writes or reads the
+     one-person keys (best, runs, recent, moths_total, lang, sound, calm, relaxed). Each person's language, sound and
+     calm motion stay on their own phone: dodojo.device, or ls:pref:<viewer id> in an older app. */
+  const SEATS = ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"], LENS = [120, 180, 300];
+  const stateNow = () => { try { return (api && api.getState && api.getState()) || {}; } catch (e) { return {}; } };
+  const pickLen = v => (Number.isInteger(v) && v >= 5 && v <= 600 ? v : 180);
+  function freshRace() {
+    const s = stateNow(), patch = { "ls:seed": ((Math.random() * 4294967296) >>> 0) || 1, "ls:t0": Date.now() + 3500, "ls:len": pickLen(s["ls:pick"]) };
+    for (const k of SEATS) patch["ls:p:" + k] = null;   // nothing carries over from the last race
+    // who is in this race: someone seated now who never plays still belongs to its result, not to "next race"
+    let gs = null; try { gs = game.state; } catch (e) {}
+    patch["ls:in"] = JSON.stringify(gs && Array.isArray(gs.seated) ? gs.seated.map(k => [k, gs.players[k] ? String(gs.players[k].id) : "", gs.players[k] ? String(gs.players[k].name || "").slice(0, 40) : ""]) : []);
+    return patch;
+  }
+  // A race waits on nobody: it ends when every racer is done or 8 s after the clock. Between races
+  // game.state.canVacate lists whoever has gone.
+  const game = (() => { try { return api && typeof api.game === "function" ? api.game({ seats: SEATS, min: 1, patience: 60, waiting: () => [], fresh: freshRace }) : null; } catch (e) { return null; } })();
+  // An app without `min` would need all eight seats filled: there the page stays the one-person game.
+  const race = !!(game && game.state && game.state.shared === true && typeof game.state.min === "number" && api.viewer && api.viewer.id);
+  const dev = race && api.device && typeof api.device.get === "function" && typeof api.device.set === "function" ? api.device : null;
+  const prefKey = race ? "ls:pref:" + String(api.viewer.id) : "";
+  const pref = {};
+  if (race) { try { const o = dev ? dev.get("pref") : JSON.parse(state[prefKey] || "null"); if (o && typeof o === "object") Object.assign(pref, o); } catch (e) {} }
+  const P = () => (race ? pref : state);
+  // a setting: the Note's own state in the one-person game, this person's own phone in a room
+  function keep(patch) {
+    if (!race) return save(patch);
+    Object.assign(pref, patch);
+    const o = { lang: pref.lang, sound: pref.sound, calm: pref.calm };
+    if (dev) { try { const p = dev.set("pref", o); if (p && p.catch) p.catch(() => {}); } catch (e) {} return; }
+    save({ [prefKey]: JSON.stringify(o) });
+  }
+
   const systemCalm = matchMedia("(prefers-reduced-motion: reduce)");
-  const sound = () => state.sound !== false;
-  const calm = () => typeof state.calm === "boolean" ? state.calm : systemCalm.matches;
-  const relaxed = () => state.relaxed === true;
+  const sound = () => P().sound !== false;
+  const calm = () => typeof P().calm === "boolean" ? P().calm : systemCalm.matches;
+  const relaxed = () => !race && state.relaxed === true;
 
   /* words */
   const T = {
@@ -403,23 +616,60 @@ function makeGame() {
       stats: (m, n) => m + (m === 1 ? " moth, " : " moths, ") + n + (n === 1 ? " close pass" : " close passes"), relaxedTag: " (Relaxed)",
       field: "Lamplight Spider. Hold Space or Down to drop, let go to climb. P pauses, Enter starts again.",
       pause: "Pause", resume: "Carry on", start: "Start", restart: "Start again", sound: "Sound", lang: "Language",
-      live: "Run over: {s} points. {b}", none: "none yet", title: "Lamplight Spider" },
+      live: "Run over: {s} points. {b}", none: "none yet", title: "Lamplight Spider",
+      fieldRace: "Lamplight Spider race. Hold Space or Down to drop, let go to climb.",
+      raceTitle: "Lamp race", raceIntro: m => `Everyone meets the same bats and moths at the same moments. A bat ends a run, not your race: you start again at once, and your best run in ${m} counts.`,
+      raceShort: m => `Best single run in ${m} wins.`,
+      nobody: "Nobody has joined yet", full: "All eight places are taken.", join: "Join the race", joinNext: "Join the next race", joinLater: "You'll join the next race.",
+      startN: n => `Start with ${n} ${n === 1 ? "player" : "players"}`, len: m => `${m} min`, secs: s => `${s} s`, you: "You", go: "Go!", timeUp: "Time's up",
+      bestOf: k => (k > 1 ? `Your best of ${k} runs` : "Your run"), soFar: (r, n) => `No. ${r} of ${n} so far`, waitingFor: names => `Waiting for ${names}`,
+      win: n => `${n} wins`, youWin: "You win!", tie: "A tie at the top", againRace: "Race again", winsLine: x => `Wins: ${x}`, sitOut: "Sit out",
+      watching: tm => `A race is on: ${tm} left`, watchNote: "You can join the next one.", nextIn: names => `Next race: + ${names}`,
+      list: a => (a.length <= 2 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]),
+      liveEnd: (title, r, n) => `${/[.!?]$/.test(title) ? title : title + "."} Place ${r} of ${n}.`,
+      away: (n, tm) => `${n} has been away ${tm}`, free: n => `Free ${n}'s seat`,
+      caught: "Caught! Your best: {b}", sep: ", ", raceBest: "Your best this race!", noneYet: "None yet" },
     zh: { intro: "按住下降，松手上爬", paused: "已暂停，轻点继续", again: "轻点再来一局",
       best: "最佳", newBest: "新纪录！", bestIs: "最佳 {b}", line: "{t} 时被蝙蝠逮住了。",
       stats: (m, n) => m + " 只飞蛾，" + n + " 次擦身而过", relaxedTag: "（轻松模式）",
       field: "灯下蜘蛛。按住空格或↓下降，松开上爬。P 暂停，Enter 重新开始。",
       pause: "暂停", resume: "继续", start: "开始", restart: "重新开始", sound: "声音", lang: "语言",
-      live: "本局结束：{s} 分。{b}", none: "还没有", title: "灯下蜘蛛" },
+      live: "本局结束：{s} 分。{b}", none: "还没有", title: "灯下蜘蛛",
+      fieldRace: "灯下蜘蛛竞速。按住空格或↓下降，松开上爬。",
+      raceTitle: "路灯竞速", raceIntro: m => `大家遇到的蝙蝠和飞蛾、出现的时刻都一样。被蝙蝠逮住只结束这一局，马上重来；${m}里最好的一局算成绩。`,
+      raceShort: m => `${m}里最好的一局定胜负。`,
+      nobody: "还没人加入", full: "八个位置都满了。", join: "加入比赛", joinNext: "加入下一场", joinLater: "下一场会加上你。",
+      startN: n => `开始（${n} 人）`, len: m => `${m} 分钟`, secs: s => `${s} 秒`, you: "你", go: "开始！", timeUp: "时间到",
+      bestOf: k => (k > 1 ? `${k} 局里最好的一局` : "你的这一局"), soFar: (r, n) => `目前 ${n} 人中排第 ${r}`, waitingFor: names => `等 ${names}`,
+      win: n => `${n} 赢了`, youWin: "你赢了！", tie: "并列第一", againRace: "再比一场", winsLine: x => `胜场：${x}`, sitOut: "先不玩",
+      watching: tm => `比赛进行中，还剩 ${tm}`, watchNote: "下一场可以加入。", nextIn: names => `下一场加入：${names}`,
+      list: a => a.join("、"),
+      liveEnd: (title, r, n) => `${/[！。？]$/.test(title) ? title : title + "。"}你在 ${n} 人中排第 ${r}。`,
+      away: (n, tm) => `${n} 已经离开 ${tm}`, free: n => `空出 ${n} 的座位`,
+      caught: "被逮住了！本场最佳 {b}", sep: "、", raceBest: "本场新高！", noneYet: "还没有" },
     ja: { intro: "長押しで下りる、離すと登る", paused: "一時停止中。タップで再開", again: "タップでもう一回",
       best: "ベスト", newBest: "自己ベスト更新！", bestIs: "ベスト {b}", line: "{t} でコウモリにつかまった。",
       stats: (m, n) => "ガ " + m + " 匹、ニアミス " + n + " 回", relaxedTag: "（ゆったり）",
       field: "街灯のクモ。スペースか↓を押し続けて下りる、離すと登る。Pで一時停止、Enterでやり直し。",
       pause: "一時停止", resume: "再開", start: "スタート", restart: "やり直し", sound: "サウンド", lang: "言語",
-      live: "終了：{s} 点。{b}", none: "まだなし", title: "街灯のクモ" }
+      live: "終了：{s} 点。{b}", none: "まだなし", title: "街灯のクモ",
+      fieldRace: "街灯のクモのレース。スペースか↓を押し続けて下りる、離すと登る。",
+      raceTitle: "街灯レース", raceIntro: m => `全員に同じコウモリとガが同じタイミングで来る。つかまっても終わるのはその回だけで、すぐやり直し。${m}のうちいちばんいい回がスコアになる。`,
+      raceShort: m => `${m}でいちばんいい1回の勝負。`,
+      nobody: "まだだれも参加していません", full: "8人の席がうまっています。", join: "参加する", joinNext: "次のレースに参加", joinLater: "次のレースから参加します。",
+      startN: n => `スタート（${n}人）`, len: m => `${m}分`, secs: s => `${s}秒`, you: "あなた", go: "スタート！", timeUp: "タイムアップ",
+      bestOf: k => (k > 1 ? `${k}回のうちのベスト` : "今回のスコア"), soFar: (r, n) => `いま ${n}人中 ${r}位`, waitingFor: names => `${names} を待っています`,
+      win: n => `${n} の勝ち`, youWin: "あなたの勝ち！", tie: "1位タイ", againRace: "もう一回", winsLine: x => `勝ち数：${x}`, sitOut: "今回は抜ける",
+      watching: tm => `レース中、残り ${tm}`, watchNote: "次のレースから参加できます。", nextIn: names => `次から参加：${names}`,
+      list: a => a.join("、"),
+      liveEnd: (title, r, n) => `${/[！。？]$/.test(title) ? title : title + "。"}${n}人中 ${r}位。`,
+      away: (n, tm) => `${n}が離れて ${tm}`, free: n => `${n}の席を空ける`,
+      caught: "つかまった！ベスト {b}", sep: "、", raceBest: "このレースの新ベスト！", noneYet: "まだなし" }
   };
   const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
   function pickLang() {
-    if (state.lang === "en" || state.lang === "zh" || state.lang === "ja") return state.lang;
+    const L = P().lang;
+    if (L === "en" || L === "zh" || L === "ja") return L;
     const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
     for (const l of list) {
       const s = String(l).toLowerCase();
@@ -565,13 +815,13 @@ function makeGame() {
   }
   function pop(x, y, v) { for (let i = 0; i < pops.length; i++) { const p = pops[i]; if (!p.on) { p.on = true; p.x = x; p.y = y; p.life = 0; p.text = PLUS[v] || "+" + v; return; } } }
 
-  /* modes: ready (the cover), play, paused, dying, over */
+  /* modes: ready (the cover), play, paused, dying, over; in a race also still (the night stopped when time ran out) */
   let mode = "ready", world = G.newWorld(1, {}), acc = 0, last = 0, clock = 0;
   let hitStop = 0, shake = 0, squash = 0, flash = 0, deathAt = 0, fallY = 0, fallV = 0, fallR = 0, newBest = false;
   let shownScore = -1;
   const input = { held: false };
   const pointers = new Set();
-  let keyHeld = false;
+  let keyHeld = false, botHeld = false;
 
   function startRun() {
     world = G.newWorld((Math.random() * 4294967295) >>> 0, { relaxed: relaxed() });
@@ -579,19 +829,21 @@ function makeGame() {
     acc = 0; hitStop = 0; shake = 0; flash = 0; squash = 0; mode = "play";
     for (const p of parts) p.on = false; for (const p of pops) p.on = false;
     $("result").hidden = true; $("msg").hidden = true;
-    renderHud(); renderBar();
+    renderHud(); renderBar(); kick();
   }
-  function pause() { if (mode === "play") { mode = "paused"; showMsg(t.paused); renderBar(); } }
-  function resume() { if (mode === "paused") { mode = "play"; $("msg").hidden = true; renderBar(); } }
+  function pause() { if (race) return; if (mode === "play") { mode = "paused"; showMsg(t.paused); renderBar(); } }   // a race runs on everyone's clock
+  function resume() { if (mode === "paused") { mode = "play"; $("msg").hidden = true; renderBar(); kick(); } }
   function showMsg(s) { $("msgText").textContent = s; $("msg").hidden = false; $("result").hidden = true; }
   function press() {
     startAudio();
+    if (race) { kick(); return; }   // in a race the night starts on the clock, and again by itself after a fall
     if (mode === "ready") startRun();
     else if (mode === "paused") resume();
     else if (mode === "over" && performance.now() - deathAt > 1000) startRun();   // a moment to read the result; Enter and the button skip it
   }
   function bestKey() { return world.scale < 1 ? "best_relaxed" : "best"; }
   function onDeath() {
+    if (race) { raceDeath(); return; }
     mode = "dying"; deathAt = performance.now(); hitStop = 0.06; shake = calm() ? 0 : 7;
     fallY = world.y; fallV = 0; fallR = 0;
     blip(110, .16, "triangle", .14, .5); blip(330, .5, "sine", .1, .3);
@@ -618,8 +870,10 @@ function makeGame() {
   }
 
   /* input: a thumb, a mouse button or a key held down */
-  function syncHeld() { input.held = pointers.size > 0 || keyHeld; }
+  function syncHeld() { input.held = pointers.size > 0 || keyHeld || botHeld; }
+  const inCard = e => !!(race && e.target && e.target.closest && e.target.closest(".rc"));   // the room's card takes its own taps and keys
   stage.addEventListener("pointerdown", e => {
+    if (inCard(e)) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     e.preventDefault();
     stage.dataset.pointer = "1"; stage.focus({ preventScroll: true });
@@ -630,19 +884,20 @@ function makeGame() {
   stage.addEventListener("contextmenu", e => e.preventDefault());
   const VERB = new Set([" ", "Spacebar", "ArrowDown", "s", "S"]);
   stage.addEventListener("keydown", e => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || inCard(e)) return;
     delete stage.dataset.pointer;
     if (VERB.has(e.key)) { e.preventDefault(); keyHeld = true; syncHeld(); if (!e.repeat) press(); }
+    else if (race) return;   // a race has no pause and no restart: the clock is everyone's
     else if (e.key === "p" || e.key === "P" || e.key === "Escape") { e.preventDefault(); if (mode === "play") pause(); else if (mode === "paused") { startAudio(); resume(); } }
     else if (e.key === "Enter") { e.preventDefault(); if (mode !== "play") { startAudio(); startRun(); } }
   });
-  stage.addEventListener("keyup", e => { if (VERB.has(e.key)) { keyHeld = false; syncHeld(); } });
+  stage.addEventListener("keyup", e => { if (inCard(e)) return; if (VERB.has(e.key)) { keyHeld = false; syncHeld(); } });
   document.addEventListener("keydown", e => { if (e.key === "Tab") delete stage.dataset.pointer; });
   stage.addEventListener("blur", () => { keyHeld = false; syncHeld(); });
 
-  /* a run pauses when the page is hidden or scrolled out of view */
-  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => { for (const e of es) if (e.intersectionRatio < .4) pause(); }, { threshold: [0, .4] }).observe(stage);
+  /* a run pauses when the page is hidden or scrolled out of view (a race never pauses: it keeps its run with the player's key instead) */
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { pause(); if (race && runOn && !myDone) writeMe(); } else kick(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { for (const e of es) { if (e.intersectionRatio < .4) pause(); inView = e.isIntersecting; if (inView) kick(); } }, { threshold: [0, .4] }).observe(stage);
 
   /* the row under the playfield */
   const ICONS = {
@@ -662,43 +917,51 @@ function makeGame() {
   }
   const fromPointer = e => e.detail > 0 || e.pointerType;
   $("btnRun").addEventListener("click", e => {
+    if (race) return;
     startAudio();
     if (mode === "play") pause(); else if (mode === "paused") resume(); else startRun();
     if (fromPointer(e)) stage.focus({ preventScroll: true });
   });
   function setSound(on) {
-    save({ sound: on });
+    keep({ sound: on });
     if (!on && audio) audio.suspend().catch(() => {});
     if (on) { startAudio(); blip(660, .08, "sine", .08, 1.3); }
     $("setSound").checked = on; renderBar();
   }
   $("btnSound").addEventListener("click", e => { setSound(!sound()); if (fromPointer(e)) stage.focus({ preventScroll: true }); });
   $("setSound").addEventListener("change", e => setSound(e.target.checked));
-  $("setCalm").addEventListener("change", e => { save({ calm: e.target.checked }); applyCalm(); });
-  $("setRelaxed").addEventListener("change", e => { save({ relaxed: e.target.checked }); });
-  function applyCalm() { root.dataset.motion = calm() ? "calm" : "full"; $("setCalm").checked = calm(); if (calm()) shake = 0; }
+  $("setCalm").addEventListener("change", e => { keep({ calm: e.target.checked }); applyCalm(); });
+  $("setRelaxed").addEventListener("change", e => { if (!race) save({ relaxed: e.target.checked }); });
+  function applyCalm() { root.dataset.motion = calm() ? "calm" : "full"; $("setCalm").checked = calm(); if (calm()) shake = 0; kick(); }
   systemCalm.addEventListener && systemCalm.addEventListener("change", applyCalm);
-  for (const b of document.querySelectorAll(".langs button")) b.addEventListener("click", () => { setLang(b.dataset.lang); save({ lang }); });
+  for (const b of document.querySelectorAll(".langs button")) b.addEventListener("click", () => { setLang(b.dataset.lang); keep({ lang }); });
 
   function setLang(l) {
     lang = l; t = T[l];
     root.lang = l === "zh" ? "zh-CN" : l === "ja" ? "ja" : "en";
     root.dataset.lang = l;
     document.title = t.title;
-    stage.setAttribute("aria-label", t.field);
+    stage.setAttribute("aria-label", race ? t.fieldRace : t.field);
     document.querySelector(".langs").setAttribute("aria-label", t.lang);
     for (const b of document.querySelectorAll(".langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === l));
-    if (mode === "ready") showMsg(t.intro);
+    if (race) { if (raceReady) { raceHtml = barHtml = recHtml = ""; lastCount = "-"; raceSync(); } }
+    else if (mode === "ready") showMsg(t.intro);
     else if (mode === "paused") showMsg(t.paused);
     else if (mode === "over") showResult();
     renderHud(); renderBar(); renderRecords();
   }
   function renderHud() {
+    if (race) {   // the run under way, and once time is up the race score; the clock beside it is drawn with the race
+      const s = !iRace ? 0 : myDone ? liveBest().sc : runOn || mode === "dying" ? world.score : 0;
+      if (s !== shownScore) { $("hudScore").textContent = s; shownScore = s; }
+      return;
+    }
     const s = mode === "ready" ? 0 : world.score;
     if (s !== shownScore) { $("hudScore").textContent = s; shownScore = s; }
     $("hudBest").textContent = t.best + " " + num(state[relaxed() && mode === "ready" ? "best_relaxed" : (world.scale < 1 && mode !== "ready" ? "best_relaxed" : "best")]);
   }
   function renderRecords() {
+    if (race) { renderRoomRecords(); $("setSound").checked = sound(); return; }   // a room shows its own records, never the one-person ones
     $("stBest").textContent = num(state.best);
     $("stRuns").textContent = num(state.runs);
     $("stMoths").textContent = num(state.moths_total);
@@ -711,6 +974,7 @@ function makeGame() {
     $("setSound").checked = sound(); $("setRelaxed").checked = relaxed();
   }
   window.addEventListener("dodojo-state-change", e => {
+    if (race) return;   // the race follows the room through game.onChange
     const d = (e && e.detail) || {};
     state = Object.assign({}, state, d);
     if ((d.lang === "en" || d.lang === "zh" || d.lang === "ja") && d.lang !== lang) setLang(d.lang);
@@ -725,27 +989,42 @@ function makeGame() {
       if (e.k === 1) { squash = 1; puff(C.SPIDER_X, w.y - 4, 3, 0, 9); blip(440 * vary(), .06, "triangle", .04, .7); }
       else if (e.k === 3) { puff(e.x, e.y, 8, 1, 22); pop(e.x, e.y - 3, e.v); blip(620 * Math.pow(1.122, e.v - 1) * vary(), .09, "sine", .08, 1.35); }
       else if (e.k === 5) { pop(C.SPIDER_X + 6, e.y - 4, e.v); if (!calm()) flash = 1; blip(1180 * vary(), .05, "triangle", .035, .6); }
+      else if (e.k === 7 && race && spawnLog.length < 600) spawnLog.push("b" + w.t.toFixed(4) + ":" + e.v.toFixed(4));   // when each bat comes and how fast: the same on every phone
     }
     w.evN = 0;
   }
 
-  /* the loop: fixed steps, drawn on every frame */
+  /* the loop: fixed steps, drawn on every frame while something moves; it sleeps on a paused run, on a scene
+     nobody can see and, in a race, between races, and kick() wakes it */
+  let raf = 0, inView = true, frames = 0;
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function awake() {
+    if (!race) return mode !== "paused" && (inView || mode === "play" || mode === "dying");
+    if (mode === "play" || mode === "dying" || goPending || squash > 0 || flash > 0 || shake > 0) return true;
+    for (let i = 0; i < parts.length; i++) if (parts[i].on) return true;
+    for (let i = 0; i < pops.length; i++) if (pops[i].on) return true;
+    return false;
+  }
   function frame(now) {
-    requestAnimationFrame(frame);
-    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
-    if (mode === "paused") { draw(acc / STEP); return; }   // a paused run is a frozen picture
+    raf = 0; frames++;
+    const dt = last ? Math.min(0.1, Math.max(0, (now - last) / 1000)) : 0; last = now;
+    if (race) raceTick();
+    if (mode === "paused") { draw(acc / STEP); if (!raf) last = 0; return; }   // a paused run is a frozen picture, drawn once
     clock += dt;
     if (mode === "play") {
       acc += dt;
       while (acc >= STEP) {
         G.step(world, input, STEP); acc -= STEP; takeEvents();
+        if (race) afterStep();
         if (world.over) { acc = 0; onDeath(); break; }
       }
       if (world.score !== shownScore) renderHud();
+      if (scoreMoved) { scoreMoved = false; raceSync(); }   // my chip moves at once
     } else if (mode === "dying") {
       if (hitStop > 0) hitStop -= dt;
       else { fallV += 260 * dt; fallY += fallV * dt; fallR += dt * 7; }
-      if (now - deathAt > 650) showResult();
+      if (race) { if (now - deathAt > 900) raceAgain(); }   // in a race the same night starts again by itself
+      else if (now - deathAt > 650) showResult();
     } else if (mode === "over" && fallY < C.H + 10) { fallV += 260 * dt; fallY += fallV * dt; fallR += dt * 7; }
     for (let i = 0; i < parts.length; i++) { const p = parts[i]; if (!p.on) continue; p.life += dt; if (p.life > p.max) { p.on = false; continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 14 * dt; }
     for (let i = 0; i < pops.length; i++) { const p = pops[i]; if (!p.on) continue; p.life += dt; p.y -= 14 * dt; if (p.life > .45) p.on = false; }
@@ -753,6 +1032,8 @@ function makeGame() {
     if (flash > 0) flash = Math.max(0, flash - dt * 5);
     if (shake > 0) shake = Math.max(0, shake - dt * 30);
     draw(mode === "play" ? acc / STEP : 1);
+    if (raf) return;   // something in this frame already asked for the next one
+    if (awake()) raf = requestAnimationFrame(frame); else last = 0;
   }
 
   function draw(a) {
@@ -786,7 +1067,7 @@ function makeGame() {
         const b = w.bats[i]; if (!b.on) continue;
         put(sprites.bat[((b.age * 9 + i) | 0) & 1], b.px + (b.x - b.px) * a, b.py + (b.y - b.py) * a);
       }
-    } else {
+    } else if (!(race && goPending)) {   // during a race's count the night is still empty
       // before the first run: two moths on their way in, a bat waiting under the lamp
       put(sprites.moth[((clock * 12) | 0) & 1], 70 + Math.sin(clock * .9) * 3, 47 + Math.sin(clock * 2.3) * 2.2);
       put(sprites.moth[((clock * 12 + 1) | 0) & 1], 52 + Math.sin(clock * .7 + 2) * 3, 72 + Math.sin(clock * 2.1 + 1) * 2.2);
@@ -797,13 +1078,14 @@ function makeGame() {
     let y = mode === "ready" ? C.REST_Y + Math.sin(clock * 1.7) * 1.2 : w.py + (w.y - w.py) * a;
     ctx.strokeStyle = "rgba(226, 252, 247, .9)"; ctx.lineWidth = Math.max(1, .45 * k);
     ctx.beginPath(); ctx.moveTo(X * k, C.ANCHOR_Y * k);
-    if (mode === "dying" || mode === "over") ctx.lineTo((X + Math.sin(clock * 3) * .8) * k, (C.ANCHOR_Y + (w.y - C.ANCHOR_Y) * .55) * k);
+    const fallen = mode === "dying" || mode === "over" || (mode === "still" && w.over);
+    if (fallen) ctx.lineTo((X + Math.sin(clock * 3) * .8) * k, (C.ANCHOR_Y + (w.y - C.ANCHOR_Y) * .55) * k);
     else ctx.lineTo(X * k, (y - 3.5) * k);
     ctx.stroke();
     ctx.fillStyle = "rgba(226, 252, 247, .9)"; ctx.fillRect((X - .9) * k, (C.ANCHOR_Y - .2) * k, 1.8 * k, .5 * k);
     const moving = mode === "play" && Math.abs(w.vy) > 5;
     const sp = sprites.spider[moving ? ((clock * 11) | 0) & 1 : 0];
-    if (mode === "dying" || mode === "over") {
+    if (fallen) {
       y = fallY;
       ctx.save(); ctx.translate(X * k + sx, y * k + sy); ctx.rotate(fallR); ctx.drawImage(sp.c, -sp.w / 2 * k, -sp.h / 2 * k, sp.w * k, sp.h * k); ctx.restore();
       ctx.setTransform(dpr, 0, 0, dpr, sx * dpr, sy * dpr);
@@ -841,15 +1123,434 @@ function makeGame() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  /* ---------- the race ----------
+     RS is the race this phone shows. Each phone flies its own spider through the night made from the shared seed
+     and writes only its own ls:p:<seat>; any seated phone ends the race once every racer is done, or the clock is
+     8 seconds past. A run counts as in the one-person game; a race score is the best single run in the race. */
+  const SETTLE = 800;   // ms after this person's seat appears in which Start, Race again and Sit out take no taps
+  let RS = { round: -1, seed: -1, t0: 0, len: 180 };
+  let my = { b: 0, bs: 0, k: 0 }, myDone = false, iRace = false, runOn = false, goPending = false;
+  let runScore = 0, scoreAt = 0, scoreMoved = false, spawnLog = [];
+  let endTry = 0, lastWrite = 0, lastCount = "", lastSec = -1, lastPhase = "", wasSeated = false, seatedAt = 0, joining = false, wantJoin = false, raceReady = false;
+  let raceHtml = "", barHtml = "", recHtml = "";
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clockText = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const lenLabel = sec => (sec % 60 ? t.secs(sec) : t.len(sec / 60));
+  const r2 = v => Math.round(v * 100) / 100;
+  // what is left of the race; during the count, its whole length
+  const raceLeft = () => Math.min(RS.len * 1000, RS.t0 + RS.len * 1000 - Date.now());
+  const timeUp = () => !!RS.t0 && Date.now() >= RS.t0 + RS.len * 1000;
+  // the room is read four times a second: parse each stored string once
+  const recMemo = new Map();
+  function parseRec(v) {
+    if (typeof v !== "string") return null;
+    if (recMemo.has(v)) return recMemo.get(v);
+    let o = null; try { o = JSON.parse(v); if (!o || typeof o !== "object") o = null; } catch (e) { o = null; }
+    if (recMemo.size > 48) recMemo.clear();
+    recMemo.set(v, o); return o;
+  }
+  function entrantsOf(v) { const a = parseRec(v); return Array.isArray(a) ? a.filter(e => Array.isArray(e) && typeof e[0] === "string" && e[1]).map(e => ({ seat: e[0], id: String(e[1]), name: String(e[2] || "") })) : []; }
+  function winsOf(s) { const o = parseRec(s["ls:wins"]); return o && !Array.isArray(o) ? o : {}; }
+  function topOf(s) { const a = parseRec(s["ls:top"]); return Array.isArray(a) ? a.filter(e => Array.isArray(e) && typeof e[0] === "string" && num(e[2]) > 0) : []; }
+  // a run's place in the race: its score, then how soon in the run it got there
+  function fold(sc, st) { st = r2(st); if (sc > my.b || (sc === my.b && st < my.bs)) { my.b = sc; my.bs = st; return true; } return false; }
+  function liveBest() {
+    let sc = my.b, st = my.bs;
+    if (runOn && !world.over) { const at = r2(scoreAt); if (world.score > sc || (world.score === sc && at < st)) { sc = world.score; st = at; } }
+    return { sc, st };
+  }
+  // fresh: this phone's own race counts over what it last wrote (only while the race is on;
+  // the result is drawn from the players' keys alone, so every phone shows the same one)
+  function raceInfo(fresh = true) {
+    const gs = game.state, s = stateNow(), round = gs.round, myId = String(api.viewer.id);
+    const inRace = gs.status !== "seating" ? entrantsOf(s["ls:in"]) : [];
+    // everyone who raced this round, from their own keys (someone who sat out after it stays in its result),
+    // then whoever is seated without a key yet
+    const players = [];
+    for (const seat of SEATS) {
+      const rec = parseRec(s["ls:p:" + seat]);
+      if (!rec || rec.r !== round || typeof rec.id !== "string") continue;
+      const who = gs.players[seat], here = !!who && String(who.id) === rec.id;
+      players.push({ seat, id: rec.id, name: String(rec.n || (here && who.name) || "?"), me: rec.id === myId, seated: here, has: true, key: true, entrant: true,
+        sc: num(rec.sc), st: num(rec.st), b: num(rec.b), bs: num(rec.bs), k: num(rec.k), done: rec.done === 1, run: typeof rec.run === "string" ? rec.run : "" });
+    }
+    // in this race but never wrote (the app was closed all along): in its result with 0, even once their seat is freed
+    if (gs.status === "over") for (const e of inRace) {
+      if (players.some(p => p.id === e.id)) continue;
+      const who = gs.players[e.seat], here = !!who && String(who.id) === e.id;
+      players.push({ seat: e.seat, id: e.id, name: String((here && who.name) || e.name || "?"), me: e.id === myId, seated: here, has: true, key: false, entrant: true,
+        sc: 0, st: 0, b: 0, bs: 0, k: 0, done: false, run: "" });
+    }
+    // seated without a key: racing in this race (not yet written), or joining the next one
+    for (const seat of gs.seated) {
+      const who = gs.players[seat];
+      if (!who || players.some(p => p.seat === seat && p.id === String(who.id))) continue;
+      const entrant = inRace.some(e => e.seat === seat && e.id === String(who.id));
+      players.push({ seat, id: String(who.id), name: who.name || "?", me: gs.mine.includes(seat), seated: true, has: false, key: false, entrant,
+        sc: 0, st: 0, b: 0, bs: 0, k: 0, done: false, run: "" });
+    }
+    const mine = players.find(p => p.me && p.seated) || null;
+    if (fresh && mine && iRace && RS.round === round && gs.status === "playing" && (runOn || my.k > 0 || myDone)) {
+      const b = liveBest(); mine.has = true; mine.sc = b.sc; mine.st = b.st; mine.done = mine.done || myDone;
+    }
+    return { gs, round, players, seatedPlayers: players.filter(p => p.seated), mine, myId, seed: num(s["ls:seed"]) >>> 0, t0: num(s["ls:t0"]),
+      len: pickLen(s["ls:len"]), pick: pickLen(s["ls:pick"]), s };
+  }
+  // the highest score wins; equal scores go to the run that got there sooner
+  const same = (a, b) => a.sc === b.sc && a.st === b.st;
+  const ranked = I => I.players.filter(p => p.has).sort((a, b) => b.sc - a.sc || a.st - b.st || (b.key ? 1 : 0) - (a.key ? 1 : 0) || SEATS.indexOf(a.seat) - SEATS.indexOf(b.seat));
+  const tiedTop = r => !!(r[0] && r[1] && same(r[0], r[1]));
+  const placeOf = (r, i) => { let j = i; while (j > 0 && same(r[j - 1], r[i])) j--; return j + 1; };
+  function phaseOf(I) {
+    if (I.gs.status === "seating") return "lobby";
+    if (I.gs.status === "over") return "over";
+    if (!I.mine || I.gs.spectator || !iRace) return "watch";
+    if (myDone) return "done";
+    return Date.now() < RS.t0 ? "count" : "race";
+  }
+  function enterRound(I, live) {
+    // a phone whose clock runs behind still gets no more than the count; a page that opens onto a race
+    // already under way (the app reopened) goes by the race's own time
+    RS = { round: I.round, seed: I.seed, t0: I.t0 ? (live ? Math.min(I.t0, Date.now() + 4000) : I.t0) : 0, len: I.len };
+    my = { b: 0, bs: 0, k: 0 }; myDone = false; iRace = false; runOn = false; goPending = false;
+    runScore = 0; scoreAt = 0; spawnLog = []; endTry = 0; lastWrite = 0; lastCount = ""; lastSec = -1;
+    acc = 0; hitStop = 0; shake = 0; flash = 0; squash = 0;
+    for (const p of parts) p.on = false; for (const p of pops) p.on = false;
+    $("msg").hidden = true;
+    world = G.newWorld(I.seed || 1, { even: true }); mode = "ready";
+    const playing = I.gs.status !== "seating" && I.seed > 0;
+    if (playing && I.mine && !I.gs.spectator) {
+      const m = I.mine;
+      iRace = true;
+      if (m.key) { my = { b: m.b, bs: m.bs, k: m.k }; }
+      if (I.gs.status === "over" || m.done) myDone = true;
+      else {
+        const back = m.run ? G.load(m.run) : null;   // this phone reopened mid-run: carry on from its last write
+        if (back && back.w.seed === RS.seed && back.w.even) { world = back.w; runOn = true; runScore = world.score; scoreAt = back.extra; afterStep.nm = world.nextMoth; mode = "play"; }
+        else if (Date.now() >= RS.t0) raceAgain();   // the night starts again from its beginning
+        else goPending = true;
+        stage.focus({ preventScroll: true });
+      }
+    }
+    renderHud(); kick();
+  }
+  // a run in the race: the same night from its beginning, at once
+  function raceAgain() {
+    if (myDone) return;
+    world = G.newWorld(RS.seed, { even: true });
+    world.held = input.held;
+    acc = 0; hitStop = 0; shake = 0; flash = 0; squash = 0; mode = "play"; runOn = true; runScore = 0; scoreAt = 0; spawnLog = []; afterStep.nm = world.nextMoth;
+    for (const p of parts) p.on = false; for (const p of pops) p.on = false;
+    $("msg").hidden = true;
+    renderHud(); kick();
+  }
+  function afterStep() {
+    const w = world;
+    if (w.score !== runScore) { runScore = w.score; scoreAt = w.t; scoreMoved = true; }
+    if (w.nextMoth !== afterStep.nm) { afterStep.nm = w.nextMoth; if (spawnLog.length < 600) spawnLog.push("m" + w.t.toFixed(4) + ":" + w.nextMoth.toFixed(4)); }
+  }
+  // a bat caught the spider: the run counts, and after a moment the night starts again
+  function raceDeath() {
+    mode = "dying"; deathAt = performance.now(); hitStop = 0.06; shake = calm() ? 0 : 7;
+    fallY = world.y; fallV = 0; fallR = 0;
+    blip(110, .16, "triangle", .14, .5); blip(330, .5, "sine", .1, .3);
+    const better = fold(world.score, scoreAt) && world.score > 0;
+    my.k++; runOn = false;
+    showMsg(better ? t.raceBest : fill(t.caught, { b: my.b }));
+    renderHud(); writeMe(); raceSync();
+  }
+  // time is up on this phone: the run under way counts with what it has
+  function raceFinish() {
+    if (myDone || !iRace) return;
+    const live = mode === "play" || mode === "dying";
+    if (runOn && !world.over) { fold(world.score, scoreAt); my.k++; }
+    myDone = true; runOn = false; goPending = false;
+    if (live) { mode = "still"; blip(392, .45, "triangle", .1, .5); }
+    $("msg").hidden = true;
+    renderHud(); writeMe(); kick();
+  }
+  function raceTick() {
+    if (goPending && Date.now() >= RS.t0) { goPending = false; raceAgain(); raceSync(); }
+    if (iRace && !myDone && (mode === "play" || mode === "dying") && timeUp()) { raceFinish(); raceSync(); }
+    if (goPending) updateCount("count"); else if (runOn && !myDone && lastCount) updateCount("race");
+  }
+  // Write about once a second while the night goes on, at once when a run ends or time is up; once
+  // finished, again (at most every 1.5 s) while the room's copy says otherwise (a write that failed offline).
+  function writeDue(I) {
+    if (!iRace || I.gs.status !== "playing" || !I.mine || I.gs.spectator || I.round !== RS.round || !RS.t0 || Date.now() < RS.t0) return false;
+    const since = Date.now() - lastWrite;
+    if (!myDone) return since >= 1000;
+    if (since < 1500) return false;
+    const r = parseRec(I.s["ls:p:" + I.mine.seat]), b = liveBest();
+    return !r || r.r !== RS.round || r.sc !== b.sc || r.st !== b.st || r.k !== my.k || r.done !== 1;
+  }
+  function writeMe(attempt = 0) {
+    if (!race || !iRace) return;
+    const I = raceInfo();
+    if (!I.mine || I.round !== RS.round || I.gs.status !== "playing") return;
+    lastWrite = Date.now();
+    const b = liveBest();
+    const rec = { r: RS.round, id: I.mine.id, n: I.mine.name.slice(0, 40), sc: b.sc, st: b.st, b: my.b, bs: my.bs, k: my.k, done: myDone ? 1 : 0, at: Date.now(),
+      run: runOn && !world.over && !myDone ? G.save(world, scoreAt) : "" };
+    let str = JSON.stringify(rec);
+    if (str.length > 3900) { rec.run = ""; str = JSON.stringify(rec); }
+    // only while this race is on: a score arriving after its end never changes the result
+    let p; try { p = api.setState({ ["ls:p:" + I.mine.seat]: str }, { expect: { "g:round": RS.round, "g:over": false } }); } catch (e) { return; }
+    Promise.resolve(p).then(() => raceSync(), () => { if (myDone && attempt < 3) setTimeout(() => writeMe(attempt + 1), 2000); });
+  }
+  function raceSync() {
+    if (!raceReady) return;
+    let I = raceInfo();
+    if (I.round !== RS.round || I.seed !== RS.seed) { enterRound(I, RS.round !== -1); I = raceInfo(); }
+    // someone else's clock ended the race while this spider still flew, or this page's frames stopped
+    if (iRace && !myDone && (I.gs.status === "over" || (I.gs.status === "playing" && timeUp()))) { raceFinish(); I = raceInfo(); }
+    if (goPending && Date.now() >= RS.t0) { goPending = false; raceAgain(); I = raceInfo(); }
+    // Join must never turn into Start under the same finger: note when this person's seat appeared
+    if (!!I.mine !== wasSeated) { wasSeated = !!I.mine; if (wasSeated) seatedAt = performance.now(); }
+    // someone who asked during a race sits as soon as it is over
+    if (wantJoin && (I.mine || I.gs.status !== "playing")) { wantJoin = false; if (!I.mine) joinRace(); }
+    if (writeDue(I)) writeMe();
+    renderRace(I);
+    renderRoomRecords();
+    maybeEnd(raceInfo(false));
+  }
+  function maybeEnd(I) {
+    // I is the room's own copy: this phone's last write has to have landed too
+    if (I.gs.status !== "playing" || I.gs.spectator || !I.mine || !RS.t0) return;
+    const now = Date.now();
+    if (!(I.seatedPlayers.length && I.seatedPlayers.every(p => p.done)) && now < RS.t0 + RS.len * 1000 + 8000) return;
+    if (now - endTry < 3000) return;
+    endTry = now;
+    const r = ranked(I), top = r[0], tie = tiedTop(r);
+    const patch = { "g:over": true, "g:winner": !top || tie ? "draw" : top.seat };
+    // a win needs someone to beat; wins and names are kept by player id, so someone who sits out stays in the tally
+    if (top && !tie && r.length > 1) {
+      const wins = winsOf(I.s), was = wins[top.id];
+      wins[top.id] = { n: top.name.slice(0, 40), w: num(was && was.w) + 1 };
+      const ids = Object.keys(wins).sort((a, b) => num(wins[b].w) - num(wins[a].w)).slice(0, 40), kept = {};
+      for (const id of ids) kept[id] = wins[id];
+      patch["ls:wins"] = JSON.stringify(kept);
+    }
+    // the best race scores this evening, one per player
+    const best = new Map(topOf(I.s).map(e => [e[0], e]));
+    for (const p of r) if (p.sc > 0 && (!best.has(p.id) || num(best.get(p.id)[2]) < p.sc)) best.set(p.id, [p.id, p.name.slice(0, 40), p.sc]);
+    patch["ls:top"] = JSON.stringify([...best.values()].sort((a, b) => num(b[2]) - num(a[2])).slice(0, 5));
+    Promise.resolve(game.update(patch)).then(() => raceSync(), () => raceSync());
+  }
+  const canJoin = I => !I.mine && api.writable !== false && I.gs.status !== "playing" && I.gs.seated.length < SEATS.length;
+  // The card's markup stays the same while the time ticks (a tap on it is never lost to a redraw): fillTimes() writes the times into it.
+  const awaySince = new Map();
+  function awayRow(I) {
+    if (!I.mine || typeof game.vacate !== "function" || I.round < 1 || I.gs.status !== "over") { awaySince.clear(); return ""; }
+    // only a seat this race had to play around: in it, and never finished
+    const gone = (I.gs.canVacate || []).filter(k => I.players.some(p => p.seat === k && p.seated && p.entrant && !p.done));
+    for (const k of [...awaySince.keys()]) if (!gone.includes(k)) awaySince.delete(k);
+    return gone.map(k => {
+      if (!awaySince.has(k)) awaySince.set(k, Date.now() - ((I.gs.idle && I.gs.idle[k]) || 0) * 1000);
+      const name = I.gs.players[k] ? I.gs.players[k].name : "?";
+      return `<div class="away"><p class="small" data-away="${k}" data-name="${esc(name)}"></p><button class="ghost" type="button" data-act="vacate" data-seat="${k}">${esc(t.free(name))}</button></div>`;
+    }).join("");
+  }
+  function fillTimes() {
+    const rc = $("rc");
+    rc.querySelectorAll("[data-away]").forEach(el => {
+      const text = t.away(el.dataset.name, clockText(Date.now() - (awaySince.get(el.dataset.away) || Date.now())));
+      if (el.textContent !== text) el.textContent = text;
+    });
+    rc.querySelectorAll("[data-watch]").forEach(el => {
+      const text = t.watching(clockText(raceLeft()));
+      if (el.textContent !== text) el.textContent = text;
+    });
+  }
+  async function joinRace() {
+    if (joining) return;
+    joining = true;
+    // sit the first free seat; when someone took it first, try the next, until seated or the table is full
+    try {
+      for (let i = 0; i <= SEATS.length; i++) {
+        const gs = game.state, free = SEATS.find(k => !gs.players[k]);
+        if (!free || gs.mine.length || gs.status === "playing") break;
+        let ok = false; try { ok = await game.sit(free); } catch (e) {}
+        if (ok) break;
+      }
+    } finally { joining = false; }
+    raceSync();
+  }
+  // three, two, one, go
+  function updateCount(ph) {
+    const now = Date.now();
+    const c = ph === "count" ? String(Math.min(3, Math.max(1, Math.ceil((RS.t0 - now) / 1000)))) : ph === "race" && now - RS.t0 < 700 ? t.go : "";
+    if (c === lastCount) return;
+    if (c && lastCount !== "-") blip(c === t.go ? 880 : 520, c === t.go ? .25 : .1, "sine", .08, c === t.go ? 1.5 : 1);
+    lastCount = c;
+    const el = $("count"); el.textContent = c; el.classList.toggle("go", c === t.go); el.hidden = !c;
+  }
+  function renderRace(I) {
+    const now = Date.now(), ph = phaseOf(I), left = raceLeft();
+    // for a moment after this person's seat appears, Start and Race again rest (shown, not hidden)
+    const settling = performance.now() - seatedAt < SETTLE;
+    // the clock in the scene: the length to come between races, then what is left
+    const ck = $("hudBest"), ctext = ph === "lobby" ? clockText(I.pick * 1000) : ph === "done" ? "0:00" : ph === "over" ? "" : clockText(left);
+    ck.hidden = ph === "over";
+    if (ck.textContent !== ctext) ck.textContent = ctext;
+    const low = ph === "race" && left <= 10000;
+    ck.classList.toggle("low", low);
+    if (low && left > 0) { const sec = Math.ceil(left / 1000); if (sec !== lastSec) { lastSec = sec; blip(1040, .04, "sine", .035, 1); } }
+    updateCount(ph);
+    // the standings above the scene
+    const r = ranked(I), named = p => esc(p.me ? t.you : p.name);
+    const chip = (p, rank) => `<li class="chip${p.me ? " me" : ""}${p.done && ph !== "over" ? " fin" : ""}">${rank ? `<span class="rk">${rank}</span>` : ""}<span class="nm">${named(p)}</span>${rank ? `<span class="sc">${p.sc}</span>` : ""}</li>`;
+    let chips = ph === "lobby" ? I.seatedPlayers.map(p => chip(p, 0)) : [...r.map((p, i) => chip(p, placeOf(r, i))), ...I.seatedPlayers.filter(p => !p.has).map(p => chip(p, 0))];
+    if (!chips.length) chips = [`<li class="chip empty">${esc(t.nobody)}</li>`];
+    const bh = chips.join("");
+    if (bh !== barHtml) {
+      barHtml = bh; $("standings").innerHTML = bh;
+      // the leader first; when my chip would fall off the end, my chip at the right edge with those just ahead of me
+      const bar = $("rbar"), mine = bar.querySelector(".me"), list = $("standings");
+      const right = mine ? mine.offsetLeft - list.offsetLeft + mine.offsetWidth : 0;
+      bar.scrollLeft = right <= bar.clientWidth ? 0 : right - bar.clientWidth + 2;
+    }
+    // the card for the room
+    const seg = () => `<div class="seg" role="group">${LENS.map(sec => `<button type="button" data-act="len" data-len="${sec}" aria-pressed="${I.pick === sec}">${esc(t.len(sec / 60))}</button>`).join("")}</div>`;
+    let head = "", mid = "", acts = "";
+    if (ph === "lobby") {
+      const who = I.seatedPlayers.map(p => `<li${p.me ? ' class="me"' : ""}>${named(p)}</li>`).join("");
+      mid = `<p class="big">${esc(t.raceTitle)}</p><p class="small">${esc(I.mine ? t.raceShort(lenLabel(I.pick)) : t.raceIntro(lenLabel(I.pick)))}</p>`
+        + (who ? `<ul class="who">${who}</ul>` : "")
+        + (!I.mine && !canJoin(I) && api.writable !== false && I.gs.seated.length >= SEATS.length ? `<p class="small">${esc(t.full)}</p>` : "");
+      acts = I.mine ? seg() + `<button class="cta" type="button" data-act="start"${I.gs.canStart && !settling ? "" : " disabled"}>${esc(t.startN(I.seatedPlayers.length))}</button><button class="ghost" type="button" data-act="leave">${esc(t.sitOut)}</button>`
+        : canJoin(I) ? `<button class="cta" type="button" data-act="join">${esc(t.join)}</button>` : "";
+    } else if (ph === "watch") {
+      mid = `<p class="big" data-watch></p>` + (api.writable !== false && !I.mine ? `<p class="small">${esc(wantJoin ? t.joinLater : t.watchNote)}</p>` : "");
+      acts = api.writable !== false && !I.mine && !wantJoin ? `<button class="cta" type="button" data-act="later">${esc(t.joinNext)}</button>` : "";
+    } else if (ph === "done") {
+      const at = r.findIndex(p => p.me), waiting = I.seatedPlayers.filter(p => !p.done && !p.me).map(p => p.name), b = liveBest();
+      mid = `<p class="big">${esc(t.timeUp)}</p><p class="final">${b.sc}</p><p class="small">${esc(t.bestOf(my.k))}</p>`
+        + (I.seatedPlayers.length > 1 && at >= 0 ? `<p class="small">${esc(t.soFar(placeOf(r, at), Math.max(r.length, I.seatedPlayers.length)))}</p>` : "")
+        + (waiting.length ? `<p class="small">${esc(t.waitingFor(t.list(waiting)))}</p>` : "");
+    } else if (ph === "over") {
+      // the title follows the winner the race was ended with
+      const ws = I.gs.winner, wp = ws && ws !== "draw" ? r.find(p => p.seat === ws && p.key) : null;
+      const title = r.length < 2 ? t.timeUp : wp ? (wp.me ? t.youWin : t.win(wp.name)) : tiedTop(r) ? t.tie : r[0] ? (r[0].me ? t.youWin : t.win(r[0].name)) : t.timeUp;
+      const rows = r.map((p, i) => `<li${p.me ? ' class="me"' : ""}><span class="rk">${placeOf(r, i)}</span><span class="nm">${named(p)}</span><span class="sc">${p.sc}</span></li>`).join("");
+      // wins this evening, also for someone who sits this race out
+      const wins = winsOf(I.s);
+      const tally = Object.keys(wins).filter(id => wins[id] && num(wins[id].w) > 0).sort((a, b) => num(wins[b].w) - num(wins[a].w))
+        .map(id => `${id === I.myId ? t.you : String(wins[id].n || "?")} ${num(wins[id].w)}`);
+      const fresh = I.seatedPlayers.filter(p => !p.has).map(p => (p.me ? t.you : p.name));
+      head = `<p class="big">${esc(title)}</p>`;   // the winner stays in view while a long list scrolls
+      mid = (rows ? `<ol class="res">${rows}</ol>` : "")
+        + (tally.length ? `<p class="small">${esc(t.winsLine(tally.join(t.sep)))}</p>` : "")
+        + (fresh.length ? `<p class="small">${esc(t.nextIn(t.list(fresh)))}</p>` : "");
+      acts = awayRow(I) + (I.mine ? seg() + `<button class="cta" type="button" data-act="again"${settling ? " disabled" : ""}>${esc(t.againRace)}</button><button class="ghost" type="button" data-act="leave">${esc(t.sitOut)}</button>`
+          : canJoin(I) ? `<button class="cta" type="button" data-act="join">${esc(t.joinNext)}</button>` : "");
+      if (lastPhase && lastPhase !== "over") {
+        const at = r.findIndex(p => p.me);
+        if (at >= 0 && wp && wp.me && r.length > 1) { blip(660, .12, "sine", .08, 1.3); setTimeout(() => blip(990, .22, "sine", .08, 1.2), 130); }
+        else if (at >= 0) blip(392, .25, "triangle", .06, .8);
+        if (at >= 0) $("live").textContent = t.liveEnd(title, placeOf(r, at), r.length);
+      }
+    } else awaySince.clear();
+    if (ph !== lastPhase) kick();
+    lastPhase = ph;
+    const html = head || mid || acts ? (head ? `<div class="head">${head}</div>` : "") + `<div class="mid">${mid}</div>` + (acts ? `<div class="acts">${acts}</div>` : "") : "";
+    const rc = $("rc");
+    if (html !== raceHtml) {
+      const focused = rc.contains(document.activeElement) ? document.activeElement.dataset.act : null;
+      raceHtml = html; rc.innerHTML = html; rc.hidden = !html;
+      if (focused) { const b = rc.querySelector(`[data-act="${focused}"]`); if (b) b.focus({ preventScroll: true }); }
+      // a long result list scrolls: this person's own row in view
+      const body = rc.querySelector(".mid"), row = rc.querySelector(".res li.me");
+      if (body && row && row.offsetTop + row.offsetHeight > body.scrollTop + body.clientHeight) body.scrollTop = row.offsetTop + row.offsetHeight - body.clientHeight + 4;
+    }
+    fillTimes();
+  }
+  function renderRoomRecords() {
+    const s = stateNow(), myId = String(api.viewer.id), wins = winsOf(s);
+    const li = (id, name, v) => `<li${id === myId ? ' class="me"' : ""}><span class="nm">${esc(name)}</span><b>${v}</b></li>`, none = `<li class="none">${esc(t.noneYet)}</li>`;
+    const ids = Object.keys(wins).filter(id => wins[id] && num(wins[id].w) > 0).sort((a, b) => num(wins[b].w) - num(wins[a].w));
+    const top = topOf(s);
+    const a = ids.length ? ids.map(id => li(id, String(wins[id].n || "?"), num(wins[id].w))).join("") : none;
+    const b = top.length ? top.map(e => li(e[0], String(e[1] || "?"), num(e[2]))).join("") : none;
+    if (a + "|" + b !== recHtml) { recHtml = a + "|" + b; $("rrWins").innerHTML = a; $("rrTop").innerHTML = b; }
+  }
+  $("rc").addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]");
+    if (!b || b.disabled) return;
+    startAudio();
+    const act = b.dataset.act, done = () => { raceHtml = ""; raceSync(); };   // a refused start gets its button back
+    // a second tap on Join lands where Start, Race again or Sit out now is: ignore those for a moment
+    if ((act === "start" || act === "again" || act === "leave") && performance.now() - seatedAt < SETTLE) return;
+    if (act === "join") joinRace();
+    else if (act === "later") { wantJoin = true; done(); }
+    else if (act === "start") { b.disabled = true; Promise.resolve(game.start()).then(done, done); }
+    else if (act === "again") { b.disabled = true; Promise.resolve(game.restart()).then(done, done); }
+    else if (act === "leave") Promise.resolve(game.leave()).then(done, done);
+    else if (act === "vacate") { b.disabled = true; Promise.resolve(game.vacate(b.dataset.seat)).then(done, done); }
+    else if (act === "len") { save({ "ls:pick": Number(b.dataset.len) }); raceSync(); }
+  });
+  function setupRace() {
+    raceReady = true;
+    for (const id of ["rbar", "raceHow", "roomRec"]) $(id).hidden = false;
+    for (const id of ["records", "relaxedSet", "btnRun", "msg", "result"]) $(id).hidden = true;
+    $("hudBest").classList.add("clock");
+    game.onChange(() => raceSync());
+    setInterval(raceSync, 250);
+    window.addEventListener("pagehide", () => { if (runOn && !myDone) writeMe(); });
+    raceSync();
+  }
+
   /* start */
   applyCalm();
   setLang(lang);
-  requestAnimationFrame(now => { last = now; frame(now); });
+  if (race) setupRace();
+  kick();
+
+  // test hooks (harmless in use): lets a script see and drive the same code paths
+  window.__ls = {
+    G, get race() { return race; }, get mode() { return mode; }, get w() { return world; }, get RS() { return RS; },
+    get my() { return { b: my.b, bs: my.bs, k: my.k, done: myDone, runOn, iRace, goPending }; }, get log() { return spawnLog.slice(); },
+    get loop() { return { raf: !!raf, inView, frames }; }, get gs() { return game ? game.state : null; }, best: () => liveBest(), setHeld(v) { botHeld = !!v; syncHeld(); }
+  };
 })();
 </script>
 <script>
 // Outside dodojo, show the attached photos from the folder beside the page.
 if (!window.dodojo) document.querySelectorAll('[src^="attachment:"]').forEach(el => { el.src = el.getAttribute('src').slice(11); });
+</script>
+
+<script>
+/* full screen: what is read opens as a sheet over the scene. A tap outside it only puts it away:
+   its press, release and click stop here, so it never drops the spider or presses a button. */
+(function () {
+  const root = document.documentElement;
+  const open = document.getElementById("btnRules"), shut = document.getElementById("btnRulesClose"), read = document.getElementById("rules");
+  if (!open || !read) return;
+  const showing = () => root.classList.contains("rules-open");
+  const set = on => {
+    root.classList.toggle("rules-open", on);
+    open.setAttribute("aria-expanded", String(on));
+    if (on) { read.scrollTop = 0; (shut || read).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
+  };
+  open.addEventListener("click", event => { event.stopPropagation(); set(!showing()); });
+  if (shut) shut.addEventListener("click", event => { event.stopPropagation(); set(false); });
+  let eatUntil = 0;
+  const stop = event => { if (event.cancelable) event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); };
+  window.addEventListener("pointerdown", event => {
+    if (showing() && !read.contains(event.target) && !open.contains(event.target)) { stop(event); eatUntil = performance.now() + 2500; set(false); }
+    else if (performance.now() < eatUntil) stop(event);
+  }, true);
+  const eat = event => {
+    if (performance.now() >= eatUntil) return;
+    stop(event);
+    if (event.type === "click") eatUntil = 0;
+    else if (event.type !== "mousedown") eatUntil = Math.min(eatUntil, performance.now() + 450);   // the click that ends the tap comes next
+  };
+  for (const type of ["pointerup", "pointercancel", "mousedown", "mouseup", "click", "contextmenu"]) window.addEventListener(type, eat, true);
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && showing()) { stop(event); set(false); } }, true);
+  new MutationObserver(() => { if (showing() && root.getAttribute("data-dodojo-screen") !== "full") set(false); })
+    .observe(root, { attributes: true, attributeFilter: ["data-dodojo-screen"] });
+})();
 </script>
 </body>
 </html>

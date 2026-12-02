@@ -126,9 +126,10 @@ Declare it a game in the head with
 `<meta name="dodojo-page-kind" content="game">` (references/frame.md). On a
 computer the page sits in the Note under its title and scrolls with the Note.
 On a phone or tablet the Note shows it as a preview that one tap opens on a
-screen of its own: the whole screen below a slim bar, where the page scrolls
-inside itself and nothing floats over it. So the first screen is what is
-played: about 700px tall on a phone. From the top:
+screen of its own: the whole screen with no bar, a small Back and Play
+together over its top corners, the edges that do not navigate and a screen
+that stays on. In the Note, though, it is still a page. So the first screen is
+what is played: about 700px tall on a phone. From the top:
 
 1. **A slim strip**, one line: the chapter or the place, and the clues found
    or the time on the case clock.
@@ -153,6 +154,21 @@ played: about 700px tall on a phone. From the top:
   cut.
 - On a computer the Note's 920px column can put the journal beside the
   scene; on a phone it stacks below.
+
+**On its own screen, fill it.** There the page's root carries
+`data-dodojo-screen="full"` (and `window.dodojo.screen === "full"`; it is
+`"page"` in a Note), so style for it under `:root[data-dodojo-screen="full"]`:
+no page padding or max-width; the scene and its choices in a readable column,
+the choices near the bottom, the scene's own picture or colour behind them to
+the edges; the scene's sky, table or background running on to the edges rather
+than a card on the page colour; the controls row floating over the bottom
+about 28px up; and everything read rather than played (how to play, settings,
+records, rules) behind a "?" in that row that opens it as a sheet from the
+bottom. Keep about 56px at the top left and right free of anything to tap:
+dodojo's Back and Play together sit there. Nothing scrolls the page on that
+screen (only the sheet, or a panel that must). In the Note the same file keeps
+the layout above. references/frame.md ("Fill the full screen") has the CSS and
+the sheet's script; check both layouts before saving.
 
 ## 6. Keep the story
 

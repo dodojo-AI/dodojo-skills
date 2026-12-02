@@ -200,6 +200,58 @@ kbd { font: inherit; font-size: 14px; padding: 0 5px; border: 1px solid var(--li
 .rc .cta:disabled { opacity: .5; cursor: default; }
 .rc .ghost { display: inline-block; height: 36px; margin-top: 4px; padding: 0 10px; border: 0; background: none; color: var(--scene-soft); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .rc button:focus-visible { outline: 2px solid #2a6466; outline-offset: 2px; }
+
+/* full screen: dodojo's own game screen (dodojo.screen === "full", html[data-dodojo-screen=full]).
+   The pool keeps its 5:8 world and is as big as the screen allows between the top buttons (56px; 100px with the
+   standings bar) and the row (84px), centred. The dusk sky runs on above it, the rock below it, and on a wide screen
+   the rock walls carry on sideways as a shelf at the height of their outer tops (55 and 59 in world units, a lighter
+   rim 3 above). The row floats on the rock 28px up; how to play, the ladder, records and settings wait behind a ?
+   that opens them as a sheet. */
+.full-only { display: none !important; }
+:root[data-dodojo-screen="full"] {
+  --top: 56px; --bot: 84px;
+  --avail: calc(100vh - var(--top) - var(--bot));
+  --fw: min(100vw, calc(var(--avail) * 5 / 8));
+  --ft: calc(var(--top) + (var(--avail) - var(--fw) * 8 / 5) / 2);
+  --u: calc(var(--fw) / 300);
+}
+/* on a screen at least as wide as it is tall the pool stands well clear of the two top corners, so it may start higher */
+@media (min-aspect-ratio: 1/1) { :root[data-dodojo-screen="full"] { --top: 16px; } }
+:root[data-dodojo-screen="full"]:has(#rbar:not([hidden])) { --top: 100px; }
+:root[data-dodojo-screen="full"], :root[data-dodojo-screen="full"] body { height: 100%; overflow: hidden; }
+:root[data-dodojo-screen="full"] body {
+  padding: 0;
+  background:
+    linear-gradient(180deg, #efe3c8 0, #efe3c8 calc(var(--ft) + var(--u) * 55), #565e66 0, #565e66 calc(var(--ft) + var(--u) * 58), #3b4045 0) left top / 50% 100% no-repeat,
+    linear-gradient(180deg, #efe3c8 0, #efe3c8 calc(var(--ft) + var(--u) * 59), #565e66 0, #565e66 calc(var(--ft) + var(--u) * 62), #3b4045 0) right top / 50% 100% no-repeat,
+    #3b4045;
+}
+:root[data-dodojo-screen="full"] .wrap { max-width: none; height: 100%; }
+:root[data-dodojo-screen="full"] .game { height: 100%; padding: var(--top) 0 var(--bot); display: flex; align-items: center; justify-content: center; }
+:root[data-dodojo-screen="full"] .field { flex: none; width: var(--fw); max-width: none; margin: 0; border-radius: 0; }
+:root[data-dodojo-screen="full"] .field:focus-visible { outline: none; }
+:root[data-dodojo-screen="full"] .rbar { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 5; width: min(calc(100vw - 24px), max(var(--fw), 320px)); max-width: none; margin: 0; }
+:root[data-dodojo-screen="full"] .row {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 5;
+  width: min(calc(100vw - 20px), max(calc(var(--fw) - 8px), 330px)); max-width: none; margin: 0;
+}
+:root[data-dodojo-screen="full"] .full-only { display: grid !important; }
+:root[data-dodojo-screen="full"] .row .ib { color: #f5f0e2; }
+:root[data-dodojo-screen="full"] .row .ib:hover { background: rgba(245, 240, 226, .12); }
+:root[data-dodojo-screen="full"] .row .ib.armed { background: #7cc0b8; color: #0f1a1a; }
+:root[data-dodojo-screen="full"] .row .ib:focus-visible, :root[data-dodojo-screen="full"] .row .lg:focus-visible { outline-color: #7cc0b8; }
+:root[data-dodojo-screen="full"] .rules-mark { font: 750 20px/1 system-ui, -apple-system, sans-serif; }
+:root[data-dodojo-screen="full"] .lg { color: rgba(245, 240, 226, .68); }
+:root[data-dodojo-screen="full"] .lg[aria-pressed="true"] { color: #f5f0e2; text-decoration-color: #7cc0b8; }
+:root[data-dodojo-screen="full"] .langs .dot { color: rgba(245, 240, 226, .5); }
+:root[data-dodojo-screen="full"] .read { display: none; }
+:root[data-dodojo-screen="full"].rules-open .read {
+  display: grid; position: fixed; left: max(0px, calc(50% - 340px)); right: max(0px, calc(50% - 340px)); bottom: 0; z-index: 20;
+  max-width: none; max-height: 62%; margin: 0; overflow: auto; overscroll-behavior: contain; padding: 18px 18px 40px;
+  background: var(--paper); color: var(--ink); border-radius: 18px 18px 0 0; box-shadow: 0 -14px 40px rgba(0, 0, 0, .35);
+  touch-action: pan-y; user-select: text; -webkit-user-select: text;
+}
+:root[data-dodojo-screen="full"] .rules-close { position: sticky; top: 0; justify-self: end; margin: -6px -6px -50px 0; z-index: 1; background: var(--paper); font-size: 17px; }
 </style>
 </head>
 <body>
@@ -235,6 +287,10 @@ kbd { font: inherit; font-size: 14px; padding: 0 5px; border: 1px solid var(--li
     <button class="ib" id="bPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pauseIcon" d="M9 6v12M15 6v12"/></svg></button>
     <button class="ib" id="bRestart" type="button" aria-label="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg></button>
     <button class="ib" id="bSound" type="button" aria-label="Sound off" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path id="soundWaves" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></button>
+    <button class="ib full-only" id="btnRules" type="button" aria-expanded="false" aria-controls="rules">
+      <span class="rules-mark" aria-hidden="true">?</span>
+      <span class="sr"><span lang="en">How to play</span><span lang="zh">怎么玩</span><span lang="ja">あそびかた</span></span>
+    </button>
     <div class="langs" role="group" aria-label="Language">
       <button class="lg" type="button" data-l="en" aria-pressed="true">EN</button><span class="dot" aria-hidden="true">·</span><button class="lg" type="button" data-l="zh" aria-pressed="false" lang="zh-Hans">中文</button><span class="dot" aria-hidden="true">·</span><button class="lg" type="button" data-l="ja" aria-pressed="false" lang="ja-JP">日本語</button>
     </div>
@@ -242,7 +298,11 @@ kbd { font: inherit; font-size: 14px; padding: 0 5px; border: 1px solid var(--li
   <p class="sr" id="live" aria-live="polite"></p>
 </section>
 
-<div class="read">
+<div class="read" id="rules">
+  <button class="ib full-only rules-close" id="btnRulesClose" type="button">
+    <span aria-hidden="true">✕</span>
+    <span class="sr"><span lang="en">Close</span><span lang="zh">关闭</span><span lang="ja">閉じる</span></span>
+  </button>
   <section id="howto">
     <h2><span lang="en">How to play</span><span lang="zh">怎么玩</span><span lang="ja">あそびかた</span></h2>
     <p><span lang="en">Drop sea things into the rock pool. When two of the same touch, they become the next one up the ladder, from a grain of sand all the way to the moon. Anything left sticking out above the waterline for three seconds ends the run.</span><span lang="zh">把海边的小东西丢进潮池。两个一样的碰在一起，就变成阶梯上的下一个：从一粒沙，一路到月亮。有东西露出水面超过三秒，这一局就结束。</span><span lang="ja">潮だまりに海のものを落としていこう。同じもの同士がふれ合うと、はしごの一段上のものに変わる。砂つぶから、最後は月まで。水面から3秒はみ出したままだと、そこで終わり。</span></p>
@@ -562,23 +622,41 @@ function makeGame() {
   // tp:t0 (when the pools open, on the starter's clock), tp:len (seconds),
   // tp:pick (the length chosen for the next race), tp:p:<seat> (each pool's
   // score and the pool itself, written only by its player, conditional on
-  // the round), tp:w:<player> (wins) and tp:pref:<player> (each phone's
-  // language and sound, so one person's choice never changes another's).
+  // the round), tp:in (who was seated when the race opened), tp:w:<player>
+  // (wins), tp:wn:<player> (the winner's name, so the tally keeps someone who
+  // sits out) and tp:pref:<player> (each phone's language and sound, so one
+  // person's choice never changes another's).
   const SEATS = ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"], LENS = [120, 180, 300];
+  // the room is read four times a second: parse each stored string once
+  const recMemo = new Map();
+  function parseRec(v) {
+    if (typeof v !== "string") return null;
+    if (recMemo.has(v)) return recMemo.get(v);
+    let o = null; try { o = JSON.parse(v); if (!o || typeof o !== "object") o = null; } catch { o = null; }
+    if (recMemo.size > 48) recMemo.clear();
+    recMemo.set(v, o); return o;
+  }
   const pickLen = v => (Number.isInteger(v) && v >= 5 && v <= 600 ? v : 180);
   function freshRace() {
     const s = api.getState(), patch = { "tp:seed": ((Math.random() * 4294967296) >>> 0) || 1, "tp:t0": Date.now() + 3500, "tp:len": pickLen(s["tp:pick"]) };
     for (const k of SEATS) patch["tp:p:" + k] = null;
+    // who is in this race: someone seated now who never plays still belongs to its result, not to "next race"
+    let gs = null; try { gs = game.state; } catch {}
+    patch["tp:in"] = JSON.stringify(gs && Array.isArray(gs.seated) ? gs.seated.map(k => [k, gs.players[k] ? String(gs.players[k].id) : ""]) : []);
     return patch;
   }
-  const game = (() => { try { return typeof api?.game === "function" ? api.game({ seats: SEATS, min: 1, fresh: freshRace }) : null; } catch { return null; } })();
+  // A race waits on nobody: it ends when every pool is done or 8 s after the clock.
+  // Between races game.state.canVacate lists whoever has gone.
+  const game = (() => { try { return typeof api?.game === "function" ? api.game({ seats: SEATS, min: 1, patience: 60, waiting: () => [], fresh: freshRace }) : null; } catch { return null; } })();
   // An app without `min` would need all eight seats filled: there the page stays as it was.
   const race = !!(game && game.state.shared && typeof game.state.min === "number" && api.viewer && api.viewer.id);
   const prefKey = race ? "tp:pref:" + String(api.viewer.id) : "";
-  const pref = race ? (() => { try { const o = JSON.parse(saved[prefKey]); return o && typeof o === "object" ? o : {}; } catch { return {}; } })() : saved;
+  const dev = race && api.device && typeof api.device.get === "function" ? api.device : null;
+  const pref = race ? (() => { try { const o = dev ? dev.get("pref") : JSON.parse(saved[prefKey]); return o && typeof o === "object" ? o : {}; } catch { return {}; } })() : saved;
   function savePref(patch) {
     if (!race) return save(patch);
     Object.assign(pref, patch);
+    if (dev) { Promise.resolve(dev.set("pref", { lang: pref.lang, sound: pref.sound, motion: pref.motion })).catch(() => {}); return; }
     save({ [prefKey]: JSON.stringify({ lang: pref.lang, sound: pref.sound, motion: pref.motion }) });
   }
 
@@ -599,7 +677,8 @@ function makeGame() {
       win: n => `${n} wins`, youWin: "You win!", tie: "A tie at the top", again: "Race again", wins: "Wins", sitOut: "Sit out",
       watching: t => `A race is on · ${t} left`, watchNote: "You can join the next one.", nextIn: names => `Next race: + ${names}`,
       list: a => (a.length <= 2 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]),
-      liveEnd: (title, r, n) => `${title}. You came ${r} of ${n}.`,
+      liveEnd: (title, r, n) => `${/[.!?]$/.test(title) ? title : title + "."} You came ${r} of ${n}.`,
+      away: (n, t) => `${n} has been away ${t}`, free: n => `Free ${n}'s seat`,
     },
     zh: {
       tiers: ["沙粒", "卵石", "滨螺", "帽贝", "海葵", "海胆", "寄居蟹", "海星", "河豚", "章鱼", "月亮"],
@@ -616,7 +695,8 @@ function makeGame() {
       win: n => `${n} 赢了`, youWin: "你赢了！", tie: "并列第一", again: "再比一场", wins: "胜场", sitOut: "先不玩",
       watching: t => `比赛进行中 · 还剩 ${t}`, watchNote: "下一场可以加入。", nextIn: names => `下一场加入：${names}`,
       list: a => a.join("、"),
-      liveEnd: (title, r, n) => `${title}。你在 ${n} 人中排第 ${r}。`,
+      liveEnd: (title, r, n) => `${/[！。？]$/.test(title) ? title : title + "。"}你在 ${n} 人中排第 ${r}。`,
+      away: (n, t) => `${n} 已经离开 ${t}`, free: n => `空出 ${n} 的座位`,
     },
     ja: {
       tiers: ["砂つぶ", "小石", "タマキビ", "カサガイ", "イソギンチャク", "ウニ", "ヤドカリ", "ヒトデ", "フグ", "タコ", "月"],
@@ -633,7 +713,8 @@ function makeGame() {
       win: n => `${n} の勝ち`, youWin: "あなたの勝ち！", tie: "1位タイ", again: "もう一回", wins: "勝ち", sitOut: "今回は抜ける",
       watching: t => `レース中 · 残り ${t}`, watchNote: "次のレースから参加できます。", nextIn: names => `次から参加：${names}`,
       list: a => a.join("、"),
-      liveEnd: (title, r, n) => `${title}。${n}人中 ${r}位。`,
+      liveEnd: (title, r, n) => `${/[！。？]$/.test(title) ? title : title + "。"}${n}人中 ${r}位。`,
+      away: (n, t) => `${n}が離れて ${t}`, free: n => `${n}の席を空ける`,
     },
   };
   function pickLang() {
@@ -666,7 +747,7 @@ function makeGame() {
     if (fromSave && w.drops > 0) { mode = "paused"; resumed = true; showPaused(); }
     else { mode = "play"; resumed = false; $("pausedCard").hidden = true; }
     $("invite").hidden = race || w.drops > 0;
-    updateHud(); setPauseIcon(); refreshLadder(); needDraw = true;
+    updateHud(); setPauseIcon(); refreshLadder(); wantDraw();
   }
   function newRun() { startWorld(G.newWorld(seedNow()), false); }
   function scheduleSave() {
@@ -906,13 +987,13 @@ function makeGame() {
     }
     ladderTier = reached;
   }
-  function refreshLadder() { if (!bg || !w) return; const g = bg.getContext("2d"); const k = S * dpr; g.setTransform(k, 0, 0, k, 0, 0); drawLadder(g); needDraw = true; }
+  function refreshLadder() { if (!bg || !w) return; const g = bg.getContext("2d"); const k = S * dpr; g.setTransform(k, 0, 0, k, 0, 0); drawLadder(g); wantDraw(); }
   function resize() {
     const box = field.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
     if (!box.width || (box.width === CW && box.height === CH && d === dpr && bg)) return;
     CW = box.width; CH = box.height; dpr = d; S = CW / G.W;
     cv.width = Math.round(CW * d); cv.height = Math.round(CH * d);
-    buildSprites(); buildBg(); needDraw = true; draw(0);
+    buildSprites(); buildBg(); wantDraw(); draw(0);
   }
 
   // ---------- effects (fixed pools) ----------
@@ -991,7 +1072,7 @@ function makeGame() {
     sfx.over(); endRun(); setPauseIcon();
   }
   function showResult() {
-    if (race) { mode = "idle"; needDraw = true; setPauseIcon(); raceSync(); return; }
+    if (race) { mode = "idle"; wantDraw(); setPauseIcon(); raceSync(); return; }
     mode = "over"; overAt = performance.now();
     const t = T();
     $("rScore").textContent = fmt(w.score);
@@ -1001,7 +1082,7 @@ function makeGame() {
     $("rCause").replaceChildren(...[t.cause(t.tiers[w.cause]), t.reached(t.tiers[w.maxTier])].map(x => { const e = document.createElement("span"); e.textContent = x; return e; }));
     $("result").hidden = false;
     $("live").textContent = t.live(fmt(w.score), fmt(rec.best));
-    needDraw = true;
+    wantDraw();
   }
   let prevBest = rec.best;
 
@@ -1035,18 +1116,27 @@ function makeGame() {
       else if ((dyingT -= dt) <= 0) showResult();
     }
   }
+  // The loop runs only while something moves: a paused run, a result card or a room between
+  // races asks for no frames until kick() (a draw wanted, play resumed, a touch or a key).
+  let raf = 0, inView = true;
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function wantDraw() { needDraw = true; kick(); }
   function frame(now) {
-    requestAnimationFrame(frame);
-    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
-    if (!CW || !w) return;
+    raf = 0;
+    const dt = last ? Math.min(0.1, Math.max(0, (now - last) / 1000)) : 0; last = now;
+    if (!CW || !w) { last = 0; return; }   // resize() draws once there is room
     if (race && mode === "play" && RS.t0 && Date.now() >= RS.t0 + RS.len * 1000) raceFinish("time");
-    advance(dt);
+    // a lone pool nobody has dropped into yet, scrolled out of view, rests until it is seen or touched
+    const away = !race && !inView && mode === "play" && w.drops === 0;
+    if (!away) advance(dt);
     if (saveDue && now >= saveDue) saveRunNow();
-    const moving = updateFx(dt);
-    if (mode === "play" || mode === "dying" || moving || shake > 0.2 || needDraw) {
+    const moving = mode === "paused" || away ? false : updateFx(dt);   // a paused pool is still, bubbles too
+    if (!away && (mode === "play" || mode === "dying" || moving || shake > 0.2 || needDraw)) {
       animT += dt; needDraw = false;
       draw(mode === "play" ? Math.min(1, acc / STEP) : 1);
     }
+    if ((!away && (mode === "play" || mode === "dying" || moving || shake > 0.2)) || saveDue) raf = requestAnimationFrame(frame);
+    else last = 0;
   }
 
   // ---------- drawing ----------
@@ -1258,11 +1348,11 @@ function makeGame() {
   function pause() {
     if (race || mode !== "play" || !w.drops) return;   // a race runs on everyone's clock
     mode = "paused"; resumed = false; pendingDrop = 0; keysL = keysR = false; pointerOn = false;
-    showPaused(); setPauseIcon(); saveRunNow(); needDraw = true;
+    showPaused(); setPauseIcon(); saveRunNow(); wantDraw();
   }
   function resume() {
     if (mode !== "paused") return;
-    mode = "play"; resumed = false; $("pausedCard").hidden = true; acc = 0; setPauseIcon();
+    mode = "play"; resumed = false; $("pausedCard").hidden = true; acc = 0; setPauseIcon(); kick();
   }
   let armedUntil = 0, armTimer = 0;
   function restartPressed() {
@@ -1273,7 +1363,7 @@ function makeGame() {
       armedUntil = now + 3000; $("bRestart").classList.add("armed"); $("toast").hidden = false;
       $("bRestart").setAttribute("aria-label", T().armed);
       clearTimeout(armTimer); armTimer = setTimeout(disarm, 3000);
-      if (mode === "play") needDraw = true;
+      if (mode === "play") wantDraw();
       return;
     }
     disarm();
@@ -1288,6 +1378,7 @@ function makeGame() {
   function toWorldX(e) { const box = field.getBoundingClientRect(); return (e.clientX - box.left) / box.width * G.W; }
   function tapRestartOK() { return mode === "over" && performance.now() - overAt > 400; }
   field.addEventListener("pointerdown", e => {
+    inView = true; kick();   // touched, so on screen
     if (e.button > 0 || e.target.closest?.("#rc")) return;   // the room card's own buttons
     e.preventDefault(); field.focus({ preventScroll: true }); startAudio();
     try { field.setPointerCapture(e.pointerId); } catch {}
@@ -1310,6 +1401,7 @@ function makeGame() {
   const isLeft = k => k === "ArrowLeft" || k === "a" || k === "A", isRight = k => k === "ArrowRight" || k === "d" || k === "D";
   field.addEventListener("keydown", e => {
     if (e.target !== field) return;   // keys on the room card's buttons are theirs
+    inView = true; kick();
     const k = e.key;
     if (isLeft(k)) { e.preventDefault(); keysL = true; return; }
     if (isRight(k)) { e.preventDefault(); keysR = true; return; }
@@ -1332,12 +1424,15 @@ function makeGame() {
   $("bSound").addEventListener("click", () => setSound(!soundOn));
   $("optSound").addEventListener("change", e => setSound(e.target.checked));
   $("optMotion").checked = motionLow;
-  $("optMotion").addEventListener("change", e => { motionLow = e.target.checked; savePref({ motion: motionLow }); needDraw = true; });
+  $("optMotion").addEventListener("change", e => { motionLow = e.target.checked; savePref({ motion: motionLow }); wantDraw(); });
   document.querySelectorAll(".lg").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; savePref({ lang }); applyLang(); }));
 
   document.addEventListener("visibilitychange", () => { if (document.hidden) { pause(); saveRunNow(); } });
   window.addEventListener("pagehide", saveRunNow);
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting) pause(); }, { threshold: 0.35 }).observe(field);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    if (!inView) pause(); else wantDraw();
+  }, { threshold: 0.35 }).observe(field);
   window.addEventListener("dodojo-state-change", e => {
     if (race) return;   // the race follows the room through game.onChange
     const d = e.detail || {};
@@ -1353,38 +1448,48 @@ function makeGame() {
   // RS is the round this phone shows. Each phone plays its own pool from the
   // shared seed and writes only its own tp:p:<seat>; any seated phone ends
   // the round once every pool is done, or the clock is 8 seconds past.
-  let RS = { round: -1, seed: -1, t0: 0, len: 180 }, myDone = false, myWhy = "", endTry = 0;
-  let raceHtml = "", barHtml = "", lastCount = "", lastSec = -1, lastPhase = "";
+  const SETTLE = 800;   // ms after a seat appears in which Start, Race again and Sit out take no taps
+  let RS = { round: -1, seed: -1, t0: 0, len: 180 }, myDone = false, myWhy = "", endTry = 0, lastWrite = 0;
+  let raceHtml = "", barHtml = "", lastCount = "", lastSec = -1, lastPhase = "", wasSeated = false, seatedAt = 0, joining = false;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const parseRec = v => { try { const o = typeof v === "string" ? JSON.parse(v) : null; return o && typeof o === "object" ? o : null; } catch { return null; } };
   const clockText = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
   const lenLabel = sec => (sec % 60 ? T().secs(sec) : T().len(sec / 60));
-  function raceInfo() {
+  // what is left of the race; during the count, its whole length
+  const raceLeft = () => Math.min(RS.len * 1000, RS.t0 + RS.len * 1000 - Date.now());
+  function entrantsOf(v) { const a = parseRec(v); return Array.isArray(a) ? a.filter(e => Array.isArray(e) && typeof e[0] === "string").map(e => e[0] + "|" + String(e[1])) : []; }
+  // fresh: this phone's own pool counts over what it last wrote (only while the race is on;
+  // the result is drawn from the players' keys alone, so every phone shows the same one)
+  function raceInfo(fresh = true) {
     const gs = game.state, s = api.getState(), round = gs.round, myId = String(api.viewer.id);
+    const inRace = gs.status !== "seating" ? entrantsOf(s["tp:in"]) : [];
     // Everyone who raced this round, from their own keys (someone who sat out
     // after it stays in its result), then whoever is seated without a pool yet.
     const players = [];
     for (const seat of SEATS) {
       const rec = parseRec(s["tp:p:" + seat]);
       if (!rec || rec.r !== round || typeof rec.id !== "string") continue;
-      const who = gs.players[seat], here = !!who && who.id === rec.id;
-      players.push({ seat, id: rec.id, name: String(rec.n || (here && who.name) || "?"), me: rec.id === myId, seated: here, has: true,
+      const who = gs.players[seat], here = !!who && String(who.id) === rec.id;
+      players.push({ seat, id: rec.id, name: String(rec.n || (here && who.name) || "?"), me: rec.id === myId, seated: here, has: true, key: true, entrant: true,
         sc: num(rec.sc), mt: num(rec.mt), done: rec.done === 1, why: String(rec.why || ""), run: typeof rec.run === "string" ? rec.run : "" });
     }
     for (const seat of gs.seated) {
       const who = gs.players[seat];
-      if (players.some(p => p.seat === seat && p.id === who.id)) continue;
-      players.push({ seat, id: who.id, name: who.name || "?", me: gs.mine.includes(seat), seated: true, has: false, sc: 0, mt: 0, done: false, why: "", run: "" });
+      if (!who || players.some(p => p.seat === seat && p.id === String(who.id))) continue;
+      // seated when this race opened but never wrote (the app was closed all along): in its result with 0, not in "next race"
+      const entrant = inRace.includes(seat + "|" + String(who.id));
+      players.push({ seat, id: String(who.id), name: who.name || "?", me: gs.mine.includes(seat), seated: true, has: entrant && gs.status === "over", key: false, entrant,
+        sc: 0, mt: 0, done: false, why: "", run: "" });
     }
     const mine = players.find(p => p.me && p.seated) || null;
-    // my own pool is fresher than what I last wrote
-    if (mine && w && RS.round === round && gs.status !== "seating" && w.drops > 0) { mine.has = true; mine.sc = w.score; mine.mt = w.maxTier; mine.done = mine.done || myDone; }
-    return { gs, round, players, seatedPlayers: players.filter(p => p.seated), mine, seed: num(s["tp:seed"]) >>> 0, t0: num(s["tp:t0"]),
+    if (fresh && mine && w && RS.round === round && gs.status === "playing" && w.drops > 0) { mine.has = true; mine.sc = w.score; mine.mt = w.maxTier; mine.done = mine.done || myDone; }
+    return { gs, round, players, seatedPlayers: players.filter(p => p.seated), mine, myId, seed: num(s["tp:seed"]) >>> 0, t0: num(s["tp:t0"]),
       len: pickLen(s["tp:len"]), pick: pickLen(s["tp:pick"]), wins: id => num(s["tp:w:" + id]) };
   }
   // the highest score wins; a tie goes to whoever got furthest up the ladder
-  const ranked = I => I.players.filter(p => p.has).sort((a, b) => b.sc - a.sc || b.mt - a.mt || SEATS.indexOf(a.seat) - SEATS.indexOf(b.seat));
+  const ranked = I => I.players.filter(p => p.has).sort((a, b) => b.sc - a.sc || b.mt - a.mt || (b.key ? 1 : 0) - (a.key ? 1 : 0) || SEATS.indexOf(a.seat) - SEATS.indexOf(b.seat));
   const tiedTop = r => !!(r[0] && r[1] && r[1].sc === r[0].sc && r[1].mt === r[0].mt);
+  // equal score and ladder share a place
+  const placeOf = (r, i) => { let j = i; while (j > 0 && r[j - 1].sc === r[i].sc && r[j - 1].mt === r[i].mt) j--; return j + 1; };
   function phaseOf(I) {
     if (I.gs.status === "seating") return "lobby";
     if (I.gs.status === "over") return "over";
@@ -1395,7 +1500,7 @@ function makeGame() {
   function enterRound(I) {
     // a phone whose clock runs behind still gets no more than the count
     RS = { round: I.round, seed: I.seed, t0: I.t0 ? Math.min(I.t0, Date.now() + 4000) : 0, len: I.len };
-    myDone = false; myWhy = ""; endTry = 0; lastCount = ""; lastSec = -1;
+    myDone = false; myWhy = ""; endTry = 0; lastCount = ""; lastSec = -1; lastWrite = 0;
     const playing = I.gs.status !== "seating" && I.seed > 0;
     const back = playing && I.mine && I.mine.run ? G.load(I.mine.run) : null;   // this phone reopened mid-race
     startWorld(back || G.newWorld(I.seed || 1), false);
@@ -1403,25 +1508,37 @@ function makeGame() {
     if (I.gs.status === "over" || I.mine.done) { myDone = true; myWhy = I.mine.why; mode = "idle"; }
     else field.focus({ preventScroll: true });
   }
+  // The room's copy of this pool is behind what the phone holds: a write that failed offline
+  // or was refused, or a racer who has not dropped anything yet. Sent again, at most every 1.5 s.
+  function behind(I) {
+    if (I.gs.status !== "playing" || !I.mine || I.gs.spectator || I.round !== RS.round || !w || !RS.t0 || Date.now() < RS.t0) return false;
+    if (!myDone && mode !== "play") return false;
+    const r = parseRec(api.getState()["tp:p:" + I.mine.seat]);
+    return !r || r.r !== RS.round || r.sc !== w.score || r.d !== w.drops || r.done !== (myDone ? 1 : 0);
+  }
   function raceSync() {
     let I = raceInfo();
     if (I.round !== RS.round || I.seed !== RS.seed) { enterRound(I); I = raceInfo(); }
-    // someone else's clock ended the round while this pool was still going
-    if (I.gs.status === "over" && mode === "play" && I.mine && !myDone) { raceFinish("time"); I = raceInfo(); }
+    // someone else's clock ended the round while this pool was still going, or this page's frames stopped
+    if (I.mine && !myDone && (mode === "play" || mode === "dying") && (I.gs.status === "over" || (I.gs.status === "playing" && RS.t0 && Date.now() >= RS.t0 + RS.len * 1000))) { raceFinish("time"); I = raceInfo(); }
+    // Join must never turn into Start under the same finger: note when this person's seat appeared
+    if (!!I.mine !== wasSeated) { wasSeated = !!I.mine; if (wasSeated) seatedAt = performance.now(); }
+    if (behind(I) && Date.now() - lastWrite > 1500) writeMe();
     renderRace(I);
-    maybeEnd(I);
+    maybeEnd(raceInfo(false));
   }
   function raceFinish(why) {
     if (myDone) return;
     myDone = true; myWhy = why; pendingDrop = 0; saveDue = 0;
-    if (mode === "play") { mode = "idle"; needDraw = true; }
+    if (mode === "play") { mode = "idle"; wantDraw(); }
     if (why === "time") sfx.timeUp();
     writeMe();
   }
   function writeMe(attempt = 0) {
     if (!w) return;
     const I = raceInfo();
-    if (!I.mine || I.round !== RS.round || I.gs.status === "seating") return;
+    if (!I.mine || I.round !== RS.round || I.gs.status !== "playing") return;
+    lastWrite = Date.now();
     const rec = { r: RS.round, id: I.mine.id, n: I.mine.name.slice(0, 40), sc: w.score, mt: w.maxTier, d: w.drops, done: myDone ? 1 : 0, why: myWhy, at: Date.now(), run: G.save(w) };
     let str = JSON.stringify(rec);
     if (str.length > 3900) { rec.run = ""; str = JSON.stringify(rec); }
@@ -1431,6 +1548,7 @@ function makeGame() {
     raceSync();
   }
   function maybeEnd(I) {
+    // I is the room's own copy: this phone's last write has to have landed too
     if (I.gs.status !== "playing" || I.gs.spectator || !I.mine || !RS.t0) return;
     const now = Date.now();
     if (!I.seatedPlayers.every(p => p.done) && now < RS.t0 + RS.len * 1000 + 8000) return;
@@ -1438,24 +1556,56 @@ function makeGame() {
     endTry = now;
     const r = ranked(I), top = r[0], tie = tiedTop(r);
     const patch = { "g:over": true, "g:winner": !top || tie ? "draw" : top.seat };
-    if (top && !tie) patch["tp:w:" + top.id] = I.wins(top.id) + 1;
+    if (top && !tie) { patch["tp:w:" + top.id] = I.wins(top.id) + 1; patch["tp:wn:" + top.id] = top.name.slice(0, 40); }
     Promise.resolve(game.update(patch)).then(() => raceSync(), () => raceSync());
   }
   const canJoin = I => !I.mine && api.writable !== false && I.gs.status !== "playing" && I.gs.seated.length < SEATS.length;
+  // The card's markup stays the same while the time ticks (a tap on it is never lost to a redraw):
+  // fillTimes() writes the times into it.
+  const awaySince = new Map();
+  function awayRow(I) {
+    if (!I.mine || typeof game.vacate !== "function" || I.round < 1 || I.gs.status !== "over") { awaySince.clear(); return ""; }
+    const t = T();
+    // only a seat this race had to play around: in it, and never finished
+    const gone = (I.gs.canVacate || []).filter(k => I.players.some(p => p.seat === k && p.seated && p.entrant && !p.done));
+    for (const k of [...awaySince.keys()]) if (!gone.includes(k)) awaySince.delete(k);
+    return gone.map(k => {
+      if (!awaySince.has(k)) awaySince.set(k, Date.now() - (I.gs.idle[k] || 0) * 1000);
+      const name = I.gs.players[k] ? I.gs.players[k].name : "?";
+      return `<div class="away"><p class="small" data-away="${k}" data-name="${esc(name)}"></p><button class="ghost" type="button" data-act="vacate" data-seat="${k}">${esc(t.free(name))}</button></div>`;
+    }).join("");
+  }
+  function fillTimes() {
+    $("rc").querySelectorAll("[data-away]").forEach(el => {
+      const text = T().away(el.dataset.name, clockText(Date.now() - (awaySince.get(el.dataset.away) || Date.now())));
+      if (el.textContent !== text) el.textContent = text;
+    });
+    $("rc").querySelectorAll("[data-wait]").forEach(el => {
+      const text = T().waitingFor(el.dataset.wait, clockText(raceLeft()));
+      if (el.textContent !== text) el.textContent = text;
+    });
+  }
   async function joinRace() {
-    for (let i = 0; i < 4; i++) {
-      const gs = game.state, free = SEATS.find(k => !gs.players[k]);
-      if (!free || gs.mine.length) break;
-      let ok = false; try { ok = await game.sit(free); } catch {}
-      if (ok) break;
-    }
+    if (joining) return;
+    joining = true;
+    // sit the first free seat; when someone took it first, try the next, until seated or the table is full
+    try {
+      for (let i = 0; i <= SEATS.length; i++) {
+        const gs = game.state, free = SEATS.find(k => !gs.players[k]);
+        if (!free || gs.mine.length || gs.status === "playing") break;
+        let ok = false; try { ok = await game.sit(free); } catch {}
+        if (ok) break;
+      }
+    } finally { joining = false; }
     raceSync();
   }
   function renderRace(I) {
     const t = T(), now = Date.now(), ph = phaseOf(I);
-    const left = RS.t0 + RS.len * 1000 - now;
+    const left = raceLeft();
+    // for a moment after this person's seat appears, Start and Race again rest (shown, not hidden)
+    const settling = performance.now() - seatedAt < SETTLE;
     // the clock in the pool: the length to come in the lobby, then what is left
-    const ck = $("clock"), ctext = ph === "lobby" ? clockText(I.pick * 1000) : ph === "count" ? clockText(RS.len * 1000) : clockText(left);
+    const ck = $("clock"), ctext = ph === "lobby" ? clockText(I.pick * 1000) : clockText(left);
     ck.hidden = ph === "over";
     if (ck.textContent !== ctext) ck.textContent = ctext;
     const low = ph === "race" && left <= 10000;
@@ -1469,7 +1619,7 @@ function makeGame() {
     // the standings above the pool
     const r = ranked(I), named = p => esc(p.me ? t.you : p.name);
     const chip = (p, rank) => `<li class="chip${p.me ? " me" : ""}${p.done && ph !== "over" ? " fin" : ""}">${rank ? `<span class="rk">${rank}</span>` : ""}<span class="nm">${named(p)}</span>${rank ? `<span class="sc">${fmt(p.sc)}</span>` : ""}</li>`;
-    let chips = ph === "lobby" ? I.seatedPlayers.map(p => chip(p, 0)) : [...r.map((p, i) => chip(p, i + 1)), ...I.seatedPlayers.filter(p => !p.has).map(p => chip(p, 0))];
+    let chips = ph === "lobby" ? I.seatedPlayers.map(p => chip(p, 0)) : [...r.map((p, i) => chip(p, placeOf(r, i))), ...I.seatedPlayers.filter(p => !p.has).map(p => chip(p, 0))];
     if (!chips.length) chips = [`<li class="chip empty">${esc(t.nobody)}</li>`];
     const bh = chips.join("");
     if (bh !== barHtml) {
@@ -1486,33 +1636,41 @@ function makeGame() {
       const who = I.seatedPlayers.map(p => `<li${p.me ? ' class="me"' : ""}>${named(p)}</li>`).join("");
       html = `<p class="big">${esc(t.raceTitle)}</p><p class="small">${esc(t.raceIntro(lenLabel(I.pick)))}</p>`
         + (who ? `<ul class="who">${who}</ul>` : `<p class="small">${esc(t.nobody)}</p>`)
-        + (I.mine ? seg() + `<button class="cta" type="button" data-act="start"${I.gs.canStart ? "" : " disabled"}>${esc(t.start(I.seatedPlayers.length))}</button><button class="ghost" type="button" data-act="leave">${esc(t.sitOut)}</button>`
+        + (I.mine ? seg() + `<button class="cta" type="button" data-act="start"${I.gs.canStart && !settling ? "" : " disabled"}>${esc(t.start(I.seatedPlayers.length))}</button><button class="ghost" type="button" data-act="leave">${esc(t.sitOut)}</button>`
           : canJoin(I) ? `<button class="cta" type="button" data-act="join">${esc(t.join)}</button>` : "");
     } else if (ph === "watch") {
       html = `<p class="big">${esc(t.watching(clockText(left)))}</p>` + (api.writable !== false && !I.mine ? `<p class="small">${esc(t.watchNote)}</p>` : "");
     } else if (ph === "done") {
-      const at = r.findIndex(p => p.me) + 1, waiting = I.seatedPlayers.filter(p => !p.done && !p.me).map(p => p.name);
+      const at = r.findIndex(p => p.me), waiting = I.seatedPlayers.filter(p => !p.done && !p.me).map(p => p.name);
       html = `<p class="big">${esc(myWhy === "time" ? t.timeUp : t.overflowed)}</p><p class="final">${fmt(w ? w.score : 0)}</p>`
-        + (I.seatedPlayers.length > 1 && at ? `<p class="small">${esc(t.soFar(at, I.seatedPlayers.length))}</p>` : "")
-        + (waiting.length ? `<p class="small">${esc(t.waitingFor(t.list(waiting), clockText(left)))}</p>` : "");
+        + (I.seatedPlayers.length > 1 && at >= 0 ? `<p class="small">${esc(t.soFar(placeOf(r, at), I.seatedPlayers.length))}</p>` : "")
+        + (waiting.length ? `<p class="small" data-wait="${esc(t.list(waiting))}"></p>` : "");
     } else if (ph === "over") {
-      const top = r[0], tie = tiedTop(r);
-      const title = !top ? t.timeUp : tie ? t.tie : top.me ? t.youWin : t.win(top.name);
-      const rows = r.map((p, i) => `<li${p.me ? ' class="me"' : ""}><span class="rk">${i + 1}</span><canvas data-t="${Math.max(0, Math.min(G.TOP, Math.round(p.mt)))}" aria-hidden="true"></canvas><span class="nm">${named(p)}</span><span class="sc">${fmt(p.sc)}</span></li>`).join("");
-      const ids = [...new Map(I.players.map(p => [p.id, p])).values()];
-      const tally = ids.filter(p => I.wins(p.id) > 0).sort((a, b) => I.wins(b.id) - I.wins(a.id)).map(p => `${p.me ? t.you : p.name} ${I.wins(p.id)}`);
+      // the title follows the winner the race was ended with
+      const ws = I.gs.winner, wp = ws && ws !== "draw" ? r.find(p => p.seat === ws && p.key) : null;
+      const title = wp ? (wp.me ? t.youWin : t.win(wp.name))
+        : ws === "draw" || !r[0] ? (tiedTop(r) && r[0].key ? t.tie : t.timeUp)
+        : tiedTop(r) ? t.tie : r[0].me ? t.youWin : t.win(r[0].name);
+      const rows = r.map((p, i) => `<li${p.me ? ' class="me"' : ""}><span class="rk">${placeOf(r, i)}</span><canvas data-t="${Math.max(0, Math.min(G.TOP, Math.round(p.mt)))}" aria-hidden="true"></canvas><span class="nm">${named(p)}</span><span class="sc">${fmt(p.sc)}</span></li>`).join("");
+      // wins across the evening, also for someone who sits this race out
+      const s = api.getState(), names = new Map();
+      for (const k in s) if (k.startsWith("tp:wn:") && typeof s[k] === "string") names.set(k.slice(6), s[k]);
+      for (const p of I.players) names.set(p.id, p.name);
+      const tally = Object.keys(s).filter(k => k.startsWith("tp:w:") && num(s[k]) > 0).map(k => k.slice(5))
+        .filter(id => names.has(id) || id === I.myId).sort((a, b) => I.wins(b) - I.wins(a))
+        .map(id => `${id === I.myId ? t.you : names.get(id)} ${I.wins(id)}`);
       const fresh = I.seatedPlayers.filter(p => !p.has).map(p => (p.me ? t.you : p.name));
       html = `<p class="big">${esc(title)}</p>` + (rows ? `<ol class="res">${rows}</ol>` : "")
         + (tally.length ? `<p class="small">${esc(t.wins)}: ${esc(tally.join(" · "))}</p>` : "")
-        + (fresh.length ? `<p class="small">${esc(t.nextIn(t.list(fresh)))}</p>` : "")
-        + (I.mine ? seg() + `<button class="cta" type="button" data-act="again">${esc(t.again)}</button><button class="ghost" type="button" data-act="leave">${esc(t.sitOut)}</button>`
+        + (fresh.length ? `<p class="small">${esc(t.nextIn(t.list(fresh)))}</p>` : "") + awayRow(I)
+        + (I.mine ? seg() + `<button class="cta" type="button" data-act="again"${settling ? " disabled" : ""}>${esc(t.again)}</button><button class="ghost" type="button" data-act="leave">${esc(t.sitOut)}</button>`
           : canJoin(I) ? `<button class="cta" type="button" data-act="join">${esc(t.joinNext)}</button>` : "");
       if (lastPhase && lastPhase !== "over") {
-        const at = r.findIndex(p => p.me) + 1;
-        if (I.mine && top && top.me && !tie) sfx.moon(); else if (I.mine) sfx.lose();
-        if (at) $("live").textContent = t.liveEnd(title, at, r.length);
+        const at = r.findIndex(p => p.me);
+        if (I.mine && wp && wp.me) sfx.moon(); else if (I.mine) sfx.lose();
+        if (at >= 0) $("live").textContent = t.liveEnd(title, placeOf(r, at), r.length);
       }
-    }
+    } else awaySince.clear();
     lastPhase = ph;
     const rc = $("rc");
     if (html !== raceHtml) {
@@ -1525,16 +1683,20 @@ function makeGame() {
       });
       if (inCard) rc.querySelector(`[data-act="${inCard}"]`)?.focus({ preventScroll: true });
     }
+    fillTimes();
   }
   $("rc").addEventListener("click", e => {
     const b = e.target.closest("button[data-act]");
     if (!b || b.disabled) return;
     startAudio();
     const act = b.dataset.act, done = () => { raceHtml = ""; raceSync(); };   // a refused start gets its button back
+    // a second tap on Join lands where Start, Race again or Sit out now is: ignore those for a second
+    if ((act === "start" || act === "again" || act === "leave") && performance.now() - seatedAt < SETTLE) return;
     if (act === "join") joinRace();
     else if (act === "start") { b.disabled = true; Promise.resolve(game.start()).then(done, done); }
     else if (act === "again") { b.disabled = true; Promise.resolve(game.restart()).then(done, done); }
     else if (act === "leave") Promise.resolve(game.leave()).then(done, done);
+    else if (act === "vacate") { b.disabled = true; Promise.resolve(game.vacate(b.dataset.seat)).then(done, done); }
     else if (act === "len") { save({ "tp:pick": Number(b.dataset.len) }); raceSync(); }
   });
   function setupRace() {
@@ -1554,14 +1716,42 @@ function makeGame() {
   applyLang(); drawIcons();
   new ResizeObserver(() => requestAnimationFrame(resize)).observe(field);
   resize();
-  requestAnimationFrame(t => { last = t; frame(t); });
+  kick();
 
   // test hooks (harmless in use): lets a script drive the same code paths
   window.__tp = {
-    G, get w() { return w; }, get mode() { return mode; }, advance, draw: () => draw(1),
+    G, get w() { return w; }, get mode() { return mode; }, get loop() { return { raf: !!raf, inView, CW, last }; }, advance, draw: () => draw(1),
     load(str) { const r = G.load(str); if (r) startWorld(r, false); return !!r; },
     newRun, setAim(x) { aimX = x; }, drop() { pendingDrop = 42; }, pause, resume, set onStep(f) { onStep = f; }, showResultForTest: showResult,
   };
+})();
+</script>
+
+<script>
+/* full screen: how to play opens as a sheet over the pool, and any tap outside it puts it away
+   (a tap that closes the sheet does not also drop a piece, resume or press a button under it) */
+(function () {
+  const root = document.documentElement;
+  const open = document.getElementById("btnRules"), shut = document.getElementById("btnRulesClose"), read = document.getElementById("rules");
+  if (!open || !read) return;
+  const showing = () => root.classList.contains("rules-open");
+  const set = on => {
+    root.classList.toggle("rules-open", on);
+    open.setAttribute("aria-expanded", String(on));
+    if (on) { read.scrollTop = 0; (shut || read).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
+  };
+  open.addEventListener("click", event => { event.stopPropagation(); set(!showing()); });
+  if (shut) shut.addEventListener("click", event => { event.stopPropagation(); set(false); });
+  let eatClickUntil = 0;
+  const away = event => {
+    if (!showing() || read.contains(event.target) || open.contains(event.target)) return;
+    event.preventDefault(); event.stopPropagation(); eatClickUntil = performance.now() + 700; set(false);
+  };
+  document.addEventListener("pointerdown", away, true);
+  document.addEventListener("click", event => {
+    if (performance.now() < eatClickUntil) { eatClickUntil = 0; event.preventDefault(); event.stopPropagation(); }
+  }, true);
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && showing()) { event.preventDefault(); event.stopPropagation(); set(false); } }, true);
 })();
 </script>
 <script>
