@@ -13,6 +13,34 @@ the result there as a Note.
 **See what each skill makes: [dodojo-ai.github.io/dodojo-skills](https://dodojo-ai.github.io/dodojo-skills/)**
 ([中文说明](README.zh-CN.md))
 
+## dodojo-page
+
+[`skills/dodojo-page`](skills/dodojo-page/SKILL.md) makes a report, a weekly
+update, an analysis, a comparison, a plan or a dashboard as one designed page
+instead of Markdown:
+
+- the finding first: the title says what happened, with the key figures and
+  their change on the first screen;
+- one large picture made for the page (the chart, the timeline, the options
+  side by side), committed color and a four-size type scale, planned in the
+  page before any layout;
+- substance at an expert's depth (the derived figures, the thing you had not
+  noticed), then edited down so each fact appears once;
+- tables and charts that hold at 328px, and nothing of the marks of a
+  machine-made page.
+
+Examples, each made by an agent following the skill (in Chinese):
+[a café's weekly report](examples/dodojo-page/weekly-report/),
+[choosing a project tool for a design team](examples/dodojo-page/tool-comparison/)
+and [a launch plan with dates, owners and risks](examples/dodojo-page/launch-plan/).
+
+<p>
+  <img src="examples/dodojo-page/weekly-report/preview/cover.jpg" height="240" alt="Weekly report: closed half a day, takings still up 12%">
+  <img src="examples/dodojo-page/tool-comparison/preview/1.jpg" height="240" alt="Tool comparison: the recommendation first">
+  <img src="examples/dodojo-page/tool-comparison/preview/2.jpg" height="240" alt="Tool comparison: weighted scores that update with the weights">
+  <img src="examples/dodojo-page/launch-plan/preview/3.jpg" height="240" alt="Launch plan: the timeline in dark mode">
+</p>
+
 ## dodojo-travel
 
 [`skills/dodojo-travel`](skills/dodojo-travel/SKILL.md) plans a trip, a day out,

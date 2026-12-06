@@ -1,0 +1,9 @@
+{
+  "lang": "zh",
+  "title": "设计团队项目管理工具选型",
+  "title_en": "Choosing a project tool for a design team",
+  "prompt": "我们 6 个人的设计团队（其中 2 人只用 iPad）要选项目管理工具，候选 Linear、Notion、Trello。按价格（按你所知的大致价格，注明未实时查证）、上手难度、设计稿协作、看板/路线图、移动端/iPad 体验对比，给出推荐。",
+  "prompt_en": "Our design team of six (two of us only use iPads) needs to pick a project management tool: Linear, Notion or Trello. Compare them on price (rough prices as you know them, marked as not checked live), how easy they are to pick up, collaborating on design files, boards and roadmaps, and the phone and iPad experience, and recommend one.",
+  "inputs": [],
+  "checked": "2026-12-05"
+}

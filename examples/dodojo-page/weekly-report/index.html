@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="dodojo-page-id" content="dodo-cafe-weekly-w49">
+<title>渡渡咖啡第 49 周周报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a café owner's weekly numbers, read by the team on a phone
+   IDEA the café's own till receipt and bean sack: figures printed like a 小票, roast-brown fields, osmanthus gold for the new drink
+   PICTURE every cup sold this week drawn as one square (1,236), the 214 桂花拿铁 in gold at the top of the pile
+   COLOR ground white / #17100b; ink espresso #22150d / #f4ece2; roast field #3a2317 / #2a1b12; crema dots #d6bf9f; osmanthus #e8a020 / #f2b23e; red #c53a1f only for the closure
+   TYPE Noto Sans SC 900 titles + Noto Sans SC 400/700 text; figures IBM Plex Mono 600 tabular
+   LAYOUT phone: roast band with finding, ¥18,420 and three figures, then the cup field; 920px: band splits text left / cup field right, feedback and plan side by side below */
+*{box-sizing:border-box;min-width:0}
+:root{
+  --bg:var(--dodojo-bg,#ffffff);
+  --ink:#22150d;
+  --muted:#6e5d50;
+  --rule:#e6ddd2;
+  --roast:#3a2317;
+  --on-roast:#fbf3e8;
+  --on-roast-muted:#d9c6b0;
+  --crema:#d6bf9f;
+  --gold:#e8a020;
+  --gold-ink:#8a5a00;
+  --gold-soft:#fbefd6;
+  --bean:#5b3a24;
+  --track:#f1ebe3;
+  --red:#c53a1f;
+  --radius:var(--dodojo-radius,14px);
+  --figs:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+:root[data-dodojo-theme="dark"]{
+  --bg:var(--dodojo-bg,#17100b);
+  --ink:#f4ece2;
+  --muted:#b9a896;
+  --rule:#3a2c22;
+  --roast:#2b1c13;
+  --on-roast:#fbf3e8;
+  --on-roast-muted:#cbb59c;
+  --crema:#a88a68;
+  --gold:#f2b23e;
+  --gold-ink:#f2b23e;
+  --gold-soft:#33240f;
+  --bean:#c79a72;
+  --track:#271b13;
+  --red:#ef6a4c;
+}
+[hidden]{display:none!important}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:400 16px/1.7 "Noto Sans SC",-apple-system,"Segoe UI",Roboto,"PingFang SC",sans-serif;
+  line-break:strict}
+.page{display:grid;gap:40px;padding-block:4px 32px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.2;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:24px}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.num{font-family:var(--figs);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.nw{white-space:nowrap}
+
+/* Band */
+.band{background:var(--roast);color:var(--on-roast);border-radius:var(--radius);
+  padding:20px 20px 22px;display:grid;gap:22px}
+.band .kicker{font-size:14px;color:var(--on-roast-muted)}
+.band h1{font-size:clamp(28px,8vw,44px);margin-top:4px}
+.hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.hero .big{font-size:clamp(44px,14vw,64px);line-height:1;letter-spacing:-0.02em}
+.hero .chg{font-family:var(--figs);font-weight:600;font-size:17px;color:var(--bg);background:var(--gold);
+  border-radius:6px;padding:1px 8px;white-space:nowrap}
+:root[data-dodojo-theme="dark"] .hero .chg{color:#1d1208}
+.hero .lbl{flex-basis:100%;font-size:14px;color:var(--on-roast-muted)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid rgba(251,243,232,.22);padding-top:14px;margin-top:16px}
+.figs div{display:grid;gap:2px}
+.figs .num{font-size:clamp(20px,6vw,26px);line-height:1.15}
+.figs .num.gold{color:var(--gold)}
+.figs span:last-child{font-size:13px;color:var(--on-roast-muted);line-height:1.4}
+.cups{display:grid;gap:10px;align-content:start}
+.cups svg{display:block;width:100%;height:auto;max-width:100%}
+.cups .c-crema{fill:var(--crema)}
+.cups .c-gold{fill:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--on-roast-muted);line-height:1.5}
+.legend b{color:var(--on-roast);font-weight:700}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.sw.g{background:var(--gold)} .sw.c{background:var(--crema)}
+
+/* Sections */
+section{display:grid;gap:16px}
+.lede{color:var(--muted);max-width:40em}
+.two{display:grid;gap:28px}
+
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar .f{height:100%;background:var(--bean);border-radius:4px}
+.bar.now .f{background:var(--roast)}
+:root[data-dodojo-theme="dark"] .bar.now .f{background:var(--gold)}
+.bar .num{text-align:right;font-size:15px}
+.note{font-size:13px;color:var(--muted);line-height:1.6}
+
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{display:grid;gap:6px;text-align:center;font-size:14px}
+.day .col{height:64px;background:var(--track);border-radius:4px;display:flex;align-items:flex-end;overflow:hidden}
+.day .col i{display:block;width:100%;height:100%;background:var(--bean)}
+.day.half .col i{height:50%;background:var(--red)}
+.day.half{color:var(--red);font-weight:700}
+.daynote{font-size:14px}
+.daynote b{color:var(--red)}
+
+.tbl{overflow-x:auto;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:13px;font-weight:700;color:var(--muted)}
+td.r,th.r{text-align:right}
+td.r{font-family:var(--figs);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+td.how{font-size:13px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+.fb{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.fb li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--rule)}
+.fb li:first-child{border-top:2px solid var(--ink)}
+.fb q{font-weight:700;font-size:17px;quotes:"“" "”"}
+.fb .why{font-size:14px;color:var(--muted)}
+.fb .do{font-size:15px}
+.fb .do b{color:var(--gold-ink)}
+
+.plan{display:grid;gap:0;border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.dot{width:14px;height:14px;border-radius:50%;border:3px solid var(--gold);margin-top:6px}
+.step.end .dot{background:var(--gold)}
+.when{font-size:13px;color:var(--muted)}
+.step p{font-size:15px}
+.tag{display:inline-block;font-size:13px;background:var(--gold-soft);color:var(--gold-ink);border-radius:4px;padding:0 6px;margin-left:6px;font-weight:700}
+
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;line-height:1.6}
+
+@media (min-width:640px){
+  .band{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);padding:28px;gap:32px;align-items:start}
+  .band h1{font-size:clamp(32px,4.6vw,46px)}
+  .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="band">
+    <div>
+      <p class="kicker">渡渡咖啡第 49 周周报</p>
+      <h1>停业半天，<wbr>营业额仍涨 12%</h1>
+      <div class="hero" style="margin-top:18px">
+        <span class="num big">¥18,420</span>
+        <span class="chg">比上周 +12%</span>
+        <span class="lbl">本周营业额，营业 6.5 天</span>
+      </div>
+      <div class="figs">
+        <div><span class="num">1,236</span><span>杯数</span></div>
+        <div><span class="num">¥14.9</span><span>客单价</span></div>
+        <div><span class="num gold">214</span><span>桂花拿铁（新品）</span></div>
+      </div>
+    </div>
+
+    <figure class="cups" style="margin:0">
+      <svg viewBox="0 0 500 250" role="img" aria-label="本周售出的 1,236 杯饮品，每格一杯：桂花拿铁 214 杯，其他饮品 1,022 杯">
+        <defs>
+          <pattern id="pc" width="10" height="10" patternUnits="userSpaceOnUse"><rect class="c-crema" x="1.4" y="1.4" width="7.2" height="7.2" rx="1.8"/></pattern>
+          <pattern id="pg" width="10" height="10" patternUnits="userSpaceOnUse"><rect class="c-gold" x="1.4" y="1.4" width="7.2" height="7.2" rx="1.8"/></pattern>
+        </defs>
+        <!-- 214 gold = 4 rows × 50 + 14 -->
+        <rect x="0" y="0" width="500" height="40" fill="url(#pg)"/>
+        <rect x="0" y="40" width="140" height="10" fill="url(#pg)"/>
+        <!-- 1,022 others = 36 + 19 rows × 50 + 36 -->
+        <rect x="140" y="40" width="360" height="10" fill="url(#pc)"/>
+        <rect x="0" y="50" width="500" height="190" fill="url(#pc)"/>
+        <rect x="0" y="240" width="360" height="10" fill="url(#pc)"/>
+      </svg>
+      <figcaption class="legend">
+        <span><span class="sw g"></span><b>桂花拿铁 214 杯</b>，占 17.3%</span>
+        <span><span class="sw c"></span>其他饮品 1,022 杯</span>
+        <span>每格 1 杯</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <section aria-labelledby="s-week">
+    <h2 id="s-week">少开半天，<wbr>每个营业日卖得更多</h2>
+    <div class="wk">
+      <div style="display:grid;gap:18px">
+        <div class="bars" aria-label="营业额对比">
+          <div class="bar"><span>上周</span><div class="t"><div class="f" style="width:89.3%"></div></div><span class="num">≈¥16,446</span></div>
+          <div class="bar now"><span>本周</span><div class="t"><div class="f" style="width:100%"></div></div><span class="num">¥18,420</span></div>
+        </div>
+        <p class="note">上周营业额按 +12% 倒推（18,420 ÷ 1.12），多卖约 <span class="num">¥1,974</span>。</p>
+        <div class="week" aria-label="本周营业天数">
+          <div class="day"><div class="col"><i></i></div>一</div>
+          <div class="day"><div class="col"><i></i></div>二</div>
+          <div class="day half"><div class="col"><i></i></div>三</div>
+          <div class="day"><div class="col"><i></i></div>四</div>
+          <div class="day"><div class="col"><i></i></div>五</div>
+          <div class="day"><div class="col"><i></i></div>六</div>
+          <div class="day"><div class="col"><i></i></div>日</div>
+        </div>
+        <p class="daynote"><b>周三（<span class="nw">12月2日</span>）设备检修，停业半天</b>，全周实际营业 6.5 天。</p>
+      </div>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>指标</th><th class="r">本周</th><th>怎么算</th></tr></thead>
+          <tbody>
+            <tr><td>日均营业额</td><td class="r">¥2,834</td><td class="how">18,420 ÷ 6.5 天</td></tr>
+            <tr><td>日均杯数</td><td class="r">190 杯</td><td class="how">1,236 ÷ 6.5 天</td></tr>
+            <tr><td>每杯均价</td><td class="r">¥14.90</td><td class="how">18,420 ÷ 1,236，与客单价一致</td></tr>
+            <tr><td>桂花拿铁占杯数</td><td class="r">17.3%</td><td class="how">214 ÷ 1,236</td></tr>
+            <tr><td>桂花拿铁日均</td><td class="r">33 杯</td><td class="how">214 ÷ 6.5 天</td></tr>
+            <tr><td>上周日均营业额</td><td class="r">≈¥2,349</td><td class="how">若上周营业满 7 天；本周日均高约 21%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">客单价 ¥14.9 正好等于营业额 ÷ 杯数，说明它是按杯算的，或者本周顾客基本一单一杯。若想看加购情况，下周可另记订单数。</p>
+  </section>
+
+  <div class="two">
+    <section aria-labelledby="s-fb">
+      <h2 id="s-fb">顾客反馈</h2>
+      <ul class="fb">
+        <li>
+          <q>桂花拿铁偏甜</q>
+          <p class="why">新品已占全周杯数的 17.3%，口味问题影响面最大。</p>
+          <p class="do"><b>建议</b>：试做减量桂花酱的版本，或点单时让顾客选甜度。</p>
+        </li>
+        <li>
+          <q>排队久</q>
+          <p class="why">每个营业日平均要做 190 杯，人手跟不上时最先体现在排队上。</p>
+          <p class="do"><b>建议</b>：周末兼职到岗后先排在高峰时段；这周起记下高峰排队时长，好对比。</p>
+        </li>
+        <li>
+          <q>希望有燕麦奶</q>
+          <p class="why">目前菜单没有植物奶可选。</p>
+          <p class="do"><b>建议</b>：评估把燕麦奶作为可选奶基，可与圣诞限定一起上新。</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="s-plan">
+      <h2 id="s-plan">下周计划（第 50 周）</h2>
+      <div class="plan">
+        <div class="step">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <p class="when"><span class="nw">12月7日（一）</span>起</p>
+            <h3>圣诞限定开启预售<span class="tag">计划</span></h3>
+            <p>预售期内可同步试探燕麦奶的需求。</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <p class="when">最好赶在 <span class="nw">12月12—13日</span> 周末前到岗</p>
+            <h3>补招一名周末兼职<span class="tag">计划</span></h3>
+            <p>直接对应“排队久”的反馈。</p>
+          </div>
+        </div>
+        <div class="step end">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <p class="when"><span class="nw">12月25日（五）</span></p>
+            <h3>圣诞节</h3>
+            <p>预售的取货与限定饮品售卖高峰。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    渡渡咖啡为虚构店铺。营业额、杯数、客单价、桂花拿铁杯数、停业和反馈为本周原始记录；上周营业额、日均数和占比为由这些数字推算，标“≈”的为约数。“建议”为本报告提出，尚未定案。
+  </footer>
+</main>
+<script>/* dodojo insets the page 16px on each side; opened on its own, do the same. */ if (!window.dodojo) document.body.style.paddingInline = "16px";</script>
+</body>
+</html>

@@ -6,6 +6,24 @@
 
 **看看 skill 能做出什么：[dodojo-ai.github.io/dodojo-skills](https://dodojo-ai.github.io/dodojo-skills/)**
 
+## dodojo-page
+
+[`skills/dodojo-page`](skills/dodojo-page/SKILL.md) 把周报、分析、对比选型、计划和看板做成一张设计过的页面，而不是一段 Markdown：
+
+- 结论先行：标题就是发现，首屏是关键数字和变化；
+- 一张为这页画的大图（图表、时间线、并排的选项），配色有主见，四档字号，先在页面里写好设计方案再排版；
+- 内容做到专家的深度（算出来的数、你没注意到的地方），再删到每件事只说一遍；
+- 表格和图表在 328px 宽也站得住，不带「机器做的页面」那些标记。
+
+示例（都由 Agent 按 skill 真实做出）：[咖啡店周报](examples/dodojo-page/weekly-report/)、[设计团队项目管理工具选型](examples/dodojo-page/tool-comparison/)、[带日期、负责人和风险的上线计划](examples/dodojo-page/launch-plan/)。
+
+<p>
+  <img src="examples/dodojo-page/weekly-report/preview/cover.jpg" height="240" alt="周报：停业半天，营业额仍涨 12%">
+  <img src="examples/dodojo-page/tool-comparison/preview/1.jpg" height="240" alt="工具选型：推荐放最前">
+  <img src="examples/dodojo-page/tool-comparison/preview/2.jpg" height="240" alt="工具选型：改权重即时重算">
+  <img src="examples/dodojo-page/launch-plan/preview/3.jpg" height="240" alt="上线计划：深色下的时间线">
+</p>
+
 ## dodojo-travel
 
 [`skills/dodojo-travel`](skills/dodojo-travel/SKILL.md) 把一趟旅行、一日游、自驾或吃喝路线做成路上能用的一页：

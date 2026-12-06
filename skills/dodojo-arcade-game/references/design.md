@@ -71,3 +71,11 @@ purple-to-blue gradient sky; emoji as the player or the hazards; clip-art
 sprites from different styles; screen shake on every point; a "GAME OVER"
 banner in a red pixel font; a title splash with a "PLAY" button before the
 scene.
+
+And the marks of a machine-made page, which give it away at a glance:
+tracked capitals or monospace eyebrows over headings; a short rule above a
+heading; 01/02/03 on sections that are not a sequence; dot-separated meta
+lines; one colored or italic word in a heading; a colored bar down the side
+of rounded cards; rows of identical bordered stat tiles; pale blue-grey or
+off-white with a timid blue or teal. Few words, plain and specific, no
+slogans.

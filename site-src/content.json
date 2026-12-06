@@ -1,6 +1,7 @@
 {
   "repo": "dodojo-AI/dodojo-skills",
   "order": [
+    "dodojo-page",
     "dodojo-travel",
     "dodojo-game",
     "dodojo-party-game",
@@ -9,6 +10,46 @@
     "dodojo-story-game"
   ],
   "skills": {
+    "dodojo-page": {
+      "zh": {
+        "title": "报告、计划和对比页",
+        "tagline": "周报、分析、对比选型、上线计划、看板和小工具：结论先行，首屏一张为它画的图，配色和字号有主见，手机上表格和图表不撑破，每件事只说一遍。",
+        "input": "你的数字、选项、日期和人；连上 dodojo 时，还有你存过的相关笔记",
+        "output": "一张设计过的页面：结论、关键数字、主图、表格和来源",
+        "steps": [
+          [
+            "读懂要什么",
+            "定语气（工作 / 日常 / 场合）、谁看、这页只做哪一件事"
+          ],
+          [
+            "把内容做对",
+            "问到的都写到专家的深度：算出变化、占比、人均，指出没注意到的地方"
+          ],
+          [
+            "删到刚好",
+            "每件事只出现一次；手机上大约八屏以内，参考材料收进折叠"
+          ],
+          [
+            "先写设计方案",
+            "主意、主图、配色、字体、版式写进页面注释，再照着做"
+          ],
+          [
+            "做成不会坏的样子",
+            "一个文件，手机优先，表格和图表在 328px 宽也站得住"
+          ],
+          [
+            "检查后存起来",
+            "手机宽度、深浅色都看；存成 dodojo 笔记，结论写进正文"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Report, plan and comparison page",
+        "tagline": "Weekly reports, analyses, comparisons, launch plans, dashboards and small tools: the finding first, one picture made for the page, committed color and type, tables and charts that hold on a phone, every fact once.",
+        "input": "Your figures, options, dates and people; plus related notes in dodojo when connected",
+        "output": "A designed page: the finding, the key figures, the main picture, tables and sources"
+      }
+    },
     "dodojo-travel": {
       "zh": {
         "title": "旅行页",

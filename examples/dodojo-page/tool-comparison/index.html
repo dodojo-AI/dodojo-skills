@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="dodojo-page-id" content="pm-tool-pick-design-team-6">
+<title>设计团队项目管理工具选型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE work：给 6 人设计团队看的选型结论，财经报纸图表部的克制
+   IDEA 设计评审打分表：三款工具各占一栏，准则横穿成行，胜出那一栏被标记，权重可以现场改
+   PICTURE 首屏下方的加权评分表：每格 5 段刻度 + 一句注释，领先栏整列铺钴蓝底，顶部大号加权分
+   COLOR Signal：白底 / 墨 #0c1222，钴蓝 #2546ff 整宽结论带，珊瑚 #ff6a45 只标“下一步要做的试用”；夜 #0a0e19
+   TYPE Manrope 800 标题与数字（tabular）+ Noto Sans SC 正文
+   LAYOUT 手机首屏：钴蓝结论带（标题、一句理由、两个价格数字）接评分表头；920px：结论带左文右数，评分表加一列准则，取舍三栏并排 */
+*{box-sizing:border-box;min-width:0}
+:root{
+  --bg:#ffffff;--ink:#0c1222;--muted:#4a5368;--rule:#dfe3ee;--track:#e2e6f0;
+  --cobalt:#2546ff;--on-cobalt:#ffffff;--on-cobalt-soft:#dfe5ff;--lead-bg:#eef1ff;--link:#2546ff;
+  --coral:#ff6a45;--coral-ink:#b93d1c;--coral-bg:#fff1ec;--panel:#f6f7fb;
+  --radius:var(--dodojo-radius,10px);
+}
+:root[data-dodojo-theme="dark"]{
+  --bg:#0a0e19;--ink:#eef1fa;--muted:#a3abc0;--rule:#252c40;--track:#283049;
+  --cobalt:#3355ff;--on-cobalt:#ffffff;--on-cobalt-soft:#dbe2ff;--lead-bg:#141d3d;--link:#93a5ff;
+  --coral:#ff7a59;--coral-ink:#ff9a7e;--coral-bg:#2a1610;--panel:#111727;
+}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font-family:"Manrope","Noto Sans SC","PingFang SC",-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.7;line-break:strict;-webkit-text-size-adjust:100%}
+h2,h3{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;margin:0;line-height:1.25}
+p{margin:0}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+.num{font-family:"Manrope",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.nw{white-space:nowrap}
+.page{display:grid;gap:40px;padding-block:0 32px}
+
+/* 结论带 */
+.band{background:var(--cobalt);color:var(--on-cobalt);border-radius:var(--radius);padding:22px 20px 24px;display:grid;gap:20px}
+.band .who{font-size:14px;color:var(--on-cobalt-soft);font-weight:500}
+.band h2{font-size:clamp(28px,8vw,46px);font-weight:900;line-height:1.12;margin-top:6px}
+.band .lede{font-size:16px;color:var(--on-cobalt-soft);margin-top:12px;max-width:34em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px 20px;border-top:1px solid rgba(255,255,255,.35);padding-top:16px}
+.figs .num{font-size:clamp(30px,8vw,40px);line-height:1;display:block}
+.figs span.l{font-size:14px;color:var(--on-cobalt-soft);display:block;margin-top:6px;line-height:1.5}
+@media (min-width:720px){
+  .band{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end;padding:32px 32px 30px;gap:32px}
+  .figs{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid rgba(255,255,255,.35);padding:0 0 0 24px}
+}
+
+/* 目录 */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:-20px}
+.toc button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.toc button:focus-visible,select:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+
+section{display:grid;gap:16px;scroll-margin-top:12px}
+section>h2{font-size:clamp(22px,5.6vw,30px);font-weight:800}
+.sub{color:var(--muted);font-size:15px}
+
+/* 评分表 */
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.sc>*{padding:10px 8px}
+.corner{display:none}
+.hd{display:grid;gap:2px;align-content:start;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.hd .tn{font-weight:800;font-size:16px}
+.hd .ts{font-size:clamp(30px,9vw,44px);line-height:1}
+.hd .tr{font-size:13px;color:var(--muted);font-weight:500}
+.lab{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:14px 0 2px;border-top:1px solid var(--rule)}
+.lab b{font-size:16px;font-weight:700}
+.lab label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 8px}
+.c{display:grid;gap:6px;align-content:start;padding-bottom:14px}
+.mrow{display:flex;align-items:center;gap:8px}
+.mrow .num{font-size:15px;width:1ch}
+.m{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;flex:1;max-width:80px;height:10px}
+.m i{background:var(--track);border-radius:1px}
+.m i.on{background:var(--ink)}
+.c p{font-size:13px;line-height:1.45;color:var(--muted)}
+.sc .lead{background:var(--lead-bg)}
+.sc .lead .m i.on{background:var(--cobalt)}
+.hd.lead{background:var(--cobalt);color:var(--on-cobalt)}
+.hd.lead .tr{color:var(--on-cobalt-soft)}
+@media (min-width:640px){
+  .sc{grid-template-columns:minmax(0,13em) repeat(3,minmax(0,1fr))}
+  .sc>*{padding:12px 14px}
+  .corner{display:block;border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted);align-self:stretch;padding-top:16px}
+  .lab{grid-column:auto;flex-direction:column;align-items:flex-start;justify-content:flex-start;border-top:1px solid var(--rule);padding:12px 14px 14px 0}
+  .c{border-top:1px solid var(--rule);padding-bottom:14px}
+  .c p{font-size:14px}
+}
+.after{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+#leadline{font-weight:700;font-size:16px}
+.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+.note{font-size:15px;color:var(--muted);border-left:2px solid var(--cobalt);padding-left:12px}
+
+/* 取舍 */
+.trade{display:grid;gap:24px}
+@media (min-width:760px){.trade{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+.opt{display:grid;gap:8px;align-content:start;border-top:2px solid var(--rule);padding-top:12px}
+.opt.win{border-top-color:var(--cobalt)}
+.opt h3{font-size:20px;font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.opt h3 small{font-size:13px;font-weight:500;color:var(--muted)}
+.opt.win h3 small{color:var(--link)}
+.opt p{font-size:15px}
+.opt p b{font-weight:700}
+
+/* 价格表 */
+.tbox{overflow-x:auto;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-size:13px;color:var(--muted);font-weight:500;border-bottom:2px solid var(--ink)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;font-family:"Manrope",sans-serif;white-space:nowrap}
+td.r{font-weight:700}
+tr.pick td{background:var(--lead-bg)}
+tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--cobalt);padding-left:10px}
+td.t{font-weight:700}
+td.k{color:var(--muted);font-size:14px}
+@media (max-width:599px){
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{border-bottom:1px solid var(--rule);padding:10px 0}
+  tr.pick{background:var(--lead-bg);padding:10px}
+  tr.pick td{background:none}
+  tr.pick td:first-child{box-shadow:none;padding-left:0}
+  td{border:0;padding:2px 0;display:flex;gap:12px;justify-content:space-between}
+  td.r{text-align:right}
+  td[data-l]::before{content:attr(data-l);color:var(--muted);font-weight:500;font-size:13px;font-family:"Noto Sans SC","PingFang SC",sans-serif}
+  td.t::before{content:none}
+  td.k{display:block}
+  td.k::before{content:none}
+}
+
+/* 试用 */
+.trial{display:grid;gap:20px}
+@media (min-width:760px){.trial{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start}}
+.checks{display:grid;gap:0;border-top:2px solid var(--coral)}
+.checks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer;min-height:44px}
+.checks input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--coral)}
+.checks label:has(input:checked) span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--coral)}
+.checks span{font-size:15px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--coral-ink);font-weight:700}
+.pbar{flex:1;height:6px;background:var(--track);border-radius:3px;overflow:hidden;max-width:200px}
+.pbar b{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+.decide{background:var(--coral-bg);border-radius:var(--radius);padding:16px 18px;display:grid;gap:10px}
+.decide h3{font-size:17px;font-weight:800;color:var(--coral-ink)}
+.decide p{font-size:15px}
+
+details{border-top:1px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details .in{display:grid;gap:10px;font-size:15px;color:var(--muted);padding-top:6px;max-width:44em}
+details ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.fine{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.pbar b{transition:none}}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="band" aria-label="结论">
+  <div>
+    <p class="who">6 人设计团队，其中 2 人只用 iPad</p>
+    <h2>选 Trello，<wbr>先用 Standard 档</h2>
+    <p class="lede">两位只用 iPad 的同事在 Trello 里拖卡片、写评论、传图都最顺，其他人上手也几乎不用教。Notion 以 0.2 分之差排第二，设计文档写得多就选它；Linear 只在你们对接的研发已经在用时再考虑。</p>
+  </div>
+  <div class="figs">
+    <div><span class="num">$360</span><span class="l">6 人一年，Trello Standard 年付</span></div>
+    <div><span class="num">$720</span><span class="l">要时间线再升 Premium，和 Notion Plus、Linear Basic 同价</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="本页内容">
+  <button type="button" data-go="score">评分表</button>
+  <button type="button" data-go="trade">怎么取舍</button>
+  <button type="button" data-go="price">价格</button>
+  <button type="button" data-go="trial">两周试用</button>
+</nav>
+
+<section id="score" aria-labelledby="h-score">
+  <h2 id="h-score">按你们的权重打分</h2>
+  <p class="sub">每项满分 5。改右侧权重，顶部加权分和领先栏会立刻重算。</p>
+
+  <div class="sc" role="table" aria-label="三款工具评分">
+    <div class="corner" role="columnheader">准则与权重</div>
+    <div class="hd" data-t="linear" role="columnheader"><span class="tn">Linear</span><span class="ts num" data-score="linear">3.1</span><span class="tr" data-rank="linear">第 3</span></div>
+    <div class="hd" data-t="notion" role="columnheader"><span class="tn">Notion</span><span class="ts num" data-score="notion">4.0</span><span class="tr" data-rank="notion">第 2</span></div>
+    <div class="hd lead" data-t="trello" role="columnheader"><span class="tn">Trello</span><span class="ts num" data-score="trello">4.2</span><span class="tr" data-rank="trello">第 1，推荐</span></div>
+
+    <div class="lab" role="rowheader"><b>设计稿协作</b><label>权重 <select data-w="design" data-dodojo-key="w-design"><option value="0">不计</option><option value="1">次要</option><option value="2">一般</option><option value="3" selected>关键</option></select></label></div>
+    <div class="c" data-t="linear"><div class="mrow"><span class="num">3</span><span class="m" aria-label="3 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p>贴 Figma 链接可预览，有插件建 issue</p></div>
+    <div class="c" data-t="notion"><div class="mrow"><span class="num">5</span><span class="m" aria-label="5 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>实时嵌入 Figma 画框，旁边就是简报和评审记录</p></div>
+    <div class="c lead" data-t="trello"><div class="mrow"><span class="num">3</span><span class="m" aria-label="3 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p>Figma Power-Up 在卡片上显示预览</p></div>
+
+    <div class="lab" role="rowheader"><b>移动端 / iPad</b><label>权重 <select data-w="ipad" data-dodojo-key="w-ipad"><option value="0">不计</option><option value="1">次要</option><option value="2">一般</option><option value="3" selected>关键</option></select></label></div>
+    <div class="c" data-t="linear"><div class="mrow"><span class="num">2</span><span class="m" aria-label="2 分（满分 5）"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><p>App 偏 iPhone，iPad 上以查看、分流为主</p></div>
+    <div class="c" data-t="notion"><div class="mrow"><span class="num">4</span><span class="m" aria-label="4 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><p>能完整编辑，大数据库加载偏慢</p></div>
+    <div class="c lead" data-t="trello"><div class="mrow"><span class="num">5</span><span class="m" aria-label="5 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>触控拖卡片最顺，功能与网页版基本一致</p></div>
+
+    <div class="lab" role="rowheader"><b>看板 / 路线图</b><label>权重 <select data-w="board" data-dodojo-key="w-board"><option value="0">不计</option><option value="1">次要</option><option value="2" selected>一般</option><option value="3">关键</option></select></label></div>
+    <div class="c" data-t="linear"><div class="mrow"><span class="num">5</span><span class="m" aria-label="5 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>项目、周期、路线图三者最完整</p></div>
+    <div class="c" data-t="notion"><div class="mrow"><span class="num">4</span><span class="m" aria-label="4 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><p>同一数据库切看板、时间线、日历</p></div>
+    <div class="c lead" data-t="trello"><div class="mrow"><span class="num">4</span><span class="m" aria-label="4 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><p>看板最顺手；时间线要 Premium</p></div>
+
+    <div class="lab" role="rowheader"><b>上手难度</b><label>权重 <select data-w="ease" data-dodojo-key="w-ease"><option value="0">不计</option><option value="1">次要</option><option value="2" selected>一般</option><option value="3">关键</option></select></label></div>
+    <div class="c" data-t="linear"><div class="mrow"><span class="num">3</span><span class="m" aria-label="3 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p>界面清爽，但术语和流程按研发设计</p></div>
+    <div class="c" data-t="notion"><div class="mrow"><span class="num">3</span><span class="m" aria-label="3 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p>要有人先搭好数据库和模板</p></div>
+    <div class="c lead" data-t="trello"><div class="mrow"><span class="num">5</span><span class="m" aria-label="5 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>建列、拖卡片，第一天就会</p></div>
+
+    <div class="lab" role="rowheader"><b>价格</b><label>权重 <select data-w="price" data-dodojo-key="w-price"><option value="0">不计</option><option value="1" selected>次要</option><option value="2">一般</option><option value="3">关键</option></select></label></div>
+    <div class="c" data-t="linear"><div class="mrow"><span class="num">3</span><span class="m" aria-label="3 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p><span class="nw">$10</span>/人·月（Basic）</p></div>
+    <div class="c" data-t="notion"><div class="mrow"><span class="num">3</span><span class="m" aria-label="3 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p><span class="nw">$10</span>/人·月（Plus）</p></div>
+    <div class="c lead" data-t="trello"><div class="mrow"><span class="num">4</span><span class="m" aria-label="4 分（满分 5）"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><p><span class="nw">$5</span>/人·月起（Standard）</p></div>
+  </div>
+
+  <div class="after">
+    <p id="leadline" aria-live="polite">当前领先：Trello 4.2，Notion 4.0，Linear 3.1。</p>
+    <button type="button" class="btn" id="reset">恢复默认权重</button>
+  </div>
+  <p class="note">决定结果的是那两台 iPad：把“移动端 / iPad”调成“不计”，Notion 就以 4.0 对 3.9 反超 Trello。价格权重影响最小，因为同样带时间线的档位，三家都是约 <span class="nw">$10</span>/人·月。</p>
+</section>
+
+<section id="trade" aria-labelledby="h-trade">
+  <h2 id="h-trade">怎么取舍</h2>
+  <div class="trade">
+    <article class="opt win">
+      <h3>Trello <small>默认权重第 1</small></h3>
+      <p><b>选它，如果</b>你们的工作基本是“一张卡从待开始走到交付”，并且要 6 个人第一天就都用起来。</p>
+      <p><b>代价：</b>写不了像样的文档，简报和规范还得放在别处；Standard 没有时间线、日历视图，排期一多就要升 Premium；跨看板汇总较弱。</p>
+    </article>
+    <article class="opt">
+      <h3>Notion <small>默认权重第 2</small></h3>
+      <p><b>选它，如果</b>你们写很多设计简报、规范和评审记录，想让 Figma 画框、文档和任务待在同一页。</p>
+      <p><b>代价：</b>第一周要有人专门搭数据库和模板；页面多了在 iPad 上加载变慢；免费版多人协作有区块数上限，只够试用。</p>
+    </article>
+    <article class="opt">
+      <h3>Linear <small>默认权重第 3</small></h3>
+      <p><b>选它，如果</b>你们交付的对象是已经在用 Linear 的研发团队，设计任务直接挂在他们的 issue 和项目上。</p>
+      <p><b>代价：</b>周期、分流、issue 这套概念是为工程设计的；在 iPad 上很难管理项目和路线图；纯设计团队用不满它最强的部分。</p>
+    </article>
+  </div>
+</section>
+
+<section id="price" aria-labelledby="h-price">
+  <h2 id="h-price">6 个人一年要花多少</h2>
+  <p class="sub">美元，按年付的每人每月价；月付通常贵约 20%。按我所知的公开价整理，未实时查证，下单前请到官网核对。</p>
+  <div class="tbox">
+    <table>
+      <thead><tr><th>方案</th><th class="r">每人每月</th><th class="r">6 人一年</th><th>对你们意味着什么</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Trello 免费</td><td class="r" data-l="每人每月">$0</td><td class="r" data-l="6 人一年">$0</td><td class="k">每个工作区最多 10 人，6 人够用；只有看板视图，可以拿来试</td></tr>
+        <tr class="pick"><td class="t">Trello Standard</td><td class="r" data-l="每人每月">$5</td><td class="r" data-l="6 人一年">$360</td><td class="k">推荐起步档：不限看板数、高级清单、自定义字段</td></tr>
+        <tr><td class="t">Trello Premium</td><td class="r" data-l="每人每月">$10</td><td class="r" data-l="6 人一年">$720</td><td class="k">加时间线、日历、表格、仪表盘视图；需要排期时再升</td></tr>
+        <tr><td class="t">Notion Plus</td><td class="r" data-l="每人每月">$10</td><td class="r" data-l="6 人一年">$720</td><td class="k">多人协作的最低实用档；免费版多人时有区块上限</td></tr>
+        <tr><td class="t">Linear Basic</td><td class="r" data-l="每人每月">$10</td><td class="r" data-l="6 人一年">$720</td><td class="k">免费版限 2 个团队、250 个进行中的 issue</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">更高档（Notion Business 约 <span class="nw">$20</span>、Linear Business 约 <span class="nw">$16</span>/人·月）主要加 SSO、权限和 AI 等，6 人团队用不上。</p>
+</section>
+
+<section id="trial" aria-labelledby="h-trial">
+  <h2 id="h-trial">先拿一个真实项目试两周</h2>
+  <div class="trial">
+    <div style="display:grid;gap:12px">
+      <div class="prog"><span id="cnt">已完成 0/5</span><span class="pbar" aria-hidden="true"><b id="pb"></b></span></div>
+      <div class="checks">
+        <label><input type="checkbox" data-dodojo-key="t1"><span>在 Trello 免费版建一个正在做的项目看板，四列：待开始、设计中、评审、已交付</span></label>
+        <label><input type="checkbox" data-dodojo-key="t2"><span>装 Figma Power-Up，把 3 个进行中的画框挂到对应卡片上</span></label>
+        <label><input type="checkbox" data-dodojo-key="t3"><span>两位 iPad 同事只用 iPad App 各完成一遍：建卡、拖列、@ 人评论、上传导出图</span></label>
+        <label><input type="checkbox" data-dodojo-key="t4"><span>在卡片上跑一次设计评审，确认每个人都收到了通知</span></label>
+        <label><input type="checkbox" data-dodojo-key="t5"><span>第二周周五一起看结果，按右边的规则定档位</span></label>
+      </div>
+    </div>
+    <aside class="decide" aria-label="两周后怎么定">
+      <h3>两周后怎么定</h3>
+      <p>都顺手、不需要排期视图：升 Standard，一年 <span class="nw">$360</span>。</p>
+      <p>要按日期看排期：直接上 Premium，一年 <span class="nw">$720</span>。</p>
+      <p>大家一直在别处补写简报和规范：换 Notion Plus 再试两周，同样一年 <span class="nw">$720</span>。</p>
+    </aside>
+  </div>
+</section>
+
+<details>
+  <summary>评分方法与价格来源</summary>
+  <div class="in">
+    <ul>
+      <li>分数 1–5，依据三家公开的功能说明（截至我所知），不是团队实测；两周试用的结果比这张表更可靠。</li>
+      <li>默认权重：设计稿协作、移动端 / iPad 为“关键”（3），看板 / 路线图、上手难度为“一般”（2），价格为“次要”（1），因为同功能档位三家价格几乎一样。</li>
+      <li>加权分 = Σ(分数 × 权重) ÷ Σ权重。Trello：(3×3 + 5×3 + 4×2 + 5×2 + 4×1) ÷ 11 = 46 ÷ 11 ≈ 4.2；Notion 44 ÷ 11 = 4.0；Linear 34 ÷ 11 ≈ 3.1。</li>
+    </ul>
+    <p>价格为大致公开价，未实时查证，整理于 <span class="nw">2026年12月5日</span>。官方价格页：<a href="https://trello.com/pricing">Trello 价格页</a>、<a href="https://www.notion.com/pricing">Notion 价格页</a>、<a href="https://linear.app/pricing">Linear 价格页</a>。</p>
+  </div>
+</details>
+
+</main>
+<script>
+(function(){
+  var S={linear:{design:3,ipad:2,board:5,ease:3,price:3},notion:{design:5,ipad:4,board:4,ease:3,price:3},trello:{design:3,ipad:5,board:4,ease:5,price:4}};
+  var NAME={linear:"Linear",notion:"Notion",trello:"Trello"};
+  var DEF={design:"3",ipad:"3",board:"2",ease:"2",price:"1"};
+  var sels=[].slice.call(document.querySelectorAll("select[data-w]"));
+  var boxes=[].slice.call(document.querySelectorAll(".checks input"));
+
+  function recompute(){
+    var w={},sum=0;
+    sels.forEach(function(s){var v=+s.value||0;w[s.dataset.w]=v;sum+=v;});
+    var res={};
+    Object.keys(S).forEach(function(t){
+      var a=0;Object.keys(w).forEach(function(k){a+=S[t][k]*w[k];});
+      res[t]=sum?Math.round(a/sum*10)/10:null;
+    });
+    var order=Object.keys(S).sort(function(a,b){return (res[b]||0)-(res[a]||0);});
+    var top=res[order[0]];
+    Object.keys(S).forEach(function(t){
+      var sc=document.querySelector('[data-score="'+t+'"]');
+      var rk=document.querySelector('[data-rank="'+t+'"]');
+      if(res[t]===null){sc.textContent="—";rk.textContent="无权重";}
+      else{
+        var r=1;Object.keys(S).forEach(function(o){if(res[o]>res[t])r++;});
+        sc.textContent=res[t].toFixed(1);
+        rk.textContent="第 "+r+(r===1&&t==="trello"?"，推荐":"");
+      }
+      var lead=res[t]!==null&&res[t]===top;
+      document.querySelectorAll('.sc [data-t="'+t+'"]').forEach(function(el){el.classList.toggle("lead",lead);});
+    });
+    var line=document.getElementById("leadline");
+    if(!sum){line.textContent="所有权重都是“不计”，没有可比的分数。";return;}
+    var txt="当前领先："+order.map(function(t){return NAME[t]+" "+res[t].toFixed(1);}).join("，")+"。";
+    if(res.trello<top)txt+=" 按这组权重，领先的不是默认推荐的 Trello。";
+    line.textContent=txt;
+  }
+  function count(){
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    document.getElementById("cnt").textContent="已完成 "+n+"/"+boxes.length;
+    document.getElementById("pb").style.width=(n/boxes.length*100)+"%";
+  }
+  sels.forEach(function(s){s.addEventListener("change",recompute);});
+  boxes.forEach(function(b){b.addEventListener("change",count);});
+  document.getElementById("reset").addEventListener("click",function(){
+    sels.forEach(function(s){
+      if(s.value!==DEF[s.dataset.w]){s.value=DEF[s.dataset.w];s.dispatchEvent(new Event("change",{bubbles:true}));}
+    });
+    recompute();
+  });
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var el=document.getElementById(b.getAttribute("data-go"));
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  window.addEventListener("dodojo-state-change",function(e){
+    var d=(e&&e.detail)||{};
+    sels.forEach(function(s){var v=d[s.dataset.dodojoKey];s.value=(v===undefined||v===null)?DEF[s.dataset.w]:String(v);});
+    boxes.forEach(function(b){b.checked=d[b.dataset.dodojoKey]===true;});
+    recompute();count();
+  });
+  function init(){recompute();count();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+  window.addEventListener("load",init);
+})();
+</script>
+<script>/* dodojo insets the page 16px on each side; opened on its own, do the same. */ if (!window.dodojo) document.body.style.paddingInline = "16px";</script>
+</body>
+</html>

@@ -73,3 +73,11 @@ confetti on every point; cartoon emoji as players or prompts; a purple
 gradient with a party-popper; a big "LET'S PLAY!" splash before the game;
 rounded cards with the same shadow on every block; tiny text a player must
 lean in to read.
+
+And the marks of a machine-made page, which give it away at a glance:
+tracked capitals or monospace eyebrows over headings; a short rule above a
+heading; 01/02/03 on sections that are not a sequence; dot-separated meta
+lines; one colored or italic word in a heading; a colored bar down the side
+of rounded cards; rows of identical bordered stat tiles; pale blue-grey or
+off-white with a timid blue or teal. Few words, plain and specific, no
+slogans.

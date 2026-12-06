@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Report, plan and comparison page · dodojo skills</title>
+<meta name="description" content="Make a report, a weekly update, an analysis, a comparison or decision, a plan with dates and owners, a dashboard or a small tool as one designed webpage instead of Markdown - the finding first, one picture made for the page, committed color and type, tables and charts that hold up on a phone, every fact once - saved into dodojo as a webpage Note, or as a standalone .html file. Use for 周报, 报告, 分析, 对比, 选型, 计划, 排期, 看板, 小工具 and any write-up or tool someone will look at rather than edit as text; for a trip use dodojo-travel, for a game the dodojo game skills.">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var l=localStorage.getItem("dodojo-skills-lang")}catch(e){}document.documentElement.dataset.lang=l==="zh"?"zh":"en"</script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt="" width="28" height="28" style="border-radius:7px">dodojo <span>/ skills</span></a>
+  <nav>
+    <span class="seg" role="group" aria-label="Language"><button type="button" data-set-lang="zh">中文</button><button type="button" data-set-lang="en">EN</button></span>
+    <a class="pill-button" href="https://github.com/dodojo-AI/dodojo-skills">GitHub ↗</a>
+  </nav>
+</header>
+
+<a class="crumb" href="../index.html">← <span data-l="zh">全部技能</span><span data-l="en">All skills</span></a>
+<section class="skill-head">
+  <h1><span class="mono">dodojo-page</span><span data-l="zh">报告、计划和对比页</span><span data-l="en">Report, plan and comparison page</span></h1>
+  <p><span data-l="zh">周报、分析、对比选型、上线计划、看板和小工具：结论先行，首屏一张为它画的图，配色和字号有主见，手机上表格和图表不撑破，每件事只说一遍。</span><span data-l="en">Weekly reports, analyses, comparisons, launch plans, dashboards and small tools: the finding first, one picture made for the page, committed color and type, tables and charts that hold on a phone, every fact once.</span></p>
+  <div class="install"><code>npx skills add dodojo-AI/dodojo-skills --skill dodojo-page</code><button type="button" data-copy="npx skills add dodojo-AI/dodojo-skills --skill dodojo-page"><span data-l="zh">复制</span><span data-l="en">Copy</span></button></div>
+</section>
+<div data-examples>
+<div class="example-tabs" role="group" aria-label="Examples">
+  <span class="tabs-label"><span data-l="zh">示例</span><span data-l="en">Examples</span></span>
+  <button type="button" data-show-example="launch-plan" aria-pressed="true">礼品订阅盒上线计划<span class="lang">中文</span></button>
+  <button type="button" data-show-example="tool-comparison" aria-pressed="false">设计团队项目管理工具选型<span class="lang">中文</span></button>
+  <button type="button" data-show-example="weekly-report" aria-pressed="false">渡渡咖啡第 49 周周报<span class="lang">中文</span></button>
+</div>
+<div class="example" data-example="launch-plan">
+<section class="flow" aria-label="Gift subscription box launch plan">
+  <div class="stage">
+    <div class="stage-label"><b>1</b><span data-l="zh">喂给它</span><span data-l="en">Give it</span></div>
+    <div class="ask"><q lang="zh-CN">帮我做一个「礼品订阅盒」上线计划：12 月 8 日开始，1 月 15 日上线。团队：产品 Mia、设计 Leo、开发 Sam、运营 Ivy。阶段：调研与定价（12/8–12/14）、包装与页面设计（12/15–12/28）、开发与支付接入（12/22–1/9）、内测 30 位老顾客（1/10–1/13）、上线与首周推广（1/15–1/21）。风险：包装供应商春节前停工、支付审核可能要 5 个工作日。</q><small data-l="en">Make me a launch plan for a gift subscription box: we start on 8 December and launch on 15 January. Team: Mia (product), Leo (design), Sam (development), Ivy (operations). Phases: research and pricing (12/8-12/14), packaging and page design (12/15-12/28), development and payments (12/22-1/9), a beta with 30 returning customers (1/10-1/13), launch and the first week of promotion (1/15-1/21). Risks: the packaging supplier stops work before Chinese New Year, and payment review may take 5 working days.</small></div>
+    <dl class="facts">
+      <div><dt><span data-l="zh">输入</span><span data-l="en">Input</span></dt><dd><span data-l="zh">你的数字、选项、日期和人；连上 dodojo 时，还有你存过的相关笔记</span><span data-l="en">Your figures, options, dates and people; plus related notes in dodojo when connected</span></dd></div>
+      <div><dt><span data-l="zh">产出</span><span data-l="en">Output</span></dt><dd><span data-l="zh">一张设计过的页面：结论、关键数字、主图、表格和来源</span><span data-l="en">A designed page: the finding, the key figures, the main picture, tables and sources</span></dd></div>
+      
+    </dl>
+  </div>
+  <div class="stage">
+    <div class="stage-label"><b>2</b><span data-l="zh">它怎么做</span><span data-l="en">How it works</span></div>
+    <ol class="steps">
+<li class=""><span class="n">1</span><div><b><span data-l="zh">读懂要什么</span><span data-l="en">Read the request</span></b><span class="detail"><span data-l="zh">定语气（工作 / 日常 / 场合）、谁看、这页只做哪一件事</span><span data-l="en">the voice (work, everyday or occasion), the reader, the page's single job.</span></span></div></li>
+<li class=""><span class="n">2</span><div><b><span data-l="zh">把内容做对</span><span data-l="en">Get the substance right</span></b><span class="detail"><span data-l="zh">问到的都写到专家的深度：算出变化、占比、人均，指出没注意到的地方</span><span data-l="en">everything asked, at an expert's depth, with the derived figures and the thing they have not noticed.</span></span></div></li>
+<li class=""><span class="n">3</span><div><b><span data-l="zh">删到刚好</span><span data-l="en">Edit it down</span></b><span class="detail"><span data-l="zh">每件事只出现一次；手机上大约八屏以内，参考材料收进折叠</span><span data-l="en">each fact once, in the one place it belongs; about eight phone screens at most.</span></span></div></li>
+<li class=""><span class="n">4</span><div><b><span data-l="zh">先写设计方案</span><span data-l="en">Plan the design</span></b><span class="detail"><span data-l="zh">主意、主图、配色、字体、版式写进页面注释，再照着做</span><span data-l="en">idea, picture, color, type and layout, written into the page before any layout.</span></span></div></li>
+<li class="dodojo"><span class="n">5</span><div><b><span data-l="zh">做成不会坏的样子</span><span data-l="en">Build it not to break</span> <span class="tag">dodojo</span></b><span class="detail"><span data-l="zh">一个文件，手机优先，表格和图表在 328px 宽也站得住</span><span data-l="en">one file inside dodojo's frame, phone first, tables and charts that hold at 328px.</span></span></div></li>
+<li class="dodojo"><span class="n">6</span><div><b><span data-l="zh">检查后存起来</span><span data-l="en">Check and save</span> <span class="tag">dodojo</span></b><span class="detail"><span data-l="zh">手机宽度、深浅色都看；存成 dodojo 笔记，结论写进正文</span><span data-l="en">phone width in both themes, then saved as a dodojo Note with the finding in Markdown.</span></span></div></li>
+    </ol>
+    <p class="from-skill"><span data-l="zh">步骤取自 SKILL.md 的 Workflow 一节，skill 改了，这里跟着变。金色步骤是和 dodojo 打交道的地方。</span><span data-l="en">Steps are read from the Workflow section of SKILL.md, so this page changes with the skill. Gold steps are where dodojo comes in.</span></p>
+  </div>
+  <div class="stage phone" data-phone>
+    <div class="toggles">
+      <div class="stage-label"><b>3</b><span data-l="zh">做出来</span><span data-l="en">What comes out</span></div>
+      <span class="seg" role="group" aria-label="Theme"><button type="button" data-scheme="light"><span data-l="zh">浅色</span><span data-l="en">Light</span></button><button type="button" data-scheme="dark"><span data-l="zh">深色</span><span data-l="en">Dark</span></button></span>
+    </div>
+    <div class="device"><div class="screen"><iframe data-src="../examples/dodojo-page/launch-plan/index.html?theme=light" title="Gift subscription box launch plan"></iframe></div></div>
+    <a class="open-link" href="../examples/dodojo-page/launch-plan/index.html?theme=light" target="_blank" rel="noopener"><span data-l="zh">单独打开这页 ↗</span><span data-l="en">Open the page on its own ↗</span></a>
+  </div>
+</section>
+<section class="section">
+  <h2><span data-l="zh">存进 dodojo 之后</span><span data-l="en">Once it is in dodojo</span></h2>
+  <p class="sub"><span data-l="zh">左边是它在首页里的卡片（封面就是页面顶部那一块），右边是 Agent 一起写进笔记正文的要点，方便搜索和不打开页面时看。</span><span data-l="en">Left, its card in the library (the cover is the top of the page); right, the key facts the agent writes into the Note's body, so search finds them and they read without the page.</span></p>
+  <div class="indodojo">
+    <a class="tile" href="../examples/dodojo-page/launch-plan/index.html?theme=light">
+  <div class="cover"><img src="../examples/dodojo-page/launch-plan/preview/cover.jpg" alt="" width="400" height="400" loading="lazy"></div>
+  <h3><span data-l="zh">礼品订阅盒上线计划</span><span data-l="en">礼品订阅盒上线计划</span></h3>
+  <div class="meta"><span>Claude</span>·<span><span data-l="zh">12月5日</span><span data-l="en">Dec 5</span></span></div>
+  
+</a>
+    <article class="note" lang="zh-CN"><h4>礼品订阅盒上线计划</h4><p><mark>1月15日（五）上线</mark>，全程 12/8–1/21 共 45 天，内测后只有 1 天缓冲。两个卡点：支付审核最晚 <mark>12/31 提交</mark>；包装供应商春节（2027 年 2月6日）前停工，盒型 12/21 先定、12/28 定稿即下单，首批备到 2月底。</p>
+<h5>阶段</h5>
+<ul>
+<li style="margin-left:0px">调研与定价 12/8–12/14，Mia 牵头</li>
+<li style="margin-left:0px">包装与页面设计 12/15–12/28，Leo</li>
+<li style="margin-left:0px">开发与支付接入 12/22–1/9，Sam（和设计重叠一周）</li>
+<li style="margin-left:0px">内测 30 位老顾客 1/10–1/13，Ivy、Mia</li>
+<li style="margin-left:0px">上线与首周推广 1/15–1/21，Ivy 牵头</li>
+</ul>
+<h5>关键节点</h5>
+<ul>
+<li style="margin-left:0px">12/14 定价拍板</li>
+<li style="margin-left:0px">12/21 盒型尺寸定，发刀版给供应商锁产能</li>
+<li style="margin-left:0px">12/29 提交支付审核，预计 1/6 通过，最晚 1/8</li>
+<li style="margin-left:0px">1/9（六）开发完成、1/10（日）内测开始：这个周末 Sam 和 Ivy 要在线</li>
+<li style="margin-left:0px">1/14 缓冲日，1/21 首周复盘</li>
+</ul><div class="attach"><span class="chip">📎 index.html</span></div></article>
+  </div>
+</section>
+
+<section class="section">
+  <h2><span data-l="zh">玩起来的样子</span><span data-l="en">In use</span></h2>
+  <p class="sub"><span data-l="zh">手机上的几个画面（390 宽，浅色）。</span><span data-l="en">A few screens on a phone (390 px wide, light).</span></p>
+  <div class="strip"><img src="../examples/dodojo-page/launch-plan/preview/1.jpg" alt="" loading="lazy" width="200" height="338"><img src="../examples/dodojo-page/launch-plan/preview/2.jpg" alt="" loading="lazy" width="200" height="338"><img src="../examples/dodojo-page/launch-plan/preview/3.jpg" alt="" loading="lazy" width="200" height="338"></div>
+</section>
+
+</div>
+<div class="example" data-example="tool-comparison" hidden>
+<section class="flow" aria-label="Choosing a project tool for a design team">
+  <div class="stage">
+    <div class="stage-label"><b>1</b><span data-l="zh">喂给它</span><span data-l="en">Give it</span></div>
+    <div class="ask"><q lang="zh-CN">我们 6 个人的设计团队（其中 2 人只用 iPad）要选项目管理工具，候选 Linear、Notion、Trello。按价格（按你所知的大致价格，注明未实时查证）、上手难度、设计稿协作、看板/路线图、移动端/iPad 体验对比，给出推荐。</q><small data-l="en">Our design team of six (two of us only use iPads) needs to pick a project management tool: Linear, Notion or Trello. Compare them on price (rough prices as you know them, marked as not checked live), how easy they are to pick up, collaborating on design files, boards and roadmaps, and the phone and iPad experience, and recommend one.</small></div>
+    <dl class="facts">
+      <div><dt><span data-l="zh">输入</span><span data-l="en">Input</span></dt><dd><span data-l="zh">你的数字、选项、日期和人；连上 dodojo 时，还有你存过的相关笔记</span><span data-l="en">Your figures, options, dates and people; plus related notes in dodojo when connected</span></dd></div>
+      <div><dt><span data-l="zh">产出</span><span data-l="en">Output</span></dt><dd><span data-l="zh">一张设计过的页面：结论、关键数字、主图、表格和来源</span><span data-l="en">A designed page: the finding, the key figures, the main picture, tables and sources</span></dd></div>
+      
+    </dl>
+  </div>
+  <div class="stage">
+    <div class="stage-label"><b>2</b><span data-l="zh">它怎么做</span><span data-l="en">How it works</span></div>
+    <ol class="steps">
+<li class=""><span class="n">1</span><div><b><span data-l="zh">读懂要什么</span><span data-l="en">Read the request</span></b><span class="detail"><span data-l="zh">定语气（工作 / 日常 / 场合）、谁看、这页只做哪一件事</span><span data-l="en">the voice (work, everyday or occasion), the reader, the page's single job.</span></span></div></li>
+<li class=""><span class="n">2</span><div><b><span data-l="zh">把内容做对</span><span data-l="en">Get the substance right</span></b><span class="detail"><span data-l="zh">问到的都写到专家的深度：算出变化、占比、人均，指出没注意到的地方</span><span data-l="en">everything asked, at an expert's depth, with the derived figures and the thing they have not noticed.</span></span></div></li>
+<li class=""><span class="n">3</span><div><b><span data-l="zh">删到刚好</span><span data-l="en">Edit it down</span></b><span class="detail"><span data-l="zh">每件事只出现一次；手机上大约八屏以内，参考材料收进折叠</span><span data-l="en">each fact once, in the one place it belongs; about eight phone screens at most.</span></span></div></li>
+<li class=""><span class="n">4</span><div><b><span data-l="zh">先写设计方案</span><span data-l="en">Plan the design</span></b><span class="detail"><span data-l="zh">主意、主图、配色、字体、版式写进页面注释，再照着做</span><span data-l="en">idea, picture, color, type and layout, written into the page before any layout.</span></span></div></li>
+<li class="dodojo"><span class="n">5</span><div><b><span data-l="zh">做成不会坏的样子</span><span data-l="en">Build it not to break</span> <span class="tag">dodojo</span></b><span class="detail"><span data-l="zh">一个文件，手机优先，表格和图表在 328px 宽也站得住</span><span data-l="en">one file inside dodojo's frame, phone first, tables and charts that hold at 328px.</span></span></div></li>
+<li class="dodojo"><span class="n">6</span><div><b><span data-l="zh">检查后存起来</span><span data-l="en">Check and save</span> <span class="tag">dodojo</span></b><span class="detail"><span data-l="zh">手机宽度、深浅色都看；存成 dodojo 笔记，结论写进正文</span><span data-l="en">phone width in both themes, then saved as a dodojo Note with the finding in Markdown.</span></span></div></li>
+    </ol>
+    <p class="from-skill"><span data-l="zh">步骤取自 SKILL.md 的 Workflow 一节，skill 改了，这里跟着变。金色步骤是和 dodojo 打交道的地方。</span><span data-l="en">Steps are read from the Workflow section of SKILL.md, so this page changes with the skill. Gold steps are where dodojo comes in.</span></p>
+  </div>
+  <div class="stage phone" data-phone>
+    <div class="toggles">
+      <div class="stage-label"><b>3</b><span data-l="zh">做出来</span><span data-l="en">What comes out</span></div>
+      <span class="seg" role="group" aria-label="Theme"><button type="button" data-scheme="light"><span data-l="zh">浅色</span><span data-l="en">Light</span></button><button type="button" data-scheme="dark"><span data-l="zh">深色</span><span data-l="en">Dark</span></button></span>
+    </div>
+    <div class="device"><div class="screen"><iframe data-src="../examples/dodojo-page/tool-comparison/index.html?theme=light" title="Choosing a project tool for a design team"></iframe></div></div>
+    <a class="open-link" href="../examples/dodojo-page/tool-comparison/index.html?theme=light" target="_blank" rel="noopener"><span data-l="zh">单独打开这页 ↗</span><span data-l="en">Open the page on its own ↗</span></a>
+  </div>
+</section>
+<section class="section">
+  <h2><span data-l="zh">存进 dodojo 之后</span><span data-l="en">Once it is in dodojo</span></h2>
+  <p class="sub"><span data-l="zh">左边是它在首页里的卡片（封面就是页面顶部那一块），右边是 Agent 一起写进笔记正文的要点，方便搜索和不打开页面时看。</span><span data-l="en">Left, its card in the library (the cover is the top of the page); right, the key facts the agent writes into the Note's body, so search finds them and they read without the page.</span></p>
+  <div class="indodojo">
+    <a class="tile" href="../examples/dodojo-page/tool-comparison/index.html?theme=light">
+  <div class="cover"><img src="../examples/dodojo-page/tool-comparison/preview/cover.jpg" alt="" width="400" height="400" loading="lazy"></div>
+  <h3><span data-l="zh">设计团队项目管理工具选型</span><span data-l="en">设计团队项目管理工具选型</span></h3>
+  <div class="meta"><span>Claude</span>·<span><span data-l="zh">12月5日</span><span data-l="en">Dec 5</span></span></div>
+  
+</a>
+    <article class="note" lang="zh-CN"><h4>设计团队项目管理工具选型</h4><p><mark>选 Trello，先用 Standard 档</mark>：两位只用 iPad 的同事在 Trello 里拖卡片、写评论、传图都最顺，其他人第一天就会用。Notion 以 0.2 分之差排第二，设计文档写得多就选它；Linear 只在对接的研发已经在用时再考虑。</p>
+<h5>加权分（满分 5）</h5>
+<ul>
+<li style="margin-left:0px">Trello 4.2：iPad 体验和上手难度最好；Standard 没有时间线</li>
+<li style="margin-left:0px">Notion 4.0：Figma 画框、文档和任务在同一页；要有人先搭数据库</li>
+<li style="margin-left:0px">Linear 3.1：项目、周期、路线图最完整，但为研发设计，iPad 上偏查看</li>
+<li style="margin-left:0px">把「移动端 / iPad」调成不计，Notion 以 4.0 对 3.9 反超</li>
+</ul>
+<h5>价格（年付，每人每月，未实时查证）</h5>
+<ul>
+<li style="margin-left:0px">Trello Standard $5，6 人一年 $360；Premium $10，一年 $720</li>
+<li style="margin-left:0px">Notion Plus $10、Linear Basic $10，6 人一年都是 $720</li>
+</ul>
+<h5>两周试用</h5>
+<ul>
+<li style="margin-left:0px">在 Trello 免费版搭一个真实项目，装 Figma Power-Up</li>
+<li style="margin-left:0px">两位 iPad 同事只用 iPad App 走一遍建卡、拖列、评论、上传</li>
+<li style="margin-left:0px">不需要排期升 Standard；要按日期排期上 Premium；简报总在别处写就换 Notion Plus 再试</li>
+</ul>
+<h5>链接</h5>
+<ul>
+<li style="margin-left:0px"><a href="https://trello.com/pricing" rel="noopener" target="_blank">Trello 价格</a></li>
+<li style="margin-left:0px"><a href="https://www.notion.com/pricing" rel="noopener" target="_blank">Notion 价格</a></li>
+<li style="margin-left:0px"><a href="https://linear.app/pricing" rel="noopener" target="_blank">Linear 价格</a></li>
+</ul><div class="attach"><span class="chip">📎 index.html</span></div></article>
+  </div>
+</section>
+
+<section class="section">
+  <h2><span data-l="zh">玩起来的样子</span><span data-l="en">In use</span></h2>
+  <p class="sub"><span data-l="zh">手机上的几个画面（390 宽，浅色）。</span><span data-l="en">A few screens on a phone (390 px wide, light).</span></p>
+  <div class="strip"><img src="../examples/dodojo-page/tool-comparison/preview/1.jpg" alt="" loading="lazy" width="200" height="338"><img src="../examples/dodojo-page/tool-comparison/preview/2.jpg" alt="" loading="lazy" width="200" height="338"><img src="../examples/dodojo-page/tool-comparison/preview/3.jpg" alt="" loading="lazy" width="200" height="338"></div>
+</section>
+
+</div>
+<div class="example" data-example="weekly-report" hidden>
+<section class="flow" aria-label="Dodo Coffee, week 49 report">
+  <div class="stage">
+    <div class="stage-label"><b>1</b><span data-l="zh">喂给它</span><span data-l="en">Give it</span></div>
+    <div class="ask"><q lang="zh-CN">渡渡咖啡（虚构的小咖啡店）第 49 周周报：营业额 ¥18,420（比上周 +12%）、杯数 1,236、客单价 ¥14.9、新品桂花拿铁卖了 214 杯、周三因为设备检修停业半天；本周顾客反馈：桂花拿铁偏甜、排队久、希望有燕麦奶；下周计划：圣诞限定预售、补招一名周末兼职。</q><small data-l="en">Week 49 report for Dodo Coffee (a made-up café): takings ¥18,420 (+12% on last week), 1,236 cups, average ticket ¥14.9, 214 cups of the new osmanthus latte, closed half a day on Wednesday for equipment maintenance. Customer feedback: the osmanthus latte is too sweet, the queue is long, people want oat milk. Next week: Christmas specials on pre-sale, hire one more weekend part-timer.</small></div>
+    <dl class="facts">
+      <div><dt><span data-l="zh">输入</span><span data-l="en">Input</span></dt><dd><span data-l="zh">你的数字、选项、日期和人；连上 dodojo 时，还有你存过的相关笔记</span><span data-l="en">Your figures, options, dates and people; plus related notes in dodojo when connected</span></dd></div>
+      <div><dt><span data-l="zh">产出</span><span data-l="en">Output</span></dt><dd><span data-l="zh">一张设计过的页面：结论、关键数字、主图、表格和来源</span><span data-l="en">A designed page: the finding, the key figures, the main picture, tables and sources</span></dd></div>
+      
+    </dl>
+  </div>
+  <div class="stage">
+    <div class="stage-label"><b>2</b><span data-l="zh">它怎么做</span><span data-l="en">How it works</span></div>
+    <ol class="steps">
+<li class=""><span class="n">1</span><div><b><span data-l="zh">读懂要什么</span><span data-l="en">Read the request</span></b><span class="detail"><span data-l="zh">定语气（工作 / 日常 / 场合）、谁看、这页只做哪一件事</span><span data-l="en">the voice (work, everyday or occasion), the reader, the page's single job.</span></span></div></li>
+<li class=""><span class="n">2</span><div><b><span data-l="zh">把内容做对</span><span data-l="en">Get the substance right</span></b><span class="detail"><span data-l="zh">问到的都写到专家的深度：算出变化、占比、人均，指出没注意到的地方</span><span data-l="en">everything asked, at an expert's depth, with the derived figures and the thing they have not noticed.</span></span></div></li>
+<li class=""><span class="n">3</span><div><b><span data-l="zh">删到刚好</span><span data-l="en">Edit it down</span></b><span class="detail"><span data-l="zh">每件事只出现一次；手机上大约八屏以内，参考材料收进折叠</span><span data-l="en">each fact once, in the one place it belongs; about eight phone screens at most.</span></span></div></li>
+<li class=""><span class="n">4</span><div><b><span data-l="zh">先写设计方案</span><span data-l="en">Plan the design</span></b><span class="detail"><span data-l="zh">主意、主图、配色、字体、版式写进页面注释，再照着做</span><span data-l="en">idea, picture, color, type and layout, written into the page before any layout.</span></span></div></li>
+<li class="dodojo"><span class="n">5</span><div><b><span data-l="zh">做成不会坏的样子</span><span data-l="en">Build it not to break</span> <span class="tag">dodojo</span></b><span class="detail"><span data-l="zh">一个文件，手机优先，表格和图表在 328px 宽也站得住</span><span data-l="en">one file inside dodojo's frame, phone first, tables and charts that hold at 328px.</span></span></div></li>
+<li class="dodojo"><span class="n">6</span><div><b><span data-l="zh">检查后存起来</span><span data-l="en">Check and save</span> <span class="tag">dodojo</span></b><span class="detail"><span data-l="zh">手机宽度、深浅色都看；存成 dodojo 笔记，结论写进正文</span><span data-l="en">phone width in both themes, then saved as a dodojo Note with the finding in Markdown.</span></span></div></li>
+    </ol>
+    <p class="from-skill"><span data-l="zh">步骤取自 SKILL.md 的 Workflow 一节，skill 改了，这里跟着变。金色步骤是和 dodojo 打交道的地方。</span><span data-l="en">Steps are read from the Workflow section of SKILL.md, so this page changes with the skill. Gold steps are where dodojo comes in.</span></p>
+  </div>
+  <div class="stage phone" data-phone>
+    <div class="toggles">
+      <div class="stage-label"><b>3</b><span data-l="zh">做出来</span><span data-l="en">What comes out</span></div>
+      <span class="seg" role="group" aria-label="Theme"><button type="button" data-scheme="light"><span data-l="zh">浅色</span><span data-l="en">Light</span></button><button type="button" data-scheme="dark"><span data-l="zh">深色</span><span data-l="en">Dark</span></button></span>
+    </div>
+    <div class="device"><div class="screen"><iframe data-src="../examples/dodojo-page/weekly-report/index.html?theme=light" title="Dodo Coffee, week 49 report"></iframe></div></div>
+    <a class="open-link" href="../examples/dodojo-page/weekly-report/index.html?theme=light" target="_blank" rel="noopener"><span data-l="zh">单独打开这页 ↗</span><span data-l="en">Open the page on its own ↗</span></a>
+  </div>
+</section>
+<section class="section">
+  <h2><span data-l="zh">存进 dodojo 之后</span><span data-l="en">Once it is in dodojo</span></h2>
+  <p class="sub"><span data-l="zh">左边是它在首页里的卡片（封面就是页面顶部那一块），右边是 Agent 一起写进笔记正文的要点，方便搜索和不打开页面时看。</span><span data-l="en">Left, its card in the library (the cover is the top of the page); right, the key facts the agent writes into the Note's body, so search finds them and they read without the page.</span></p>
+  <div class="indodojo">
+    <a class="tile" href="../examples/dodojo-page/weekly-report/index.html?theme=light">
+  <div class="cover"><img src="../examples/dodojo-page/weekly-report/preview/cover.jpg" alt="" width="400" height="400" loading="lazy"></div>
+  <h3><span data-l="zh">渡渡咖啡第 49 周周报</span><span data-l="en">渡渡咖啡第 49 周周报</span></h3>
+  <div class="meta"><span>Claude</span>·<span><span data-l="zh">12月5日</span><span data-l="en">Dec 5</span></span></div>
+  
+</a>
+    <article class="note" lang="zh-CN"><h4>渡渡咖啡第 49 周周报</h4><p>周三停业半天，营业额仍比上周涨 <mark>12%</mark>，到 ¥18,420：少开半天，每个营业日卖得更多。新品桂花拿铁 214 杯，占全周 17.3%。渡渡咖啡为虚构店铺。</p>
+<h5>数字</h5>
+<ul>
+<li style="margin-left:0px">营业额 ¥18,420（上周约 ¥16,446，按 +12% 倒推）</li>
+<li style="margin-left:0px">杯数 1,236，客单价 ¥14.9，营业 6.5 天</li>
+<li style="margin-left:0px">日均营业额 ¥2,834，日均 190 杯</li>
+<li style="margin-left:0px">桂花拿铁 214 杯，日均 33 杯</li>
+</ul>
+<h5>顾客反馈和建议</h5>
+<ul>
+<li style="margin-left:0px">桂花拿铁偏甜：试做减量桂花酱的版本，或点单时选甜度</li>
+<li style="margin-left:0px">排队久：周末兼职先排高峰，这周起记录高峰排队时长</li>
+<li style="margin-left:0px">希望有燕麦奶：评估作为可选奶基，和圣诞限定一起上新</li>
+</ul>
+<h5>下周（第 50 周）</h5>
+<ul>
+<li style="margin-left:0px">12月7日（一）起圣诞限定预售</li>
+<li style="margin-left:0px">补招一名周末兼职，最好 12月12—13日前到岗</li>
+<li style="margin-left:0px">12月25日（五）圣诞节，取货和限定饮品高峰</li>
+</ul><div class="attach"><span class="chip">📎 index.html</span></div></article>
+  </div>
+</section>
+
+<section class="section">
+  <h2><span data-l="zh">玩起来的样子</span><span data-l="en">In use</span></h2>
+  <p class="sub"><span data-l="zh">手机上的几个画面（390 宽，浅色）。</span><span data-l="en">A few screens on a phone (390 px wide, light).</span></p>
+  <div class="strip"><img src="../examples/dodojo-page/weekly-report/preview/1.jpg" alt="" loading="lazy" width="200" height="338"><img src="../examples/dodojo-page/weekly-report/preview/2.jpg" alt="" loading="lazy" width="200" height="338"><img src="../examples/dodojo-page/weekly-report/preview/3.jpg" alt="" loading="lazy" width="200" height="338"></div>
+</section>
+
+</div>
+</div>
+<section class="section">
+  <h2><span data-l="zh">Skill 里有什么</span><span data-l="en">What is in the skill</span></h2>
+  <p class="sub"><span data-l="zh">整个文件夹就是 skill：Agent 先读 SKILL.md，需要时再读 references。</span><span data-l="en">The folder is the skill: the agent reads SKILL.md first and the references when it needs them.</span></p>
+  <ul class="files">
+<li><a href="https://github.com/dodojo-AI/dodojo-skills/blob/main/skills/dodojo-page/SKILL.md">SKILL.md</a><span><span data-l="zh">132 行</span><span data-l="en">132 lines</span></span></li>
+<li><a href="https://github.com/dodojo-AI/dodojo-skills/blob/main/skills/dodojo-page/references/design.md">references/design.md</a><span><span data-l="zh">127 行</span><span data-l="en">127 lines</span></span></li>
+<li><a href="https://github.com/dodojo-AI/dodojo-skills/blob/main/skills/dodojo-page/references/frame.md">references/frame.md</a><span><span data-l="zh">139 行</span><span data-l="en">139 lines</span></span></li>
+<li><a href="https://github.com/dodojo-AI/dodojo-skills/blob/main/skills/dodojo-page/references/fundamentals.md">references/fundamentals.md</a><span><span data-l="zh">71 行</span><span data-l="en">71 lines</span></span></li>
+<li><a href="https://github.com/dodojo-AI/dodojo-skills/blob/main/skills/dodojo-page/references/save-to-dodojo.md">references/save-to-dodojo.md</a><span><span data-l="zh">79 行</span><span data-l="en">79 lines</span></span></li>
+<li><a href="https://github.com/dodojo-AI/dodojo-skills/blob/main/skills/dodojo-page/scripts/shoot.mjs">scripts/shoot.mjs</a><span><span data-l="zh">82 行</span><span data-l="en">82 lines</span></span></li>
+  </ul>
+</section>
+<section class="section">
+  <h2><span data-l="zh">其他技能</span><span data-l="en">Other skills</span></h2>
+  <div class="next"><a href="dodojo-travel.html"><b><span data-l="zh">旅行页</span><span data-l="en">Trip page</span></b><small class="mono">dodojo-travel</small></a><a href="dodojo-game.html"><b><span data-l="zh">棋牌对战</span><span data-l="en">Board game</span></b><small class="mono">dodojo-game</small></a><a href="dodojo-party-game.html"><b><span data-l="zh">聚会游戏</span><span data-l="en">Party game</span></b><small class="mono">dodojo-party-game</small></a><a href="dodojo-puzzle-game.html"><b><span data-l="zh">益智解谜</span><span data-l="en">Puzzle</span></b><small class="mono">dodojo-puzzle-game</small></a><a href="dodojo-arcade-game.html"><b><span data-l="zh">街机反应</span><span data-l="en">Arcade</span></b><small class="mono">dodojo-arcade-game</small></a><a href="dodojo-story-game.html"><b><span data-l="zh">互动故事</span><span data-l="en">Story game</span></b><small class="mono">dodojo-story-game</small></a></div>
+</section>
+<footer class="foot">
+  <div><span data-l="zh">MIT 开源 · 页面由 skill 生成，可视化由 <code>scripts/build-site.mjs</code> 从 skill 文件自动生成</span><span data-l="en">MIT licensed · Pages made by the skills; this gallery is generated from the skill files by <code>scripts/build-site.mjs</code></span></div>
+  <div><a href="https://github.com/dodojo-AI/dodojo-skills">dodojo-AI/dodojo-skills</a> · <a href="https://www.dodojo.ai">dodojo.ai</a> · <a href="https://github.com/dodojo-AI/dodojo-plugin">dodojo plugin</a></div>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

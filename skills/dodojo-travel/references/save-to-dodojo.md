@@ -20,7 +20,14 @@ phone and the computer, and keeps what they tick and type.
 
 1. Inside the dodojo desktop app, call `preview_webpage` on the page in your
    working folder and fix what it shows before saving.
-2. Upload each file: `begin_attachment_upload`, then PUT the exact bytes to
+2. Send the `.html` as text: an attachment
+   `{ "file_name": "…html", "content_text": "<the page as it is>" }`, never
+   base64. dodojo checks the page as it saves it, and the reply lists what
+   would break in its frame (a blocked host, `localStorage`, `100vh`,
+   `position: fixed` or `sticky`, a photo inlined, a missing `color-scheme`,
+   `dodojo-page-id` or `lang`, a table that pushes a phone sideways). Fix
+   those and replace the page as under Revising. Upload photos and other
+   binary files: `begin_attachment_upload`, then PUT the exact bytes to
    the returned private URL with the returned headers, then pass
    `{ "upload_id": … }` in `attachments`. Small files may go inline as base64
    instead, as long as the whole request stays under about 3 MB.
@@ -52,13 +59,15 @@ for the few words that must not be missed; write amounts without a bare `$`.
 Replace the page in the same Note, so what the person already ticked and the
 Note's place carry over, and the old page stays as an earlier version:
 
-1. `get_document_review_packet` with the card id gives the page's current
-   version: its file name, its version id and a download link. Edit that
-   exact file.
-2. `begin_document_version_upload` with the document id, that version id as
-   `based_on_version_id`, the same file name, `content_type: "text/html"` and
-   the size in bytes; PUT the file to `upload_url` with the header
-   `Content-Type: text/html`; then `complete_document_version_upload`.
+1. `read_webpage_source` with the card id gives the page's whole current
+   `.html` and its `versionId`. Edit that exact text.
+2. Send the whole edited page back with `update_memory`, as `page_html`, with
+   that id as `page_version_id`; dodojo makes it the page's new version and
+   checks it again. If the page changed in between, nothing is changed and
+   you read it again. (To send a file instead, or to address the person's
+   annotations: `get_document_review_packet`, `begin_document_version_upload`
+   with the version id as `based_on_version_id`, a PUT with
+   `Content-Type: text/html`, then `complete_document_version_upload`.)
 3. Pass a new `cover` with `update_memory` when the top of the page changed,
    and change the body or title there if they no longer fit.
 

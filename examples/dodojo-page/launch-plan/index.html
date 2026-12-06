@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="dodojo-page-id" content="gift-box-launch-plan-2027">
+<title>礼品订阅盒上线计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a launch plan shown to the team of four
+   IDEA a parcel's shipping label and packing tape: bold ribbon-red route bars, yellow "caution" tape on the two risks
+   PICTURE the 45-day Gantt route, 12/8 → 1/21, phases as ribbon bars, 元旦 band, launch line, risk marks on the bars
+   COLOR white / ink #16110f, ribbon red #d0213a leading, kraft #a8794a supporting, tape yellow #ffc928 for risks; night #15110f with red #ff5466
+   TYPE Noto Sans SC 900/700/400 for text, Archivo 800 for dates and figures (tabular)
+   LAYOUT phone: finding title, figures line, Gantt with labels above bars; 920px: labels in a left column beside the tracks, risks in two columns */
+*{box-sizing:border-box;min-width:0}
+:root{
+  --bg:#ffffff; --ink:#16110f; --muted:#5f5650; --rule:#e6e0da; --track:#f4f0ec;
+  --red:#d0213a; --red-ink:#ffffff; --kraft:#a8794a; --kraft-soft:#efe3d4;
+  --tape:#ffc928; --tape-ink:#16110f; --holiday:rgba(168,121,74,.22); --week:rgba(22,17,15,.08);
+  --fig:"Archivo",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-dodojo-theme="dark"]{
+  --bg:#15110f; --ink:#f4eee8; --muted:#b2a79e; --rule:#3a322d; --track:#221c19;
+  --red:#ff5466; --red-ink:#15110f; --kraft:#d0a272; --kraft-soft:#2e241c;
+  --tape:#ffd24d; --tape-ink:#15110f; --holiday:rgba(208,162,114,.22); --week:rgba(244,238,232,.09);
+}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:400 16px/1.7 "Noto Sans SC","PingFang SC",-apple-system,"Segoe UI",Roboto,sans-serif;line-break:strict}
+[hidden]{display:none!important}
+.wrap{max-width:920px;margin:0 auto;padding-block:8px 40px;display:grid;gap:40px}
+h1,h2{margin:0;font-weight:900;line-height:1.2;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:clamp(26px,6.4vw,40px)}
+h2{font-size:22px;line-height:1.3}
+p{margin:0}
+.n{font-family:var(--fig);font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)}
+.small{font-size:13px;line-height:1.6}
+
+/* opening */
+.top{display:grid;gap:18px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}
+.fact{display:flex;align-items:baseline;gap:8px}
+.fact b{font-family:var(--fig);font-weight:800;font-size:clamp(30px,8vw,44px);line-height:1;font-variant-numeric:tabular-nums;color:var(--red)}
+.fact span{font-size:14px;color:var(--muted);line-height:1.4}
+
+/* gantt */
+.gantt{display:grid;gap:12px;border-top:3px solid var(--ink);padding-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:15px;line-height:1.45}
+.lab strong{font-weight:700}
+.lab .who{font-size:13px;color:var(--muted)}
+.lab .n{font-size:13px;color:var(--muted);margin-left:auto}
+.track{position:relative;height:26px;border-radius:3px;
+  background:
+    linear-gradient(to right,transparent 84.2%,var(--ink) 84.2%,var(--ink) 84.7%,transparent 84.7%),
+    linear-gradient(to right,transparent 53.333%,var(--holiday) 53.333%,var(--holiday) 55.556%,transparent 55.556%),
+    repeating-linear-gradient(to right,transparent 0,transparent calc(15.556% - 1px),var(--week) calc(15.556% - 1px),var(--week) 15.556%),
+    var(--track);
+  background-position:0 0,0 0,13.333% 0,0 0}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:2px;background:var(--red)}
+.bar.launch{background:repeating-linear-gradient(135deg,var(--red) 0 7px,color-mix(in srgb,var(--red) 72%,var(--bg)) 7px 10px)}
+.mark{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;transform:rotate(45deg);
+  background:var(--tape);border:2px solid var(--ink)}
+.axis{position:relative;height:40px;font-size:13px;color:var(--muted);line-height:1.3}
+.axis span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap;font-family:var(--fig);font-variant-numeric:tabular-nums}
+.axis span.hl{color:var(--ink);font-weight:800;top:20px}
+.axis span.hol{color:var(--kraft);top:20px;font-family:inherit}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+.key .k1{background:var(--red)}
+.key .k2{background:var(--tape);border:2px solid var(--ink);transform:rotate(45deg) scale(.85)}
+.key .k3{background:var(--holiday)}
+@media (min-width:600px){
+  .row{grid-template-columns:15em minmax(0,1fr);gap:16px;align-items:center}
+  .lab .n{margin-left:0}
+  .row.axisrow .spacer{display:block}
+}
+.spacer{display:none}
+
+/* milestones */
+.ms{display:grid;gap:14px}
+.ms-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.prog{font-size:14px;color:var(--muted)}
+.prog b{font-family:var(--fig);color:var(--ink);font-size:18px}
+.meter{height:6px;background:var(--track);border-radius:3px;overflow:hidden}
+.meter div{height:100%;width:0;background:var(--red);transition:width .3s}
+ol.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.list li{border-bottom:1px solid var(--rule)}
+ol.list label{display:grid;grid-template-columns:28px 5.6em minmax(0,1fr);gap:4px 10px;align-items:start;padding:11px 0;min-height:44px;cursor:pointer}
+ol.list input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--red)}
+ol.list input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+ol.list .d{font-family:var(--fig);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.6}
+ol.list .d small{font-family:"Noto Sans SC","PingFang SC",sans-serif;font-weight:400;color:var(--muted);font-size:13px}
+ol.list .t{line-height:1.55}
+ol.list .t em{font-style:normal;font-size:13px;color:var(--muted);display:block}
+ol.list input:checked ~ .t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;border-radius:2px;margin-left:6px;vertical-align:1px;font-weight:700}
+.tag.risk{background:var(--tape);color:var(--tape-ink)}
+.tag.go{background:var(--red);color:var(--red-ink)}
+
+/* risks */
+.risks{display:grid;gap:16px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:700px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.risk{border:2px solid var(--ink);border-radius:var(--dodojo-radius,6px);overflow:hidden;display:grid;align-content:start}
+.tape{background:repeating-linear-gradient(135deg,var(--tape) 0 14px,color-mix(in srgb,var(--tape) 82%,var(--ink)) 14px 16px);color:var(--tape-ink);
+  padding:8px 14px;font-weight:900;font-size:17px;line-height:1.4}
+.risk dl{margin:0;padding:12px 14px 14px;display:grid;gap:10px}
+.risk dt{font-size:13px;color:var(--muted);line-height:1.4}
+.risk dd{margin:0;line-height:1.6}
+.risk dd .n{font-weight:800}
+
+/* team */
+.team{display:grid;gap:12px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;border-top:1px solid var(--rule)}
+.p{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);display:grid;gap:2px}
+.p b{font-family:var(--fig);font-size:20px;font-weight:800}
+.p span{font-size:14px;line-height:1.5;color:var(--muted)}
+
+details{border-top:1px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.meter div{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" style="padding-inline:16px">
+
+  <section class="top" aria-label="计划总览">
+    <h1>1月15日<wbr>上线礼品订阅盒，<wbr>卡点在支付审核<wbr>和包装交期</h1>
+    <div class="facts">
+      <div class="fact"><b id="countdown">41</b><span>天后上线<br><span class="n">1/15（五）</span></span></div>
+      <div class="fact"><b>45</b><span>天全程<br><span class="n">12/8 – 1/21</span></span></div>
+      <div class="fact"><b>1</b><span>天缓冲<br>内测后 <span class="n">1/14（四）</span></span></div>
+    </div>
+
+    <div class="gantt" role="img" aria-label="五个阶段的时间线，12月8日至1月21日">
+      <div class="row">
+        <div class="lab"><strong>调研与定价</strong><span class="who">Mia 牵头</span><span class="n">12/8 – 12/14 · 7天</span></div>
+        <div class="track"><div class="bar" style="left:0;width:15.556%"></div></div>
+      </div>
+      <div class="row">
+        <div class="lab"><strong>包装与页面设计</strong><span class="who">Leo</span><span class="n">12/15 – 12/28 · 14天</span></div>
+        <div class="track"><div class="bar" style="left:15.556%;width:31.111%"></div><span class="mark" style="left:30%" title="12/21 盒型尺寸定稿、锁供应商产能"></span></div>
+      </div>
+      <div class="row">
+        <div class="lab"><strong>开发与支付接入</strong><span class="who">Sam</span><span class="n">12/22 – 1/9 · 19天</span></div>
+        <div class="track"><div class="bar" style="left:31.111%;width:42.222%"></div><span class="mark" style="left:47.778%" title="12/29 提交支付审核"></span></div>
+      </div>
+      <div class="row">
+        <div class="lab"><strong>内测 30 位老顾客</strong><span class="who">Ivy · Mia</span><span class="n">1/10 – 1/13 · 4天</span></div>
+        <div class="track"><div class="bar" style="left:73.333%;width:8.889%"></div></div>
+      </div>
+      <div class="row">
+        <div class="lab"><strong>上线与首周推广</strong><span class="who">Ivy 牵头</span><span class="n">1/15 – 1/21 · 7天</span></div>
+        <div class="track"><div class="bar launch" style="left:84.444%;width:15.556%"></div></div>
+      </div>
+      <div class="row axisrow" aria-hidden="true">
+        <div class="spacer"></div>
+        <div class="axis">
+          <span style="left:13.333%">12/14</span>
+          <span style="left:28.889%">12/21</span>
+          <span style="left:44.444%">12/28</span>
+          <span style="left:60%">1/4</span>
+          <span style="left:75.556%">1/11</span>
+          <span style="left:91.111%">1/18</span>
+          <span class="hol" style="left:54.444%">元旦</span>
+          <span class="hl" style="left:84.444%">上线</span>
+        </div>
+      </div>
+      <div class="key"><span><i class="k1"></i>阶段</span><span><i class="k2"></i>风险节点</span><span><i class="k3"></i>元旦假期</span><span>竖线为每周一</span></div>
+    </div>
+  </section>
+
+  <section class="ms" aria-labelledby="ms-h">
+    <div class="ms-head">
+      <h2 id="ms-h">关键节点</h2>
+      <p class="prog">已完成 <b id="done">0</b> / <span class="n">13</span></p>
+    </div>
+    <div class="meter" aria-hidden="true"><div id="meter"></div></div>
+    <ol class="list">
+      <li><label><input type="checkbox" data-dodojo-key="m01"><span class="d">12/8<small>（二）</small></span><span class="t">开工：竞品盒子拆箱、老顾客问卷发出<em>Mia · Ivy 发问卷</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m02"><span class="d">12/14<small>（一）</small></span><span class="t">定价拍板：盒子档位、月付/季付价格、首单优惠<em>Mia</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m03"><span class="d">12/21<small>（一）</small></span><span class="t">盒型与尺寸先定，发刀版给供应商锁产能<span class="tag risk">风险</span><em>Leo · Mia 对接供应商</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m04"><span class="d">12/22<small>（二）</small></span><span class="t">页面线框交给开发，开发启动<em>Leo → Sam</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m05"><span class="d">12/28<small>（一）</small></span><span class="t">包装印刷稿与页面视觉定稿，包装下单<em>Leo</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m06"><span class="d">12/29<small>（二）</small></span><span class="t">提交支付审核（最晚 <span class="n">12/31（四）</span>）<span class="tag risk">风险</span><em>Sam</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m07"><span class="d">1/6<small>（三）</small></span><span class="t">支付审核预计通过；最晚 <span class="n">1/8（五）</span><em>Sam</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m08"><span class="d">1/9<small>（六）</small></span><span class="t">开发完成：下单、续费、退订、礼品留言全流程跑通<em>Sam</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m09"><span class="d">1/10<small>（日）</small></span><span class="t">内测开放给 30 位老顾客，走真实支付，盒子用打样件<em>Ivy 邀请 · Mia 收反馈</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m10"><span class="d">1/13<small>（三）</small></span><span class="t">内测结束，问题按“上线前必改 / 可后补”分拣<em>Mia</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m11"><span class="d">1/14<small>（四）</small></span><span class="t">缓冲日：修复必改项，上线前检查与推广物料就位<em>Sam · Ivy</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m12"><span class="d">1/15<small>（五）</small></span><span class="t">正式上线，首周推广开始<span class="tag go">上线</span><em>全员 · Ivy 牵头推广</em></span></label></li>
+      <li><label><input type="checkbox" data-dodojo-key="m13"><span class="d">1/21<small>（四）</small></span><span class="t">首周复盘：订单数、转化率、退订原因，定春节前补货量<em>全员</em></span></label></li>
+    </ol>
+  </section>
+
+  <section class="risks" aria-labelledby="r-h">
+    <h2 id="r-h">两项风险与对策</h2>
+    <div class="rgrid">
+      <article class="risk">
+        <div class="tape">包装供应商春节前停工</div>
+        <dl>
+          <dt>影响</dt>
+          <dd>2027 年春节是 <span class="n">2月6日（六）</span>，工厂通常提前 1–2 周停工，约 <span class="n">1月下旬</span>起包装断供，直到元宵后。上线首月的补货正好撞上。</dd>
+          <dt>对策</dt>
+          <dd><span class="n">12/21</span> 先定盒型尺寸、锁产能，<span class="n">12/28</span> 定稿即下单；首批备足到 <span class="n">2月底</span>的量，并问清停工和复工日期。内测 30 盒用打样件，不等大货。</dd>
+          <dt>负责</dt>
+          <dd>Leo 出稿 · Mia 对接供应商与数量</dd>
+        </dl>
+      </article>
+      <article class="risk">
+        <div class="tape">支付审核可能要 5 个工作日</div>
+        <dl>
+          <dt>影响</dt>
+          <dd>内测 <span class="n">1/10（日）</span>就要走真实支付，审核须在 <span class="n">1/8（五）</span>前通过。中间夹着元旦，倒推 5 个工作日（<span class="n">1/4–1/8</span>），最晚 <span class="n">12/31</span> 提交。</dd>
+          <dt>对策</dt>
+          <dd><span class="n">12/29</span> 提交，留出 2 个工作日余量；营业执照、结算账户、商品与退订说明页在 <span class="n">12/28</span> 前备齐。被驳回就先用测试环境内测，正式上线不动。</dd>
+          <dt>负责</dt>
+          <dd>Sam 提交 · Mia 备资料</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="team" aria-labelledby="t-h">
+    <h2 id="t-h">谁牵头什么</h2>
+    <div class="people">
+      <div class="p"><b>Mia</b><span>产品：定价、供应商数量、内测反馈分拣</span></div>
+      <div class="p"><b>Leo</b><span>设计：盒型刀版、印刷稿、订阅页面</span></div>
+      <div class="p"><b>Sam</b><span>开发：订阅流程、支付接入与审核</span></div>
+      <div class="p"><b>Ivy</b><span>运营：问卷、内测邀请、首周推广</span></div>
+    </div>
+    <p class="small muted">各阶段负责人按岗位推定，可按实际调整。</p>
+  </section>
+
+  <details>
+    <summary>日期怎么推的</summary>
+    <ul>
+      <li>全程 <span class="n">12/8–1/21</span> 共 45 天（含首尾）；上线日是第 39 天。</li>
+      <li>设计与开发重叠 <span class="n">12/22–12/28</span> 一周：开发先按线框搭流程，视觉定稿后再套。</li>
+      <li>工作日按周一至周五计，元旦按 <span class="n">1/1–1/3</span> 放假计；2027 年具体调休以国务院通知为准。</li>
+      <li>2027 年春节（农历正月初一）为 <span class="n">2月6日</span>；供应商停工日期是行业惯例估计，需向供应商确认。</li>
+      <li>开发结束 <span class="n">1/9</span> 是周六、内测开始 <span class="n">1/10</span> 是周日，这个周末需要 Sam 和 Ivy 在线。</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function(){
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ol.list input[type=checkbox]'));
+  function tally(){
+    var n = boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('done').textContent = n;
+    document.getElementById('meter').style.width = (n / boxes.length * 100) + '%';
+  }
+  function applyState(st){
+    if(!st) return;
+    boxes.forEach(function(b){
+      var k = b.getAttribute('data-dodojo-key');
+      b.checked = st[k] === true || st[k] === 'true';
+    });
+    tally();
+  }
+  function countdown(){
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var launch = new Date(2027, 0, 15);
+    var d = Math.round((launch - today) / 864e5);
+    var el = document.getElementById('countdown');
+    if (d > 0) el.textContent = d;
+    else {
+      el.textContent = d === 0 ? '0' : String(-d);
+      el.nextElementSibling.firstChild.nodeValue = d === 0 ? '今天上线 ' : '天前已上线 ';
+    }
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', tally); });
+  document.addEventListener('DOMContentLoaded', function(){ tally(); countdown(); });
+  window.addEventListener('load', tally);
+  window.addEventListener('dodojo-state-change', function(e){ applyState(e.detail || {}); });
+  if (document.readyState !== 'loading') { tally(); countdown(); }
+})();
+</script>
+<script>/* dodojo insets the page 16px on each side; opened on its own, do the same. */ if (!window.dodojo) document.body.style.paddingInline = "16px";</script>
+</body>
+</html>

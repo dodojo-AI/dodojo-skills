@@ -16,7 +16,11 @@ detecting them.
 <meta name="dodojo-page-id" content="PAGE-ID">
 <title>WHAT THIS PAGE IS</title>
 <style>
-/* layout: ONE LINE ON THE LAYOUT CONCEPT FOR THIS SUBJECT */
+/* IDEA     the real thing from this subject's world the page behaves like
+   PICTURE  the one large graphic made for this page (for a game: the play area)
+   COLOR    ground, ink, two or three working colors, in light and dark
+   TYPE     display face + text face (+ figures face)
+   LAYOUT   the first phone screen, and the 920px column */
 /* The values below are placeholders showing where each token goes.
    Choose every color for the subject; never keep these. */
 :root {

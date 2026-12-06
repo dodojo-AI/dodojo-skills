@@ -1,0 +1,9 @@
+{
+  "lang": "zh",
+  "title": "礼品订阅盒上线计划",
+  "title_en": "Gift subscription box launch plan",
+  "prompt": "帮我做一个「礼品订阅盒」上线计划：12 月 8 日开始，1 月 15 日上线。团队：产品 Mia、设计 Leo、开发 Sam、运营 Ivy。阶段：调研与定价（12/8–12/14）、包装与页面设计（12/15–12/28）、开发与支付接入（12/22–1/9）、内测 30 位老顾客（1/10–1/13）、上线与首周推广（1/15–1/21）。风险：包装供应商春节前停工、支付审核可能要 5 个工作日。",
+  "prompt_en": "Make me a launch plan for a gift subscription box: we start on 8 December and launch on 15 January. Team: Mia (product), Leo (design), Sam (development), Ivy (operations). Phases: research and pricing (12/8-12/14), packaging and page design (12/15-12/28), development and payments (12/22-1/9), a beta with 30 returning customers (1/10-1/13), launch and the first week of promotion (1/15-1/21). Risks: the packaging supplier stops work before Chinese New Year, and payment review may take 5 working days.",
+  "inputs": [],
+  "checked": "2026-12-05"
+}

@@ -1,6 +1,6 @@
 {
   "name": "dodojo-skills",
-  "description": "Open agent skills from dodojo: dodojo-travel, trip pages checked for your dates with a map and real photos, and five game skills for board games, party games, puzzles, arcade games and story games you play on one page.",
+  "description": "Open agent skills from dodojo: dodojo-page, reports, plans and comparisons as designed pages; dodojo-travel, trip pages checked for your dates with a map and real photos; and five game skills for board games, party games, puzzles, arcade games and story games you play on one page.",
   "owner": {
     "name": "dodojo",
     "email": "contact@dodojo.ai",
@@ -11,8 +11,9 @@
       "name": "dodojo-skills",
       "source": "./",
       "strict": false,
-      "description": "dodojo-travel: plan a trip or a day out as a phone-first page with checked hours and tickets, a map of each day and real photos. Game skills: dodojo-game (board and card games with a computer opponent), dodojo-party-game (a group around one phone), dodojo-puzzle-game (puzzles proven by a solver), dodojo-arcade-game (one-thumb action) and dodojo-story-game (branching stories, mysteries, escape rooms). All save into dodojo or stand on their own.",
+      "description": "dodojo-page: a report, an analysis, a comparison, a plan or a dashboard as one designed page, the finding first. dodojo-travel: plan a trip or a day out as a phone-first page with checked hours and tickets, a map of each day and real photos. Game skills: dodojo-game (board and card games with a computer opponent), dodojo-party-game (a group around one phone), dodojo-puzzle-game (puzzles proven by a solver), dodojo-arcade-game (one-thumb action) and dodojo-story-game (branching stories, mysteries, escape rooms). All save into dodojo or stand on their own.",
       "skills": [
+        "./skills/dodojo-page",
         "./skills/dodojo-travel",
         "./skills/dodojo-game",
         "./skills/dodojo-party-game",

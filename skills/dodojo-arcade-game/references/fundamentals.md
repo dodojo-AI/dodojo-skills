@@ -15,9 +15,11 @@
   near 65 characters wide on a computer; 16px body on a phone; a little
   letter-spacing on uppercase labels; `font-variant-numeric: tabular-nums`
   where digits line up. For Chinese and Japanese, `line-break: strict`, no
-  letter-spacing on body text, and a line height around 1.7; break a
-  two-line Chinese heading yourself with `<br>` at a phrase boundary, since
-  `text-wrap: balance` can split a word.
+  letter-spacing on body text, and a line height around 1.7; a heading
+  must not split a word: give it `word-break: keep-all` and
+  `overflow-wrap: anywhere` and put `<wbr>` at its phrase boundaries, never
+  `<br>`, since the same heading is about 330px wide on a phone and 820px on a
+  computer.
 - **Spacing with layout.** Flex or grid with `gap`, not per-element margins.
   Repeated elements share edges, baselines, padding and the position of their
   recurring parts. Let content set heights; pick column counts the items fill.
@@ -32,8 +34,29 @@
   their result.
 - **Motion.** One orchestrated moment beats scattered effects, and less is
   often more. Everything rests visible. Respect `prefers-reduced-motion`.
+- **Build it not to break.** You will see the page late or not at all, so
+  start the stylesheet from
+  `*{box-sizing:border-box;min-width:0} body{margin:0;overflow-x:clip}`, with
+  grid tracks as `minmax(0,1fr)`, flex rows that wrap,
+  `overflow-wrap: anywhere` on long names and links, and `clamp()` on big
+  figures. Rows of figures wrap with `repeat(auto-fit,minmax(9em,1fr))`.
+  Short numbers, times and prices get `white-space: nowrap`, never whole
+  cells or phrases.
 - **Charts.** To scale, with labels that name values the chart reaches, text
-  colored from the tokens. Inline SVG is usually enough.
+  colored from the tokens. Draw them at their real pixel size, so they fill
+  their box and their text stays 12-14px at every width: an SVG scaled by its
+  `viewBox` scales its text with it (tiny on a phone, huge on a computer), so
+  redraw it from the box's `clientWidth` in a `ResizeObserver`, or keep its
+  text in HTML beside it. Bars, meters and progress are simplest as HTML rows
+  with a `%` width and the value in a column of its own. The chart's heading
+  states its finding; direct labels instead of a legend, one series in the
+  accent and the rest quiet, few gridlines.
+- **Tables.** Every column shows on a phone: up to about five short numeric
+  columns fit at 13px with short headers, numbers right-aligned in tabular
+  figures; a wordy table becomes stacked rows under 600px (each row a block,
+  each cell a line with its label). A table that must stay wide sits in its
+  own `overflow-x: auto` box, which needs `min-width: 0` inside a grid or
+  flex layout or it grows to the table and the page scrolls sideways.
 - **Copy.** Write in the person's language (set `<html lang>`), from their side
   of the screen, plainly and specifically. Active voice; a control says what
   happens. No mannered asides, no "not X but Y", no stock phrases. Units and
